@@ -18,4 +18,4 @@ This directory covers **Core Focus Area 4** of [`AGENTS.md`](../../AGENTS.md) §
 
 | Note | Status | Primary Question | Blocker |
 | :--- | :--- | :--- | :--- |
-| <!-- `topic-slug.md` --> | <!-- `draft` \| `in-review` \| `verified` \| `blocked` --> | <!-- Concise summary --> | <!-- `None` or `escalations/ESC-NNN-...` --> |
+| [`concentration-generalization-trainability-tradeoff.md`](concentration-generalization-trainability-tradeoff.md) | `draft` | Quantitative Concentration–Generalization–Trainability trade-off (`OQ-003`): unitary invariance of pre-measurement $I_2(X:Q)$, post-measurement/noisy collapse, vacuous generalization, and inverse-FIM/finite-shot bounds. | `None` *(sub-anchor guard resolved via [`ESC-002`](../../escalations/resolved/ESC-002-raw-pdf-subanchor-audit.md) Option B)* |

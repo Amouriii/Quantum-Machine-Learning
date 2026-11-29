@@ -28,10 +28,20 @@ Keep symbol definitions consistent with [`NOTATION.md`](../NOTATION.md).
 
 ## 3. Dependencies & Reproducibility
 
-- **Minimal Runtime Dependencies:** List exact interpreter and library versions only.
-- **Exact Reproduction Command:**
+- **Minimal Runtime Dependencies:** List exact interpreter(s), Qiskit (`qiskit`, `openqasm3`, `qiskit-qasm3-import`), optional hardware runtime (`qiskit-ibm-runtime`), and numerical library versions only.
+- **Hardware-Executable vs. Classical-Only Scope:** State explicitly which metrics run natively via Qiskit Primitives V2 / ISA OpenQASM 3.0 (`run_hardware.py`) versus classical density-matrix/statevector sweeps (`run.py`).
+- **Exact Reproduction Commands:**
   ```bash
+  # Classical numerical sweep
   python run.py --seed 42
+
+  # Qiskit Statevector + OpenQASM 3.0 cross-verification & export
+  .venv/bin/python run.py --verify-qiskit --export-qasm3 --qiskit-only --seed 42
+
+  # Hardware-runnable Qiskit Primitives V2 + ISA OpenQASM 3.0 (local dry-run / fake / real IBM QPU)
+  .venv/bin/python run_hardware.py --backend statevector --seed 42
+  .venv/bin/python run_hardware.py --backend fake --export-isa-qasm3 --seed 42
+  QISKIT_IBM_TOKEN=... .venv/bin/python run_hardware.py --backend ibm --dry-run --seed 42
   ```
 
 ---
