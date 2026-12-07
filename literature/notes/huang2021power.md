@@ -6,7 +6,7 @@ year: 2021
 venue: "Nature Communications 12, 2631"
 identifier: "DOI: 10.1038/s41467-021-22539-9 | arXiv:2011.01938"
 focus_areas: [foundations, learning-primitives]
-verified: true # Verified via primary sources; staged in M1 verified_entries.bib for M3 merge into bibliography/references.bib
+verified: true # Verified via primary sources; consolidated in bibliography/references.bib
 ---
 
 # Power of data in quantum machine learning (`huang2021power`)
@@ -86,7 +86,7 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
 
 ## References
 
-- Primary source (`huang2021power`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1038/s41467-021-22539-9`, `arXiv:2011.01938`).
+- Primary source (`huang2021power`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1038/s41467-021-22539-9`, `arXiv:2011.01938`).
 - Related internal citation: `huang2020predicting` (classical shadows, `literature/notes/huang2020predicting.md`).
 
 ---

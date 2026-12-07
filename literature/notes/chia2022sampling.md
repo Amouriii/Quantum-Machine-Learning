@@ -92,7 +92,7 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## References
 
-- Primary source (`chia2022sampling`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1145/3549524`, `arXiv:1910.06151`).
+- Primary source (`chia2022sampling`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1145/3549524`, `arXiv:1910.06151`).
 - Related internal notes: [`huang2021power.md`](huang2021power.md), [`sweke2025potential.md`](sweke2025potential.md).
 
 ---

@@ -6,7 +6,7 @@ year: 2022
 venue: "Nature Communications 13, 7760"
 identifier: "DOI: 10.1038/s41467-022-35364-5 | arXiv:2205.05786"
 focus_areas: [variational-models]
-verified: true # Primary metadata verified via PMC9755303, nature.com, and arXiv:2205.05786; BibTeX staged in M2a verified_entries.bib pending M3 consolidation into bibliography/references.bib
+verified: true # Primary metadata verified via PMC9755303, nature.com, and arXiv:2205.05786; consolidated in bibliography/references.bib
 ---
 
 # Quantum variational algorithms are swamped with traps (`anschuetz2022quantum`)
@@ -109,7 +109,7 @@ Following [`NOTATION.md`](../../NOTATION.md), we consider an $n$-qubit Hilbert s
 
 ## References
 
-- Primary source (`anschuetz2022quantum`): verified metadata staged in M2a `verified_entries.bib` pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1038/s41467-022-35364-5`, `arXiv:2205.05786`, `PMCID: PMC9755303`).
+- Primary source (`anschuetz2022quantum`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1038/s41467-022-35364-5`, `arXiv:2205.05786`, `PMCID: PMC9755303`).
 
 ---
 

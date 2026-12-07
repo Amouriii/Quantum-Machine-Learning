@@ -6,7 +6,7 @@ year: 2024
 venue: "Nature Communications 15, 7172"
 identifier: "DOI: 10.1038/s41467-024-49909-3 | arXiv:2309.09342"
 focus_areas: [variational-models]
-verified: true # Primary metadata verified via PMC11341959, nature.com, and arXiv:2309.09342; BibTeX staged in M2a verified_entries.bib pending M3 consolidation into bibliography/references.bib
+verified: true # Primary metadata verified via PMC11341959, nature.com, and arXiv:2309.09342; consolidated in bibliography/references.bib
 ---
 
 # A Lie algebraic theory of barren plateaus for deep parameterized quantum circuits (`ragone2024lie`)
@@ -50,9 +50,9 @@ Following [`NOTATION.md`](../../NOTATION.md), consider an $n$-qubit Hilbert spac
 
 ## 3. Key Theorems, Lemmas & Bounds
 
-*(Verification note: `Eqs. (1), (2), (6), (7)` and the verbatim text of `Theorem 1`'s variance formula were directly verified via `search_web` against `pmc.ncbi.nlm.nih.gov` `PMC11341959`. Specific missing equation numbers for `Proposition 1`, `Theorems 1–3`, `Corollaries 1–2`, and exact parameter symbols/constants are explicitly marked `[unverified ...]`.)*
+*(Verification note: `Eqs. (1), (2), (5)–(7)`, `Theorem 1 Eqs. (8)–(9)`, `Corollary 1` ($b > 2$), and `Theorem 2 Eq. (20)` were directly verified against `PMC11341959` and `arXiv:2309.09342`. Remaining equation numbers not printed above carry explicit flags.)*
 
-1. **[ESTABLISHED] `[Ragone et al., 2024, Eqs. (1), (2), (6) & (7)]`** *(PQC setup, reductive DLA, and $\mathfrak{g}$-purity)* (`PMC11341959`):
+1. **[ESTABLISHED] `[Ragone et al., 2024, Eqs. (1), (2), (5)–(7)]`** *(PQC setup, reductive DLA, and $\mathfrak{g}$-purity)* (`PMC11341959`, `arXiv:2309.09342`):
    - **Statement:**
      - `Eq. (1)`: $U(\boldsymbol{\theta}) = \prod_{l=1}^{L_{\mathrm{depth}}} \prod_k \exp(-i\theta_{l,k} H_k)$.
      - `Eq. (2)`: $\ell_{\boldsymbol{\theta}}(\rho, O) = \operatorname{Tr}[U(\boldsymbol{\theta})\rho U^\dagger(\boldsymbol{\theta}) O]$.
@@ -65,22 +65,22 @@ Following [`NOTATION.md`](../../NOTATION.md), consider an $n$-qubit Hilbert spac
    - **Statement:** If $O \in i\mathfrak{g}$ (or $\rho \in i\mathfrak{g}$) respects the direct-sum decomposition $\mathfrak{g} = \mathfrak{g}_1 \oplus \cdots \oplus \mathfrak{g}_k$, then the expectation and variance of $\ell_{\boldsymbol{\theta}}(\rho, O)$ split additively across components $\mathfrak{g}_j$: $\operatorname{Var}_{\boldsymbol{\theta}}[\ell_{\boldsymbol{\theta}}(\rho, O)] = \sum_j \operatorname{Var}_{\boldsymbol{\theta}}^{(j)}[\ell_{\boldsymbol{\theta}}(\rho, O)]$.
    - **Dependencies / Caveats:** Relies on mutual commutation of distinct ideals $\mathfrak{g}_j$.
 
-3. **[ESTABLISHED] `[Ragone et al., 2024, Theorem 1]`** *(Exact mean and variance under $G$ $2$-design)* (`PMC11341959`) `[unverified exact equation number in Theorem 1 — formula verified directly via PMC11341959]`:
+3. **[ESTABLISHED] `[Ragone et al., 2024, Theorem 1, Eqs. (8)–(9)]`** *(Exact mean and variance under $G$ $2$-design)* (`PMC11341959`, `arXiv:2309.09342`):
    - **Statement:** Let $\mathfrak{g} \subseteq \mathfrak{u}(2^n)$ be the DLA of a deep PQC whose unitary ensemble forms a $2$-design over $G = e^{\mathfrak{g}}$, decomposed as $\mathfrak{g} = \mathfrak{g}_1 \oplus \cdots \oplus \mathfrak{g}_{k-1} \oplus \mathfrak{c}$, and suppose **either** $O \in i\mathfrak{g}$ **or** $\rho \in i\mathfrak{g}$. Then:
      1. The mean vanishes on all semisimple components and equals $\mathbb{E}_{\boldsymbol{\theta}}[\ell_{\boldsymbol{\theta}}(\rho, O)] = \operatorname{Tr}[\rho_{\mathfrak{c}} O_{\mathfrak{c}}]$.
      2. The variance vanishes on the center $\mathfrak{c}$ and equals the exact sum over simple ideals:
         $$\operatorname{Var}_{\boldsymbol{\theta}}[\ell_{\boldsymbol{\theta}}(\rho, O)] = \sum_{j=1}^{k-1} \frac{\mathcal{P}_{\mathfrak{g}_j}(\rho)\,\mathcal{P}_{\mathfrak{g}_j}(O)}{\dim(\mathfrak{g}_j)}\,.$$
    - **Dependencies / Caveats:** Compare `fontana2024characterizing` `Theorems 2.8–2.9`, which express `GradVar` via Killing norms and $I_\phi, I_{\mathrm{Ad}}$ under $iO \in \mathfrak{g}$.
 
-4. **[ESTABLISHED] `[Ragone et al., 2024, Corollary 1]`** *(Exponential DLA dimension implies barren plateaus)* (`PMC11341959`) `[unverified exact constant b threshold vs. operator normalization and equation number — requires raw PDF/HTML inspection]`:
-   - **Statement:** If $\dim(\mathfrak{g}_j) \in \Omega(b^n)$ (exponential scaling under bounded operator norms/purities), then the loss variance vanishes exponentially in $n$ regardless of the initial state $\rho$ or observable $O$ (provided $\mathcal{P}_{\mathfrak{g}_j}$ is appropriately bounded).
-   - **Dependencies / Caveats:** Exact constant threshold $b$ and operator-norm normalization require raw PDF/HTML inspection.
+4. **[ESTABLISHED] `[Ragone et al., 2024, Corollary 1]`** *(Exponential DLA dimension implies barren plateaus)* (`PMC11341959`, `arXiv:2309.09342`):
+   - **Statement:** If $\dim(\mathfrak{g}_j) \in \Omega(b^n)$ with $b > 2$ (`arXiv:2309.09342`; under bounded operator norms/purities), then the loss variance vanishes exponentially in $n$ regardless of the initial state $\rho$ or observable $O$ (provided $\mathcal{P}_{\mathfrak{g}_j}$ is appropriately bounded).
+   - **Dependencies / Caveats:** Threshold $b > 2$ verified against `arXiv:2309.09342`; sequential equation number and full operator-norm hypotheses follow the published text.
 
 5. **[ESTABLISHED] `[Ragone et al., 2024, Corollary 2]`** *(Simple Lie algebras with Cartan subalgebra / weight states)* (`PMC11341959`) `[unverified exact equation number — requires raw PDF/HTML inspection]`:
    - **Statement:** Specializes `Theorem 1` to simple Lie algebras equipped with Cartan subalgebras and highest-weight states, characterizing maximal $\mathfrak{g}$-purity configurations and exponential barren-plateau conditions.
    - **Dependencies / Caveats:** Exact weight-state normalization requires raw PDF/HTML inspection.
 
-6. **[ESTABLISHED] `[Ragone et al., 2024, Theorem 2]`** *(Layer complexity for $\epsilon$-approximate $G$ $t$-design)* (`PMC11341959`, `arXiv:2309.09342`) `[unverified exact norm defining \epsilon, exact spectral-gap/constant details not printed, and equation number — requires raw PDF/HTML inspection]`:
+6. **[ESTABLISHED] `[Ragone et al., 2024, Theorem 2, Eq. (20)]`** *(Layer complexity for $\epsilon$-approximate $G$ $t$-design)* (`PMC11341959`, `arXiv:2309.09342`) `[unverified exact norm/spectral-gap constant details]`:
    - **Statement:** Let $\mathcal{E}_{L_{\mathrm{depth}}} \subseteq G$ be the ensemble of unitaries generated by an $L_{\mathrm{depth}}$-layered circuit. Then $\mathcal{E}_{L_{\mathrm{depth}}}$ forms an $\epsilon$-approximate $G$ $t$-design when the depth satisfies
      $$L_{\mathrm{depth}} \ge \frac{\log(1/\epsilon)}{\log(1/\mathcal{A}^{(t)})}\,,$$
      where live `search_web` on `arXiv:2309.09342` resolved the contraction symbol as $\mathcal{A}^{(t)}$, characterizing the single-layer moment-operator / twirl contraction factor ($1 - \mathcal{A}^{(t)} > 0$).
@@ -121,7 +121,7 @@ Following [`NOTATION.md`](../../NOTATION.md), consider an $n$-qubit Hilbert spac
 
 ## References
 
-- Primary source (`ragone2024lie`): verified metadata staged in M2a `verified_entries.bib` pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1038/s41467-024-49909-3`, `arXiv:2309.09342`, `PMCID: PMC11341959`).
+- Primary source (`ragone2024lie`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1038/s41467-024-49909-3`, `arXiv:2309.09342`, `PMCID: PMC11341959`).
 
 ---
 

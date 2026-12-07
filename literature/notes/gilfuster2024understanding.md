@@ -6,7 +6,7 @@ year: 2024
 venue: "Nature Communications 15, 2277"
 identifier: "DOI: 10.1038/s41467-024-45882-z | arXiv:2306.13461"
 focus_areas: [foundations, variational-models, frameworks]
-verified: true # Verified via primary sources; staged in M1 verified_entries.bib for M3 merge into bibliography/references.bib
+verified: true # Verified via primary sources; consolidated in bibliography/references.bib
 ---
 
 # Understanding quantum machine learning also requires rethinking generalization (`gilfuster2024understanding`)
@@ -73,7 +73,7 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
 
 ## References
 
-- Primary source (`gilfuster2024understanding`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1038/s41467-024-45882-z`, `arXiv:2306.13461`).
+- Primary source (`gilfuster2024understanding`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1038/s41467-024-45882-z`, `arXiv:2306.13461`).
 - Related internal notes: `caro2022generalization`, `caro2021encoding`, `banchi2021generalization`, `wang2025tight`, `rodriguezgrasa2026pac`, `kwon2026universal`.
 
 ---

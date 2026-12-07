@@ -97,7 +97,7 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## References
 
-- Primary source (`schuld2021effect`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1103/PhysRevA.103.032430`, `arXiv:2008.08605`).
+- Primary source (`schuld2021effect`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1103/PhysRevA.103.032430`, `arXiv:2008.08605`).
 - Related internal notes: [`sweke2025potential.md`](sweke2025potential.md), [`jerbi2023quantum.md`](jerbi2023quantum.md), [`kubler2021inductive.md`](kubler2021inductive.md).
 
 ---

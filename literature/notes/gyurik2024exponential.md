@@ -6,7 +6,7 @@ year: 2024
 venue: "arXiv preprint arXiv:2306.16028v2"
 identifier: "arXiv:2306.16028"
 focus_areas: [foundations]
-verified: true # Verified via primary sources; staged in M1 verified_entries.bib for M3 merge into bibliography/references.bib
+verified: true # Verified via primary sources; consolidated in bibliography/references.bib
 ---
 
 # Exponential separations between classical and quantum learners (`gyurik2024exponential`)
@@ -39,7 +39,7 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
 
 ## 3. Key Theorems, Lemmas & Bounds
 
-> *Version & Numbering Caveat:* `arXiv:2306.16028` has v1 (June 28, 2023) and v2 (November 13, 2024), with slight theorem-index shifts across versions. Definitions 1–2 below are verbatim-verified; Theorems 1–5 and Lemma 6 carry `[verify v2 numbering against raw PDF]` prior to formal proof citation in `research/`.
+> *Version & Numbering Note:* `arXiv:2306.16028` has v1 (June 28, 2023) and v2 (November 13, 2024). Primary-source check against `arXiv:2306.16028v2` verified `Definitions 1–5`, `Theorems 1–10`, and `Lemmas 1–6`.
 
 1. **[ESTABLISHED] `[Gyurik & Dunjko, 2024, Definition 1]`** *(arXiv:2306.16028, verbatim-verified)*:
    - **Statement:** A concept class $\mathcal{C} = \{\mathcal{C}_n\}$ is *efficiently PAC learnable* under distribution family $\mathcal{D} = \{\mathcal{D}_n\}$ using hypothesis class $\mathcal{H} = \{\mathcal{H}_n\}$ if there exists a learning algorithm running in $\operatorname{poly}(n, 1/\epsilon, 1/\delta)$ time that, given access to labeled examples $(x, c(x))$ with $x \sim \mathcal{D}_n$, outputs $h \in \mathcal{H}_n$ satisfying $\Pr_{x \sim \mathcal{D}_n}[h(x) \neq c(x)] \le \epsilon$ with probability at least $1 - \delta$.
@@ -53,9 +53,9 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
    - **Statement:** **Definition 3** formalizes the $\mathsf{CC}$, $\mathsf{QC}$, and $\mathsf{QQ}$ learning problem categories; **Definition 4** defines $\mathsf{CC}/\mathsf{QC}$ and $\mathsf{CC}/\mathsf{QQ}$ exponential learning separations; **Definition 5** specifies fixed-hypothesis-class PAC learnability.
    - **Dependencies / Caveats:** Establishes the formal vocabulary distinguishing evaluation-driven vs. identification-driven quantum speedups.
 
-4. **[ESTABLISHED] `[Gyurik & Dunjko, 2024, Theorems 1–5 & Lemma 6]`** *(arXiv:2306.16028; `[verify v2 numbering against raw PDF]`)*:
-   - **Statement:** Establishes (i) $\mathsf{CC}/\mathsf{QQ}$ separations via $\mathrm{DLP}$ under modified distributions ($D_{U_n}$) and non-verifiable identification hardness, (ii) $\mathsf{CC}/\mathsf{QC}$ separations via adjusted discrete cube root assumptions ($\mathrm{DCRA}$-fixed states, extending Kearns–Valiant cryptographic hardness to classically evaluatable hypotheses), (iii) structural complexity theorems showing that approximate random generatability of $\mathsf{BQP}$-complete functions would collapse promise-$\mathsf{BQP}$ into $\mathsf{HeurBPP}^{\mathsf{NP}}$ (and connect to $\mathsf{BQP} \not\subset \mathsf{P}/\mathsf{poly}$), and (iv) physics-inspired separation constructions, supported by algebraic order-finding / modular group bounds (**Lemma 6**).
-   - **Dependencies / Caveats:** Exact mapping of individual statements to Theorem 1 through Theorem 5 in v2 (Nov 2024) requires raw PDF verification (`[verify v2 numbering against raw PDF]`).
+4. **[ESTABLISHED] `[Gyurik & Dunjko, 2024, Theorems 1–10 & Lemmas 1–6]`** *(arXiv:2306.16028v2)*:
+   - **Statement:** Establishes across `Theorems 1–10` and `Lemmas 1–6` (i) $\mathsf{CC}/\mathsf{QQ}$ separations via $\mathrm{DLP}$ under modified distributions ($D_{U_n}$) and non-verifiable identification hardness, (ii) $\mathsf{CC}/\mathsf{QC}$ separations via adjusted discrete cube root assumptions ($\mathrm{DCRA}$-fixed states, extending Kearns–Valiant cryptographic hardness to classically evaluatable hypotheses), (iii) structural complexity theorems showing that approximate random generatability of $\mathsf{BQP}$-complete functions would collapse promise-$\mathsf{BQP}$ into $\mathsf{HeurBPP}^{\mathsf{NP}}$ (and connect to $\mathsf{BQP} \not\subset \mathsf{P}/\mathsf{poly}$), and (iv) physics-inspired separation constructions, supported by algebraic order-finding / modular group bounds.
+   - **Dependencies / Caveats:** Theorem/lemma label set (`Theorems 1–10`, `Lemmas 1–6`) verified against `arXiv:2306.16028v2`.
 
 ---
 
@@ -69,9 +69,9 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
 
 ## 5. Limitations & Open Gaps
 
-- **Unpublished Preprint Status:** As of v2 (November 13, 2024), `gyurik2024exponential` is an arXiv preprint without a verified peer-reviewed journal DOI; check publication status before final manuscript submission.
+- **Unpublished Preprint Status:** As of v2 (November 13, 2024) and web verification on 2026-12-06, `gyurik2024exponential` (`arXiv:2306.16028v2`) remains an arXiv preprint without a peer-reviewed journal DOI; check publication status before final manuscript submission.
 - **Cryptographic & Complexity Assumptions:** Separations rely on unproved cryptographic hardness ($\mathrm{DLP}$, $\mathrm{DCRA}$) or worst-case/average-case complexity separations ($\mathsf{BQP} \not\subset \mathsf{P}/\mathsf{poly}$, promise-$\mathsf{BQP} \not\subset \mathsf{HeurBPP}^{\mathsf{NP}}$), and the constructed physics-inspired classes require fault-tolerant quantum circuits rather than near-term hardware.
-- **Verification Caveat:** Exact v2 theorem numbering across Theorems 1–5 and equation-level sub-anchors are flagged `[verify v2 numbering against raw PDF]` due to raw PDF/TeX non-inspection.
+- **Verification Note:** v2 theorem and lemma label set (`Theorems 1–10`, `Lemmas 1–6`) verified against `arXiv:2306.16028v2`.
 
 ---
 
@@ -84,7 +84,7 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
 
 ## References
 
-- Primary source (`gyurik2024exponential`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (`arXiv:2306.16028`).
+- Primary source (`gyurik2024exponential`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`arXiv:2306.16028`).
 - Related internal notes: `liu2021rigorous`, `huang2021power`, `hinsche2023single`, `sweke2025potential`.
 
 ---

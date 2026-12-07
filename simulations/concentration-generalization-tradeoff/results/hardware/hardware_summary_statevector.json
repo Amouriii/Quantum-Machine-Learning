@@ -1,0 +1,181 @@
+{
+  "backend_mode": "statevector",
+  "backend_name": "StatevectorSampler",
+  "isa_target": "GenericBackendV2(n=4)",
+  "dry_run": false,
+  "executed": true,
+  "submitted": false,
+  "seed": 42,
+  "n": 4,
+  "depth": 3,
+  "shots": 4096,
+  "circuit_count": 8,
+  "total_shot_budget": 32768,
+  "qiskit_version": "2.6.2",
+  "openqasm3_version": "1.0.2",
+  "qiskit_aer_installed": false,
+  "qiskit_ibm_runtime_installed": false,
+  "simulation_noise_mode": "noiseless_statevector",
+  "exported_isa_qasm3_files": [],
+  "circuits": {
+    "model_a_base": {
+      "logical_depth": 14,
+      "isa_depth": 50,
+      "isa_two_qubit_gates": 18,
+      "isa_ops": {
+        "rz": 65,
+        "sx": 32,
+        "cx": 18,
+        "barrier": 5,
+        "measure": 4
+      }
+    },
+    "model_a_shift_plus": {
+      "logical_depth": 14,
+      "isa_depth": 50,
+      "isa_two_qubit_gates": 18,
+      "isa_ops": {
+        "rz": 65,
+        "sx": 32,
+        "cx": 18,
+        "barrier": 5,
+        "measure": 4
+      }
+    },
+    "model_a_shift_minus": {
+      "logical_depth": 14,
+      "isa_depth": 50,
+      "isa_two_qubit_gates": 18,
+      "isa_ops": {
+        "rz": 65,
+        "sx": 32,
+        "cx": 18,
+        "barrier": 5,
+        "measure": 4
+      }
+    },
+    "model_a_echo": {
+      "logical_depth": 23,
+      "isa_depth": 4,
+      "isa_two_qubit_gates": 0,
+      "isa_ops": {
+        "measure": 4,
+        "sx": 2,
+        "rz": 1,
+        "barrier": 1
+      }
+    },
+    "model_b_base": {
+      "logical_depth": 14,
+      "isa_depth": 44,
+      "isa_two_qubit_gates": 12,
+      "isa_ops": {
+        "rz": 62,
+        "sx": 44,
+        "cx": 12,
+        "barrier": 5,
+        "measure": 4
+      }
+    },
+    "model_b_shift_plus": {
+      "logical_depth": 14,
+      "isa_depth": 44,
+      "isa_two_qubit_gates": 12,
+      "isa_ops": {
+        "rz": 62,
+        "sx": 44,
+        "cx": 12,
+        "barrier": 5,
+        "measure": 4
+      }
+    },
+    "model_b_shift_minus": {
+      "logical_depth": 14,
+      "isa_depth": 44,
+      "isa_two_qubit_gates": 12,
+      "isa_ops": {
+        "rz": 62,
+        "sx": 44,
+        "cx": 12,
+        "barrier": 5,
+        "measure": 4
+      }
+    },
+    "model_b_echo": {
+      "logical_depth": 27,
+      "isa_depth": 3,
+      "isa_two_qubit_gates": 0,
+      "isa_ops": {
+        "measure": 4,
+        "rz": 1,
+        "x": 1,
+        "barrier": 1
+      }
+    }
+  },
+  "models": {
+    "ModelA_polyDLA": {
+      "num_params": 21,
+      "observables": {
+        "Z0": {
+          "numpy_exact": -0.1197244826051106,
+          "sampled_estimate": -0.1025390625,
+          "abs_err": 0.017185420105110594
+        }
+      },
+      "param_shift_grad_0": {
+        "Z0": {
+          "numpy_exact": -0.025321363189131613,
+          "sampled_estimate": -0.02490234375,
+          "abs_err": 0.00041901943913161266
+        }
+      },
+      "loschmidt_echo": {
+        "overlap_numpy_exact": 0.022485770912384167,
+        "qfi_diag0_numpy_exact": 0.9775142290876159,
+        "overlap_sampled_estimate": 0.018798828125,
+        "qfi_diag0_sampled_estimate": 0.981201171875,
+        "qfi_abs_err": 0.0036869427873841287
+      }
+    },
+    "ModelB_HEA": {
+      "num_params": 24,
+      "observables": {
+        "Z0": {
+          "numpy_exact": -0.6318425666586183,
+          "sampled_estimate": -0.66162109375,
+          "abs_err": 0.029778527091381735
+        },
+        "Zall": {
+          "numpy_exact": -0.08015287792236057,
+          "sampled_estimate": -0.10009765625,
+          "abs_err": 0.019944778327639426
+        },
+        "Pi0": {
+          "numpy_exact": 0.017854792157494376,
+          "sampled_estimate": 0.01513671875,
+          "abs_err": 0.0027180734074943765
+        }
+      },
+      "param_shift_grad_0": {
+        "Z0": {
+          "numpy_exact": -0.18653190657880267,
+          "sampled_estimate": -0.17724609375,
+          "abs_err": 0.00928581282880267
+        },
+        "Zall": {
+          "numpy_exact": -0.07282310203093206,
+          "sampled_estimate": -0.07275390625,
+          "abs_err": 6.919578093206313e-05
+        }
+      },
+      "loschmidt_echo": {
+        "overlap_numpy_exact": 2.8118577188053643e-32,
+        "qfi_diag0_numpy_exact": 1.0,
+        "overlap_sampled_estimate": 0.0,
+        "qfi_diag0_sampled_estimate": 1.0,
+        "qfi_abs_err": 0.0
+      }
+    }
+  }
+}

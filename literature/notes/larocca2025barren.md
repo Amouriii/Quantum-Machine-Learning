@@ -6,7 +6,7 @@ year: 2025
 venue: "Nature Reviews Physics 7(4), 174–189"
 identifier: "DOI: 10.1038/s42254-025-00813-9 | arXiv:2405.00781"
 focus_areas: [variational-models]
-verified: true # Primary metadata verified via arxiv.org/abs/2405.00781, arxiv.org/html/2405.00781, and nature.com; BibTeX staged in M2a verified_entries.bib pending M3 consolidation into bibliography/references.bib
+verified: true # Primary metadata verified via arxiv.org/abs/2405.00781, arxiv.org/html/2405.00781, and nature.com; consolidated in bibliography/references.bib
 ---
 
 # Barren plateaus in variational quantum computing (`larocca2025barren`)
@@ -105,7 +105,7 @@ Following [`NOTATION.md`](../../NOTATION.md), consider an $n$-qubit Hilbert spac
 
 ## References
 
-- Primary source (`larocca2025barren`): verified metadata staged in M2a `verified_entries.bib` pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1038/s42254-025-00813-9`, `arXiv:2405.00781`).
+- Primary source (`larocca2025barren`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1038/s42254-025-00813-9`, `arXiv:2405.00781`).
 
 ---
 

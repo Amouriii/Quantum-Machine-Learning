@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\DeclareFontShape{T1}{lmr}{m}{n}{<-11> ec-lmr10 <11-> ec-lmr12}{}
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{m}{n}{<-11> rm-lmr10 <11-> rm-lmr12}{}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{What Does a Trainable Quantum Patch Layer Add to Image Classification?}
+\author{Research draft}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Trainable quantum patch layers turn local regions of an image into measured
+features for a classical classifier. Their predictive contribution and their
+execution cost require different controls. We propose a ten-class MNIST
+benchmark that compares a trainable patch circuit with frozen circuits,
+classical nonlinear patch models, a tuned convolutional network, and
+classical evaluation of the same circuit. The protocol varies image
+resolution, circuit width, training-set size, and measurement shots. It
+tracks test error against end-to-end cost, including feature generation and
+gradient evaluation. We give a conditional analysis of how many shots
+suffice to preserve a fixed classifier's prediction under independent,
+ideal circuit repetitions. It uses class margins and the shared measurement
+of several features per shot. Experiments are proposed.
+\end{abstract}
+
+\section{Introduction}
+
+A quantum circuit can process an image patch, produce a small vector of
+expectation values, and repeat the same transform at each spatial position.
+This architecture offers a direct test of whether learned quantum features
+improve image classification. A predictive improvement could come from
+weight sharing, nonlinear features, trainable filters, or the downstream
+classifier. A practical speedup also depends on the cost of encoding
+each patch, estimating its features, and evaluating gradients.
+
+Our question is whether a trainable quantum layer reduces test error at a
+matched end-to-end budget, or lowers the cost of reaching a specified test
+error. The primary task uses all ten digit labels at the native MNIST
+resolution. We compare models with the same input availability and use
+patch controls with the same spatial layout, output dimension, and
+classification head. We also evaluate the quantum model classically with
+the same weights. Together, these comparisons test the contribution of
+learned features, the effect of finite measurements, and the cost of each
+implementation.
+
+A resolution sweep and a circuit-width sweep address different resource
+questions. Increasing the resolution at fixed patch width primarily
+changes how many circuits are evaluated. Increasing the patch width also
+changes the input domain and the size of a direct simulation. The planned
+study reports these changes separately. Its scope is a specific architecture,
+dataset, and range of resource budgets.
+
+\section{Prior evidence}
+
+The fixed random circuits of \citet[Sections 2.3 and 3.2--4,
+Figure 3]{henderson2020quanvolutional} motivated the patch architecture.
+Their simulated quantum features improved on a plain convolutional baseline,
+while their matched random classical transformation yielded statistically
+indistinguishable results. A simulator-derived lookup table supplied their
+quantum features. \citet[Figures 2 and 9, Table 3]{kashif2025deep} reported
+improvements from training patch circuits in selected MNIST subset
+experiments. In their residual models, the benefit of training the circuits
+depended on how much information bypassed them into the classical head.
+We use both a frozen-circuit control and a trained classical patch control.
+
+In the convolutional comparison of \citet[Section V.1, Appendix E.3,
+Figure 10]{bowles2024better}, a standard classical CNN outperformed both
+quantum convolutional models. Their spatial MNIST comparison used two
+digit classes and transformed images. Evaluating the full ten-class
+task at native resolution gives the proposed benchmark a different
+target.
+
+The original quantum convolutional neural network (QCNN) uses local
+quantum operations and pooling within a register \citep[Figure 1 and
+\emph{QCNN circuit model}]{cong2019quantum}. In later work on classical
+images, \citet[arXiv Section IV.2, Table 1]{bermejo2026quantum} combined
+matrix product state representations of the tested input encodings with
+low-weight Pauli propagation. Their classical surrogate classified binary
+subsets of MNIST and Fashion-MNIST. The proposed patch layer produces
+classical features after each local circuit, which gives it a direct
+state-vector control.
+
+\citet[Sections 4--5, Figure 11 and Appendix E]{roseler2026efficient}
+trained a 49-qubit fragment-encoded QCNN on a quantum processor for MNIST
+digits 0 and 1. They report a single run of 50 training batches at the
+default setting of 4,096 shots and higher accuracy than their CNN at
+the reported batch comparison. Their simulations found a substantially
+lower accuracy than the CNN on the four-class task with digits 0--3.
+We treat accuracy by optimizer batch and time to reach a given
+accuracy as distinct measurements.
+
+\section{Notation and assumptions}
+
+We write $\mathbf{x}$ for an image, $\mathbf{v}_a(\mathbf{x})$ for its
+patch at position $a$, and $\mathcal{Y}=\{0,\ldots,K-1\}$ for its label
+space, with $K=10$. The image side length is $s$, the patch side length
+is $q$, and each local circuit acts on $n=q^2$ qubits in $\mathcal H_n$.
+The patch layer has $P$ positions and $F$ filters. The same filter
+parameters are used at every position. $M_{\mathrm{shots}}$ denotes the
+number of repetitions of a circuit and measurement setting. The
+analysis of exact features and shot sampling uses the ideal gate model.
+Any hardware measurements use the specified device, compiled circuit,
+and execution conditions.
+
+\subsection{Input and patch layout}
+
+The native image is a $28\times28$ array of unsigned pixel values, scaled
+by $1/255$. The ten-class task and official training and test sets follow
+\citet[Section III.A and Figure 4]{lecun1998gradient}. For the resolution
+study, $s=14$ averages disjoint $2\times2$ squares and $s=56$ repeats
+each native pixel in a $2\times2$ square. The higher-resolution case tests
+the cost of processing more pixels at unchanged source information.
+The primary comparison uses $s=28$.
+
+Index pixels from zero and extract a $q\times q$ patch at each top-left
+position $(2i,2j)$ with $0\le i,j<s/2$. Pad the right and bottom edges
+with $q-2$ zeros to preserve the grid of $P=(s/2)^2$ positions for
+$q\in\{2,3,4\}$. Flatten each patch in row-major order. This keeps the
+feature grid fixed during the width sweep and aligns the spatial
+coordinates of all patch models.
+
+\subsection{Circuit and readout}
+
+Define $R_A(t)=\exp(-itA/2)$ for a Pauli operator $A$. The encoding
+applies one rotation per pixel to a product input,
+\begin{equation}
+  V(\mathbf{v})=\bigotimes_{j=1}^{n}R_Y(\pi v_j), \qquad
+  |\psi_{a,f}(\mathbf{x})\rangle
+  =U(\boldsymbol{\theta}_f)V(\mathbf{v}_a(\mathbf{x}))|0\rangle^{\otimes n}.
+  \label{eq:encoding}
+\end{equation}
+For $1\le \ell\le L$, let
+\begin{equation}
+  U_\ell(\boldsymbol{\theta}_{f,\ell})
+    =\left(\bigotimes_{j=1}^{n}
+       R_Y(\theta_{f,\ell,j,2}) R_Z(\theta_{f,\ell,j,1})\right)E,\qquad
+  U(\boldsymbol{\theta}_f)=U_L\cdots U_1 ,
+  \label{eq:circuit}
+\end{equation}
+where $E$ is a product of controlled-$Z$ gates on all horizontal and
+vertical nearest-neighbor pairs of the patch grid. These gates commute.
+Their implementation can schedule the two horizontal and two vertical
+alternating edge sets separately. Each filter has $p=2Ln$ trainable
+angles whose measurement law is $2\pi$-periodic in each coordinate.
+The protocol starts with $L=3$ and $F=2$. The separable control sets
+$E=I_n$ throughout.
+
+Read out the $Z$ observables of the top-left and bottom-right qubits,
+with indices $j_1=1$ and $j_2=n$. For a patch--filter pair $g=(a,f)$,
+one computational-basis shot returns a bit string
+$\mathbf{b}\in\{0,1\}^n$ and a vector $\mathbf{z}_g$ with components
+$z_{g,i}=(-1)^{b_{j_i}}$. The ideal feature has components
+\begin{equation}
+  \mu_{g,i}(\mathbf{x})
+    =\langle\psi_{a,f}(\mathbf{x})|Z_{j_i}|\psi_{a,f}(\mathbf{x})\rangle,
+  \qquad i\in\{1,2\}.
+  \label{eq:mu}
+\end{equation}
+A mean of repeated $\mathbf{z}_g$ estimates both components. The joint
+distribution of the two measured bits defines the simulator's sampling
+law. Sampling each marginal independently would erase correlations
+present in the circuit's measurement. The layer outputs $2F$ channels
+at each spatial position for every circuit width.
+
+An affine head has one weight vector $\mathbf{w}_{k,g}\in\mathbb R^2$
+per class and patch--filter pair. Its logits are
+\begin{equation}
+  \eta_k(\mathbf{x})=\beta_k+\sum_g
+       \mathbf{w}_{k,g}^{\top}\boldsymbol{\mu}_g(\mathbf{x}),
+  \qquad
+  f_{\mathrm{id}}(\mathbf{x})=\arg\max_{k\in\mathcal{Y}}\eta_k(\mathbf{x}).
+  \label{eq:head}
+\end{equation}
+Use the smallest label to break a tie, and replace the exact feature
+by its sample mean to define $f_{\mathrm{shot}}$. The training
+criterion for all models is multiclass cross-entropy on their logits,
+with a separate weight penalty on the classical trainable weights.
+The affine head makes the effect of shot noise on the decision
+explicit.
+
+\section{Matched controls}
+
+\begin{table}[tb]
+\centering
+\small
+\caption{Proposed model comparisons. Patch models share the input
+         grid, output shape, and affine head. The tuned CNN has its
+         own convolutional and pooling stages.}
+\label{tab:controls}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Control & Specification & Question \\
+\midrule
+Frozen circuit & Same initial filter as the trainable circuit,
+encodings and readout. Fit only the head.
+& Does updating the filter help? \\
+Separable circuit & Set $E=I_n$. Fit the rotation angles and head.
+& What contribution comes from the coupled architecture? \\
+Trainable classical patch & Shared nonlinear two-layer maps over the
+same patches, with two outputs per filter.
+& Can a classical filter learn features with the same footprint and head? \\
+Frozen classical patch & Same nonlinear classical patch map at random
+initialization. Fit only the head.
+& How well do fixed nonlinear features work? \\
+Tuned CNN & Tune a compact CNN and a wider CNN on the same images.
+& How does the hybrid compare with a practical image classifier? \\
+Classical evaluation of the circuit & Direct state-vector computation
+with the same trained weights, plus sampling from the joint readout.
+& What does the circuit compute and what does its execution cost? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For each classical filter use
+$\tanh(A_2\tanh(A_1(2\mathbf{v}-\mathbf{1})+\mathbf{a}_1)+\mathbf{a}_2)$
+with hidden width $h$. Use $h=3$ for the close parameter match at
+$q=2$ (23 classical parameters and 24 circuit angles per filter) and
+include $h=8$ in the tuning grid. The circuit and classical filters
+have access to the same input pixels. The separable circuit's two
+outputs depend only on the two observed pixels, so a gain from
+coupling can reflect access to a larger effective receptive field.
+That comparison isolates removal of the gates in this design. The
+classical nonlinear control can mix every pixel of the patch.
+
+For the practical baseline, use two stages of $3\times3$ stride-one
+convolutions with zero padding and rectified activations, each followed
+by $2\times2$ max pooling with stride two. Flatten the second stage
+and fit a ten-class affine layer. Tune the stage widths
+$(16,32)$ and $(32,64)$. Supply each resolution to the CNN used in its
+paired comparison. Report its native-resolution performance alongside
+the lower-resolution budgets to quantify the effect of reducing
+input detail. Table~\ref{tab:controls} specifies what each comparison
+holds fixed.
+
+\section{Resource model}
+
+\subsection{Inference and training}
+
+Independent execution of each patch and filter with a common shot count
+uses $PFM_{\mathrm{shots}}$ preparations per image. One preparation
+includes initialization, encoding, the variational circuit and
+readout. The two output channels share one measurement setting.
+The logical circuit has $n$ encoding gates, $2Ln$ trainable rotations,
+and $2Lq(q-1)$ controlled-$Z$ gates. Physical routing can change
+compiled depth and gate counts. Batching or parallel devices can change
+elapsed time even when the preparation count is unchanged.
+
+For one patch and one filter application, differentiating an
+expectation with respect to one angle in Eq.~\eqref{eq:circuit}
+uses two shifted circuits at offsets $\pm\pi/2$, with a factor of
+$1/2$ on their difference
+\citep[Section III.A, Eq.~(14)]{schuld2019evaluating}.
+With $B$ images in a minibatch, applying this shift separately for
+all $p$ angles of each filter uses
+\begin{equation}
+  Q_{\mathrm{step}}=BPF\bigl(M_{\mathrm{fwd}}+2pM_{\mathrm{grad}}\bigr)
+  \label{eq:training-cost}
+\end{equation}
+preparations, where $M_{\mathrm{fwd}}$ and $M_{\mathrm{grad}}$ are the
+shots per forward and shifted circuit. Sharing parameters ties their
+updates across positions. The term $P$ remains because each input
+patch has its own encoded data. This is the count for the stated
+execution procedure with independent evaluation of every patch. Epoch,
+validation, search and calibration costs are additional. In
+finite-shot training, the protocol multiplies the estimated feature
+derivatives by the classical loss derivative evaluated at the noisy
+forward features. This is a plug-in update. The nonlinearity of the
+loss precludes treating it as an unbiased estimate of the
+ideal-loss gradient in general.
+
+For example, $s=28$, $q=2$, $F=2$ and $M_{\mathrm{shots}}=128$
+give 50,176 preparations per image. At $B=64$, $L=3$,
+and $M_{\mathrm{fwd}}=M_{\mathrm{grad}}=128$,
+Eq.~\eqref{eq:training-cost} gives 157,351,936 preparations per
+step. These counts illustrate the planned circuit schedule.
+Feature caching for frozen filters moves their generation to a
+one-time stage for a fixed input set. Report its cost and any
+subsequent cache hits. An independent classical evaluator should
+also be allowed to deduplicate repeated patches under the same
+cache accounting.
+
+\subsection{Direct simulation at fixed circuit width}
+
+\begin{remark}[Original calculation awaiting independent verification]
+For an ideal $n$-qubit state, a local constant-arity gate updates
+$\mathcal{O}(2^n)$ amplitudes in a dense simulation. With fixed
+arithmetic precision, applying the encoding and
+Eq.~\eqref{eq:circuit} takes $\mathcal{O}(Ln2^n)$ work per patch and
+filter for $L\ge1$. The two-observable readout requires one sweep
+through the output amplitudes and the scratch state takes
+$\mathcal{O}(2^n)$ memory when processing applications serially.
+Thus the direct forward feature calculation takes
+$\mathcal{O}(PFLn2^n)$ work, with constants for gate arity and the
+fixed readout size. At fixed $n$ and $L$ this gives
+$\mathcal{O}(PF)$ work. The classical computation can also sample
+the two readout bits from their four joint probabilities once
+these probabilities are available. Increasing image size at fixed
+patch width increases the number of feature evaluations. A
+computational separation in that sweep cannot follow from the
+dimension of a growing quantum register.
+\end{remark}
+
+\section{Finite-shot stability of the affine head}
+
+\begin{remark}[Original calculation awaiting independent verification]
+Fix an image and a trained classifier with a unique ideal winner $k_*$.
+For each competitor $k\ne k_*$ define the ideal margin
+$\Delta_k=\eta_{k_*}-\eta_k>0$ and the weight difference
+$\mathbf{d}_{k,g}=\mathbf{w}_{k_*,g}-\mathbf{w}_{k,g}$.
+Let $M_g\ge1$ be the number of independent ideal shots taken for
+pair $g$. Assume all these shot vectors are independent across
+pairs and repetitions, conditional on the image and the model.
+The two components within a vector may be correlated. One shot
+contributes $\mathbf{d}_{k,g}^{\top}\mathbf{z}_g$ to the pairwise
+logit difference before averaging. Its range has width at most
+$\omega_{k,g}=2\|\mathbf{d}_{k,g}\|_1$ because the two components
+lie in $\{-1,1\}$.
+
+For the shot-based margin $\widehat{\Delta}_k$, the difference
+$\widehat{\Delta}_k-\Delta_k$ is a sum of independent centered
+terms, one per shot, with widths at most $\omega_{k,g}/M_g$.
+Here $\mathbb{E}_{\mathrm{shots}}[\widehat{\Delta}_k]=\Delta_k$
+by linearity. Applying the one-sided form of
+\citet[Theorem 2, Eq.~(2.6)]{hoeffding1963probability} to the
+negated centered terms gives
+\begin{equation}
+  \Pr[\widehat{\Delta}_k\le0]
+  \ \le\ \exp\!\left(
+      -\frac{2\Delta_k^2}{\sum_g\omega_{k,g}^2/M_g}
+    \right).
+  \label{eq:hoeffding}
+\end{equation}
+If the denominator vanishes, the margin is deterministic and
+positive, so the bound is interpreted as zero. A changed label
+requires at least one nonpositive margin. A union bound over the
+$K-1$ competitors bounds the probability of a label change by
+the sum of Eq.~\eqref{eq:hoeffding}, capped at one. For equal
+allocations a sufficient positive integer shot count per pair for
+change probability at most $\delta\in(0,1)$ is any
+$M_{\mathrm{shots}}\ge1$ satisfying
+\begin{equation}
+  M_{\mathrm{shots}} \ \ge\
+  \ln\!\left(\frac{K-1}{\delta}\right)
+  \max_{k\ne k_*}\frac{\sum_g\omega_{k,g}^2}{2\Delta_k^2}.
+  \label{eq:uniform}
+\end{equation}
+This count suffices for a single fixed image under the shot
+assumptions. It can become large for near-tied logits. For tied
+ideal logits use the trivial probability bound of one.
+
+Under a continuous relaxation with total shot budget $Q$
+and one competitor, Cauchy--Schwarz gives
+$\sum_g\omega_{k,g}^2/M_g\ge(\sum_g\omega_{k,g})^2/Q$
+with equality for positive allocations proportional to
+$\omega_{k,g}$ on its nonzero support. This relaxes the integer
+and minimum-shot requirements. One input-independent design can
+replace each width by its maximum over all class pairs at the
+trained weights and compare integer allocations under the same
+$Q$ with uniform allocation on validation inputs.
+
+If the circuit repeats a fixed hardware distribution with mean
+$\widetilde{\boldsymbol{\mu}}_g$ satisfying
+$\|\widetilde{\boldsymbol{\mu}}_g-\boldsymbol{\mu}_g\|_\infty\le
+ \varepsilon_g$, the mean margin is at least
+$\Delta_k-\sum_g\|\mathbf{d}_{k,g}\|_1\varepsilon_g$.
+When this quantity is positive and the shot-independence
+assumption holds, it may replace $\Delta_k$ in
+Eq.~\eqref{eq:hoeffding}. Drift, correlated repetitions, and
+uncertainty in the bias estimates require separate treatment.
+For a labeled image, the absolute change in its zero-one loss
+is bounded by the indicator that its prediction changed.
+Averaging these bounds controls the expected absolute difference
+between the empirical zero-one errors of the ideal and sampled
+classifiers on a fixed image set. This stability analysis concerns
+execution of a trained model.
+\end{remark}
+
+\section{Evaluation protocol}
+
+\subsection{Data, fitting and selection}
+
+Start from the published 60,000 training and 10,000 test examples.
+Hold out 5,000 validation examples from the training partition.
+For each class, take the integer part of its proportional
+validation quota and award the remaining places to the largest
+fractional quotas, breaking ties by digit. Within a class, rank
+the original zero-based training indices by the SHA-256 digest of
+the ASCII string \texttt{mnist-val-} followed by the decimal index.
+Take the first entries under that ordering. Rank the remainder
+with the prefix \texttt{mnist-train-} to form common nested
+training subsets of 1,000, 10,000 and 55,000 images. Archive the
+dataset hashes and exact index lists. Select models, checkpoints,
+cost targets and all reporting decisions using training and
+validation data. Evaluate the locked configurations on the
+official test set.
+
+The primary predictive comparison uses $s=28$, $q=2$, all 55,000
+training examples and ideal expectations. Fit the patch models
+with double-precision feature computations and differentiate the
+ideal circuit classically. Use the same minibatch order for
+paired seeds, a batch size of 64, and stochastic gradient descent
+with momentum 0.9. Disable augmentation for the primary
+comparison. Prespecify constant learning rates $\{0.03,0.1,0.3\}$
+and squared classical weight penalties with coefficients
+$\{0,10^{-4}\}$. Combine these with the two listed CNN width or
+classical patch-width choices. For circuit filters use uniform
+initial angles on $[-u,u]$ with $u\in\{\pi/8,\pi\}$. For a
+classical affine map with $d_{\mathrm{in}}$ inputs use independent
+weights uniform on $[-1/\sqrt{d_{\mathrm{in}}},
+1/\sqrt{d_{\mathrm{in}}}]$ and zero biases. The classical and
+circuit filters in the frozen arms use their paired initial
+weights. Tune the frozen heads under their own budget.
+
+Run each primary grid on development seeds $0,1,2$. Evaluate
+checkpoints at epochs 10 and 30 along the same training run.
+Select the configuration and checkpoint by mean validation
+error across those seeds. Break ties by validation cross-entropy and then
+lower measured cost. Train the selected configuration on ten
+new seeds (3 through 12) for the selected number of epochs,
+then evaluate. Save the seed streams for initialization, batch
+order and shot simulation, alongside the full configurations and
+checkpoints. Record any run that stops at its compute cap.
+
+\subsection{Resolution, width and measurement}
+
+Repeat matched comparisons at $s\in\{14,28,56\}$ and
+$q\in\{2,3,4\}$, changing one axis from the primary configuration
+at a time. The resolution and width sweeps start from the full
+training split and are subject to the declared compute caps.
+Study training-set size at the primary resolution and
+width. Use the selected optimization settings for the first
+sweep at each setting, with a common validation retuning budget
+for each model family if producing a fresh cost frontier.
+
+Start the shot sweep by freezing the ideal weights and sampling
+each pair from the ideal joint readout law at 32, 128 and 512
+shots. Record accuracy, agreement with ideal predictions, the
+distribution of ideal margins, and the measured fraction of
+flips by margin bin. Use new measurement streams for repeated
+evaluations of the same images, and report variability across
+shot replicates. Where feasible within the preregistered
+compute cap, run shot-based training at the same values of
+$M_{\mathrm{fwd}}=M_{\mathrm{grad}}$ starting with the
+1,000-image training subset. Log budget-limited runs. This
+tests finite measurements during training in addition to
+inference, while holding the noiseless gate model fixed.
+
+A hardware follow-up can execute the locked circuit and weights
+on a prespecified validation subset to measure readout
+bias, device variability, and inference timing. Interleave
+repetitions across settings to observe drift. Report the machine,
+compiler and mapping, calibrated gate and readout error
+estimates, shot counts, job times and any mitigation. A hardware
+subset trial characterizes that execution regime. The full-test
+cost comparison requires evaluating the locked models on the
+same task and including every stage of each deployment.
+
+\subsection{Error, uncertainty and end-to-end cost}
+
+Report the empirical error
+$\widehat R_S(f)=|S|^{-1}\sum_{(\mathbf{x},y)\in S}
+\mathbf{1}\{f(\mathbf{x})\ne y\}$ and pair all reported differences
+by example and training seed. The two primary contrasts compare
+the trainable circuit with the trainable classical patch model
+and tuned CNN. For each contrast, average the paired loss
+differences within each image over the ten fitted pairs, then
+resample test-image indices with replacement using the same
+indices for both models and all seeds
+\citep[Section 2, Eqs.~(2.4)--(2.5)]{efron1979bootstrap}.
+Use 10,000 bootstrap samples and report empirical 97.5\%
+percentile intervals for the two prespecified contrasts so
+the family uses a nominal 5\% error rate by the union bound.
+These intervals quantify test-image uncertainty conditional
+on the fitted checkpoints and approximate independent sampling
+of test images. Report individual seed contrasts separately.
+Report per-class errors and validation learning curves as
+diagnostics. Treat the width, resolution and shot sweeps as
+secondary comparisons.
+
+For a declared volume $N_{\mathrm{use}}$ of inference images,
+record search, fitting and deployment times. Accumulate
+\begin{equation}
+  C_{N_{\mathrm{use}}}=C_{\mathrm{search}}+
+     C_{\mathrm{fit}}+C_{\mathrm{deploy}}(N_{\mathrm{use}}).
+  \label{eq:end-to-end}
+\end{equation}
+Count validation within search, and count classical preprocessing,
+feature generation, device compilation, data transfers, execution
+and postprocessing where incurred. Report a second cost with
+search amortized when a compiled or tuned configuration is reused.
+Give single-image latency and batched throughput using declared
+batch sizes. For remote devices give elapsed time with queue
+included, and give the sum of active stages separately. Record
+logical and compiled depth, two-qubit gate counts, memory,
+trainable parameters and total shots beside the timing data.
+Run software baselines on the same reported host configuration.
+
+Lock the primary cost comparison at $N_{\mathrm{use}}=10{,}000$.
+Prespecify common time caps and error targets before formal
+search using the computing allocation and training-only pilot
+measurements. Apply the same wall-time cap and maximum search
+count to model families and record losses as a function of the
+actual time consumed. For a given cap, report test error for
+the candidate chosen on validation within that cap. For an
+error target, choose the lowest-cost candidate that reaches
+the validation target, then report its test error interval and
+whether it supports reaching the target on test. Report an
+unattained target or an exhausted budget explicitly. Curves
+for hypothetical quantum executions calculated from shot
+counts belong with resource estimates. A measured speedup
+uses measured times from the whole pipeline.
+
+\section{Interpretation and limitations}
+
+A gain over the frozen circuit supports updating its parameters
+for this task. A gain over the trained classical patch model
+and the tuned CNN at the same data and resource budget
+would support predictive utility under the benchmark conditions.
+The direct simulator establishes the performance achievable by
+classical evaluation of the circuit itself. A practical
+quantum execution claim requires evidence that the hardware
+pipeline beats this implementation and other competitive
+classical pipelines at matched error, with the timing scope and
+uncertainty stated.
+
+The affine head simplifies margin analysis and leaves the
+representational burden on the feature layer. Its conclusions
+can differ from those for nonlinear heads or pooling across a
+single quantum register. Direct simulation of individual circuit
+applications fits in memory across the proposed widths. A full
+run at the largest width can still exhaust time because it
+requires many applications. A measured fit-time advantage would
+be specific to the tested scale and platforms.
+
+As a follow-up, BreastMNIST tests the protocol on binary
+breast-ultrasound classification at $28\times28$ resolution.
+Its published training, validation and test splits have 546, 78
+and 156 images, respectively. Its labels group normal and benign
+cases into one class and malignant cases into the other
+\citep[Table 2, \emph{BreastMNIST} and \emph{Usage Notes}]{yang2023medmnist}.
+With a two-class head and the same controls, report ROC area,
+accuracy, and paired uncertainty on the published split. The
+downsampled images and small test set make this a methods
+benchmark for a different modality. The present draft specifies
+experiments and conditional analysis. Actual accuracy, runtime
+and hardware performance remain to be measured.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../../bibliography/references}
+\end{document}

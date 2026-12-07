@@ -92,7 +92,7 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## 6. Connections to Repository Research
 
-- **Core Input to M4 (*Concentration–Generalization–Trainability Trade-off*):** Planned for Milestone M4 (`research/frameworks/concentration-generalization-trainability-tradeoff.md` per `PROJECT.md`) and M3's [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) registry (currently an empty template awaiting M3).
+- **Core Input to the Trade-off Analysis (`research/frameworks/concentration-generalization-trainability-tradeoff.md`):** Directly supports [`research/frameworks/concentration-generalization-trainability-tradeoff.md`](../../research/frameworks/concentration-generalization-trainability-tradeoff.md) (active; Theorems 3–5 under `ESC-004` review) and [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) (`OQ-002`, `OQ-003`).
 - **Unifying the M4 Trilemma:** `kairon2026equivalence` (`Theorem 1`) supplies the exact mathematical bridge equating **variational trainability** (BP-freedom) and **kernel usability** (EC-freedom) for fidelity kernels:
   1. Exponentially concentrating fidelity kernels map to barren-plateau QNNs (requiring exponential measurement shots to resolve differences from $\mu_k$);
   2. Avoiding EC in a fidelity kernel forces the underlying embedding unitary to have BP-free structure (e.g., shallow/local structure or polynomially bounded DLA), which by `goh2025lie` and `angrisani2025classically` pushes the model toward classically simulable regimes unless protected by data-state complexity or non-trivial spectral structure (`sweke2025potential`).
@@ -101,7 +101,7 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## References
 
-- Primary source (`kairon2026equivalence`): verified entry pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M2c `verified_entries.bib`; DOI `10.1103/6hbr-kj64`, `arXiv:2501.07433`).
+- Primary source (`kairon2026equivalence`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI `10.1103/6hbr-kj64`, `arXiv:2501.07433`).
 
 ---
 

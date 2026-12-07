@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "seed": 42,
+  "qiskit_version": "2.6.2",
+  "openqasm3_version": "1.0.2",
+  "models": {
+    "ModelA_polyDLA": {
+      "n": 4,
+      "depth": 4,
+      "num_params": 28,
+      "statevector_max_abs_diff": 1.942890293094024e-16,
+      "openqasm3_roundtrip_max_abs_diff": 2.474608423806412e-15,
+      "observable_abs_diffs": {
+        "Z0": 3.3306690738754696e-16
+      }
+    },
+    "ModelB_HEA": {
+      "n": 4,
+      "depth": 4,
+      "num_params": 32,
+      "statevector_max_abs_diff": 1.6653345369377348e-16,
+      "openqasm3_roundtrip_max_abs_diff": 0.0,
+      "observable_abs_diffs": {
+        "Z0": 3.3306690738754696e-16,
+        "Zall": 1.1102230246251565e-16
+      }
+    },
+    "DataReuploading_3L": {
+      "n": 4,
+      "depth": 3,
+      "num_params": 24,
+      "statevector_max_abs_diff": 2.558937633260452e-16,
+      "openqasm3_roundtrip_max_abs_diff": 0.0,
+      "observable_abs_diffs": {
+        "Z0": 2.220446049250313e-16
+      }
+    }
+  },
+  "exported_files": [
+    "modela_polydla_n4_d4.qasm",
+    "modelb_hea_n4_d4.qasm",
+    "datareuploading_3l_n4_d3.qasm"
+  ]
+}

@@ -47,8 +47,10 @@ Following [`NOTATION.md`](../../NOTATION.md), consider an i.i.d. training datase
 
 ## 3. Key Theorems, Lemmas & Bounds
 
-1. **[ESTABLISHED] `[Wang and Wu, 2025, Theorem 1]`** *(Constant-explicit uniform generalization bound for supervised QML)*:
-   - **Statement:** Under i.i.d. sampling $S \sim \mathcal{D}^M$, observable $O$ with spectral norm $B_O = \|O\|_\infty$, and $C$-bounded, $L_{\mathrm{Lip}}$-Lipschitz non-negative risk $\ell$, with probability at least $1 - \delta$ over $S \sim \mathcal{D}^M$, the generalization error $R(h_S) - \hat{R}_S(h_S)$ is uniformly bounded explicitly in terms of $M$, $L_{\mathrm{Lip}}$, $B_O$, $C$, and $\sqrt{\ln(2/\delta)/(2M)}$, exhibiting $\mathcal{O}(L_{\mathrm{Lip}} B_O / \sqrt{M} + C \sqrt{\ln(2/\delta)/M})$ scaling independent of qubit count $N$, gate count, and circuit depth `[unverified anchor — verify exact additive numeric prefactors (e.g., 2 L_Lip B_O / \sqrt{M} + 3 C \sqrt{\ln(2/\delta)/(2M)}) directly from raw PDF/TeX before quoting verbatim constants]`.
+1. **[ESTABLISHED] `[Wang and Wu, 2025, Theorem 1]`** *(Constant-explicit uniform generalization bound for supervised QML, verified from `arXiv:2510.24348`)*:
+   - **Statement:** Under i.i.d. sampling $S \sim \mathcal{D}^M$, observable $O$ with spectral norm $B_O = \|O\|_\infty$, and $C$-bounded, $L_{\mathrm{Lip}}$-Lipschitz non-negative risk $\ell$, with probability at least $1 - \delta$ over $S \sim \mathcal{D}^M$, the generalization error $R(h_S) - \hat{R}_S(h_S)$ is bounded by
+     $$2 L_{\mathrm{Lip}} B_O / \sqrt{M} + 3 C \sqrt{\ln(2/\delta)/(2M)},$$
+     exhibiting explicit constants independent of qubit count $N$, gate count, and circuit depth (verified against `arXiv:2510.24348` primary TeX/HTML; `arXiv:2510.24348` remains a preprint `@misc` without a peer-reviewed journal DOI as of Dec 2026).
    - **Dependencies / Caveats:** Relies on unitary purity preservation in the Pauli basis ($\|\boldsymbol{\alpha}\|_2 \le 1$) and embedding $\mathcal{F}_Q$ into unit-norm linear functionals in the $4^N$-dimensional Pauli space.
 
 2. **[ESTABLISHED] `[Wang and Wu, 2025, Lemma A.1]`** *(Orthogonality of unitary Pauli transfer matrix; Wang & Wu's Lemma A.1 cites `Theorem C.1 in Ref. [30]`, an external theorem rather than Wang & Wu's own Theorem C.1)*:
@@ -59,8 +61,8 @@ Following [`NOTATION.md`](../../NOTATION.md), consider an i.i.d. training datase
    - **Statement:** For an $N$-qubit state $\rho$ with Pauli coefficient vector $\boldsymbol{\alpha}$ and observable $O$ with spectral norm $B_O$ and normalized Pauli coefficient vector $\boldsymbol{m}$, the expectation value satisfies $\operatorname{Tr}[O\rho] = B_O \, \boldsymbol{m}^\top \boldsymbol{\alpha}$ (Theorem A.1), reducing to a single coordinate projection when $O = B_O m_j P_j$ is a single Pauli string (Corollary A.1).
    - **Dependencies / Caveats:** Standard orthonormal Pauli-basis inner-product expansion scaled by $\|O\|_\infty$.
 
-4. **[ESTABLISHED] `[Wang and Wu, 2025, Appendix B]`** *(Rademacher complexity bound via linear-class embedding)*:
-   - **Statement:** Embeds the unitary PQC hypothesis class $\mathcal{F}_Q$ into norm-bounded linear functionals $\mathcal{F} = \{h(\mathbf{x}) = \mathbf{w}^\top \mathbf{x} : \|\mathbf{w}\|_2 = 1, |\mathbf{w}^\top \mathbf{x}| \le 1\}$ and bounds $\widehat{\mathfrak{R}}_S(\mathcal{F}_Q) \le \widehat{\mathfrak{R}}_S(\mathcal{F}) \le \mathcal{O}(1/\sqrt{M})$ `[unverified anchor — verify exact denominator power (1/\sqrt{M} vs. 1/M) of the Appendix B sub-expression directly from raw PDF/TeX, as secondary summaries exhibited conflicting typography]`.
+4. **[ESTABLISHED] `[Wang and Wu, 2025, Appendix B]`** *(Rademacher complexity bound via linear-class embedding, verified from `arXiv:2510.24348`)*:
+   - **Statement:** Embeds the unitary PQC hypothesis class $\mathcal{F}_Q$ into norm-bounded linear functionals $\mathcal{F} = \{h(\mathbf{x}) = \mathbf{w}^\top \mathbf{x} : \|\mathbf{w}\|_2 = 1, |\mathbf{w}^\top \mathbf{x}| \le 1\}$ and bounds $\widehat{\mathfrak{R}}_S(\mathcal{F}_Q) \le \widehat{\mathfrak{R}}_S(\mathcal{F}) \le 1/\sqrt{M}$ using $1/M$ normalization inside the definition of $\widehat{\mathfrak{R}}_S$ (verified from `arXiv:2510.24348`).
    - **Dependencies / Caveats:** Standard unit-ball linear Rademacher complexity over $M$ bounded vectors scales as $1/\sqrt{M}$.
 
 ---
@@ -76,10 +78,10 @@ Following [`NOTATION.md`](../../NOTATION.md), consider an i.i.d. training datase
 
 - **Blindness to concentration, barren plateaus, and finite-shot trainability:** Because Theorem 1 depends only on worst-case observable spectral norm $B_O = \|O\|_\infty$ and sample size $M$, it gives the same $\mathcal{O}(L_{\mathrm{Lip}} B_O / \sqrt{M})$ generalization guarantee even when a PQC suffers exponential concentration ($\operatorname{Tr}[O \rho(\mathbf{x}; \boldsymbol{\theta})] \to \operatorname{Tr}[O]/2^n$). Consequently, `wang2025tight` **does not** capture loss of predictive utility or diverging finite-shot sample complexity, and does not prove a Concentration–Generalization–Trainability trade-off.
 - **Unitary restriction:** Orthogonality $\mathcal{T}(\boldsymbol{\theta})^\top \mathcal{T}(\boldsymbol{\theta}) = I$ fails under general non-unitary hardware noise or mid-circuit measurements.
-- **Primary-text verification gaps (flagged for human/raw-TeX review):**
-  1. Exact numeric additive constants inside Theorem 1 require raw PDF/TeX verification.
-  2. Exact denominator scaling (`1/\sqrt{M}` vs. `1/M` typo/rendering in secondary snippet) in Appendix B requires raw PDF/TeX verification.
-  3. Publication status: `arXiv:2510.24348` remains a preprint (`@misc`) with no peer-reviewed journal publication located as of 2026-11-28.
+- **Primary-text verification notes (verified against `arXiv:2510.24348`):**
+  1. `Theorem 1` exact bound confirmed as $2 L_{\mathrm{Lip}} B_O / \sqrt{M} + 3 C \sqrt{\ln(2/\delta)/(2M)}$.
+  2. `Appendix B` empirical Rademacher definition normalized by $1/M$ inside $\widehat{\mathfrak{R}}_S$ confirmed.
+  3. Publication status: `arXiv:2510.24348` remains a preprint (`@misc`) with no peer-reviewed journal publication located as of Dec 2026.
 
 ---
 
@@ -91,7 +93,7 @@ Following [`NOTATION.md`](../../NOTATION.md), consider an i.i.d. training datase
 
 ## References
 
-- Primary source (`wang2025tight`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M1 `verified_entries.bib` for M3 consolidation; `arXiv:2510.24348`, DOI: `10.48550/arXiv.2510.24348`).
+- Primary source (`wang2025tight`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`arXiv:2510.24348`, DOI: `10.48550/arXiv.2510.24348`).
 
 ---
 

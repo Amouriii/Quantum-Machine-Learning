@@ -6,7 +6,7 @@ year: 2022
 venue: "Nature Communications 13, 4919"
 identifier: "DOI: 10.1038/s41467-022-32550-3 | arXiv:2111.05292"
 focus_areas: [foundations, variational-models, frameworks]
-verified: true # Verified via primary sources; staged in M1 verified_entries.bib for M3 merge into bibliography/references.bib
+verified: true # Verified via primary sources; consolidated in bibliography/references.bib
 ---
 
 # Generalization in quantum machine learning from few training data (`caro2022generalization`)
@@ -87,7 +87,7 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
 
 ## References
 
-- Primary source (`caro2022generalization`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1038/s41467-022-32550-3`, `arXiv:2111.05292`).
+- Primary source (`caro2022generalization`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1038/s41467-022-32550-3`, `arXiv:2111.05292`).
 - Related internal notes: `gilfuster2024understanding`, `caro2021encoding`, `banchi2021generalization`, `wang2025tight`, `rodriguezgrasa2026pac`.
 
 ---

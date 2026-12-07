@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[numbers,sort,compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+
+\definecolor{accent}{HTML}{16324F}
+\definecolor{warm}{HTML}{9E3B24}
+\definecolor{forest}{HTML}{215E40}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{panelbg}{HTML}{F7F9FB}
+
+\input{macros}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{hypothesis}[theorem]{Open Hypothesis}
+
+\title{\Large\textbf{\color{accent}Systematization of Knowledge: The Trainability--Generalization--Simulability Trilemma in Quantum Machine Learning}\\
+  \large Unified Complexity Hierarchy, Literature Audit, Executable $\QESIM$ Coherent-Memory Witness, and Open Problems Ledger}
+\author{Quantum Machine Learning Theory Repository}
+\date{Working Draft, December 2026}
+
+\hypersetup{
+  pdftitle={Systematization of Knowledge: The Trainability-Generalization-Simulability Trilemma in QML},
+  pdfauthor={Quantum Machine Learning Theory Repository}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Between 2020 and 2026, theoretical Quantum Machine Learning (QML) converged around a central structural bottleneck uniting barren plateaus, kernel exponential concentration, statistical generalization bounds, trap proliferation, and classical dequantization. This Systematization of Knowledge (SoK) synthesizes the 30 primary-verified papers in the repository corpus (alongside 11 foundational mathematical and variational references in the verified bibliography) under a unified notation and complexity hierarchy ($\CSIM \subseteq \QESIM \subseteq \QSIM$). We organize established results along three interlocking tensions: (i) the simulability squeeze, whereby common barren-plateau-free variational designs collapse to polynomial-dimensional invariant subspaces inside $\CSIM$ or $\QESIM$; (ii) concentration and finite-shot readout collapse, distinguishing unitary invariance of pre-measurement R\'enyi-$2$ mutual information from genuine noisy-channel and fixed-POVM information collapse (with fixed binary-readout derivations documented explicitly as \pending{} under active escalations \texttt{ESC-003} and \texttt{ESC-004}); and (iii) the expressivity--memorization--trap gap, wherein shallow or non-concentrating models suffer superpolynomial local-trap saturation or random-label memorization. To probe the surviving quantum-data seam inside $\QESIM$ (\texttt{OQ-008}) and the pure-state coherent-memory boundary (\texttt{OQ-010}), we pair the synthesis with an executable small-$n$ witness ($n \in \{2, 4, 6\}$) enforcing identical \texttt{StateOracle} copy budgets across 2-copy Bell measurements, 1-copy local Pauli ($\mathrm{Cl}(2)^{\otimes n}$) and global Clifford ($\mathrm{Cl}(2^n)$) shadows, shadow-fed $\dla$-sim, and coherent $(2n+1)$-qubit SWAP tests cross-verified against Qiskit~2.6.2 and OpenQASM~3.0. We close with a complete ledger of open problems (\texttt{OQ-001}--\texttt{OQ-015}) and a reviewer verification checklist.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% =============================================================================
+\section{Introduction and the QML Trilemma Framing}
+\label{sec:intro}
+% =============================================================================
+
+Early Quantum Machine Learning (QML) literature often treated expressive power, optimization landscapes, classical simulability, and statistical generalization as separate technical topics. Over the 2020--2026 period, exact Lie-algebraic analyses of variational landscapes~\cite{ragone2024lie,fontana2024characterizing,larocca2025barren}, kernel-concentration characterizations~\cite{thanasilp2024exponential,kairon2026equivalence}, classical dequantization and surrogate simulation frameworks~\cite{huang2020predicting,chia2022sampling,sweke2025potential,goh2025lie,angrisani2025classically,rudolph2026pauli,cerezo2025does,bermejo2026quantum}, and non-uniform learning bounds~\cite{banchi2021generalization,gilfuster2024understanding,kwon2026universal,rodriguezgrasa2026pac} interlocked into a three-way structural tension—here termed the \textbf{QML Trilemma}:
+
+\begin{enumerate}
+  \item \textbf{Simulability Squeeze on Trainable Models:} Mechanisms that provably prevent barren plateaus—such as polynomial-dimensional dynamical Lie algebras (DLAs) $\dim(\dla) = \mathcal{O}(\operatorname{poly}(n))$, local pooling, or symmetry confinement—typically restrict expectation estimation to polynomially bounded operator subspaces, placing circuit evaluation inside $\CSIM$ or $\QESIM$~\cite{cerezo2025does,goh2025lie,bermejo2026quantum,angrisani2025classically}.
+  \item \textbf{Concentration and Finite-Shot Collapse:} Expressive global ans\"atze, global fidelity kernels, or linear-depth noisy circuits concentrate outputs and kernels exponentially in qubit count $n$ or depth $\Ldepth$~\cite{mcclean2018barren,cerezo2021cost,wang2021noise,ragone2024lie,fontana2024characterizing,thanasilp2024exponential,kairon2026equivalence}. Resolving an $\mathcal{O}(b^{-n})$ expectation or gradient signal with independent shots requires $\Mshots = \Omega(b^n)$ shots~\cite{larocca2025barren}, while concentrated readouts can simultaneously exhibit deceptively small empirical-vs.-population risk gaps~\cite{wang2025tight,banchi2021generalization}.
+  \item \textbf{Expressivity--Memorization--Trap Gap:} Escaping deep barren plateaus via shallow depths or unstructured over-parameterization does not ensure benign learning. Randomly initialized shallow local variational landscapes converge to Wishart hypertoroidal random fields (WHRFs) dominated by superpolynomially dense bad local minima~\cite{anschuetz2022quantum}, and polynomial-size circuits can memorize arbitrary random labels on $\mathcal{O}(\operatorname{poly}(n))$ well-conditioned states, rendering uniform capacity bounds vacuous~\cite{caro2021encoding,caro2022generalization,gilfuster2024understanding}.
+\end{enumerate}
+
+\paragraph{Epistemic Governance and Scope Discipline.}
+In strict accordance with repository governance, this SoK separates peer-reviewed established theorems, unrefereed preprints, original unverified derivations, and open conjectures:
+\begin{itemize}
+  \item Every \texttt{[ESTABLISHED]} claim cites only verified primary anchors consolidated in \texttt{bibliography/references.bib}, obeying the primary-text sub-anchor audit guard (\texttt{ESC-002}) by avoiding uninspected internal equation numbers and constant prefactors.
+  \item Preprint status is flagged explicitly whenever citing \texttt{@misc} arXiv preprints (\cite{gyurik2024exponential}, \cite{wang2025tight}, \cite{rodriguezgrasa2026pac}). Unverified or withdrawn candidate leads (\texttt{PV-001}--\texttt{PV-004}) are excluded entirely.
+  \item Original fixed binary-readout trade-off bounds and finite-shot derivations from the repository's frameworks note and barren-plateau working paper are presented strictly as \pending{} under open escalations \texttt{ESC-003} and \texttt{ESC-004}, never as ratified theorems.
+  \item Small-$n$ numerical witness results ($n \in \{2, 4, 6\}$) serve solely as empirical sanity checks and never as proofs of asymptotic scaling.
+\end{itemize}
+
+% =============================================================================
+\section{Unified Notation and the $\CSIM \subseteq \QESIM \subseteq \QSIM$ Hierarchy}
+\label{sec:notation}
+% =============================================================================
+
+All notation aligns with the repository standard (\texttt{NOTATION.md}). Table~\ref{tab:notation-summary} summarizes canonical symbols, logarithm-base conventions, and explicit disambiguations across the 30-paper corpus.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Canonical mathematical notation and cross-paper disambiguation.}
+  \label{tab:notation-summary}
+  \begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}p{0.26\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Symbol} & \textbf{Definition / Domain} & \textbf{Cross-Paper Disambiguation} \\
+    \midrule
+    $\Hilb_n$, $d = 2^n$ & $(\mathbb{C}^2)^{\otimes n}$, Hilbert dimension & In \cite{kubler2021inductive}, paper's $d \mapsto n$, $n \mapsto m$, $m \mapsto \ksub$. \\
+    $\rho(\inputvec) \in \Dens(\Hilb_n)$ & Encoded quantum data state & Prepared by $V(\inputvec)$ or $U_\phi(\inputvec)$ on $\ket{0}^{\otimes n}$ or mixed channel. \\
+    $\Pauli_n$, $\mathcal{P}_{\dla_j}(A)$ & $n$-qubit Pauli group / phases; $\dla_j$-purity & $\mathcal{P}_{\dla_j}(A) = \sum_\alpha \abs{\Tr[B_\alpha^{(j)} A]}^2$~\cite{ragone2024lie}; $p_O^{(k)}$ is $k$-purity~\cite{bermejo2026quantum}. \\
+    $\Ldepth, \LLip, \Lenc$ & Circuit depth, Lipschitz, encoding layers & Unifies $L, D$ across \cite{caro2021encoding,schuld2021effect,ragone2024lie,thanasilp2024exponential}. \\
+    $m$ vs.\ $\Mshots$ & Sample count vs.\ shots per evaluation & Unifies $N, M, N_s$ for samples and $N, N_{\mathrm{shots}}$ for shots. \\
+    $\ln$ (nats) vs.\ $\log_2$ & Natural logarithm for $H, I, \Dkl, D_2, I_2$ & Conversion $D_{\log_2} = D_{\ln}/\ln 2$ explains $2\ln 2$ in \cite{thanasilp2024exponential}. \\
+    $k(\inputvec,\inputvec'), \kPQ(\inputvec,\inputvec')$ & Fidelity and projected quantum kernels & $k(\inputvec,\inputvec') = \Tr[\rho(\inputvec)\rho(\inputvec')]$~\cite{huang2021power,thanasilp2024exponential,kairon2026equivalence}. \\
+    $\kmem$, $\ksupp$ & Coherent-memory copies; observable support & $\kmem$ governs multi-copy POVMs (\texttt{OQ-010}); $\ksupp$ governs support scaling (\texttt{OQ-013}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{definition}[{Classical Simulation Hierarchy, adapted from \cite[Section~II]{cerezo2025does}}]
+\label{def:csim-qesim-qsim}
+Consider the task of estimating expectation values $f_{\params}(\rho) = \Tr[O \, U(\params) \rho U^\dagger(\params)]$ (or evaluating a parameterized loss over a dataset) to additive precision $\varepsilon$ with high probability:
+\begin{itemize}
+  \item $\CSIM$ (\textbf{Fully Classical Simulation}): Efficiently solvable in randomized classical polynomial time $\operatorname{poly}(n)$ without quantum hardware access (requires classical descriptions of $\rho$, $U(\params)$, and $O$).
+  \item $\QESIM$ (\textbf{Quantum-Enhanced Classical Simulation}): Efficiently solvable in classical $\operatorname{poly}(n)$ time after an initial, parameter-independent quantum data-acquisition phase that extracts polynomial-size classical statistics (e.g., initial-state expectation vectors $\mathbf{e}_0(\rho)$ or classical shadows~\cite{huang2020predicting,goh2025lie}) from quantum hardware.
+  \item $\QSIM$ (\textbf{Quantum Simulation Required}): Estimation requires executing the parameterized quantum circuit on quantum hardware (or exponential classical resources under standard complexity assumptions).
+\end{itemize}
+By inclusion, $\CSIM \subseteq \QESIM \subseteq \QSIM$.
+\end{definition}
+
+As emphasized in~\cite[Section~V.2]{cerezo2025does} and~\cite{goh2025lie}, when variational dynamics generate a polynomial-dimensional Lie algebra $\dla$ ($\dim(\dla) = \mathcal{O}(\operatorname{poly}(n))$), the variational optimization loop itself collapses into $\QESIM$: once the initial-state expectation vector $\mathbf{e}_0$ along an orthogonal basis of $i\dla$ is known, all forward evaluations and gradients run classically in $\mathcal{O}(\Ldepth \dim(\mathcal{L}_\lambda)^2)$ time. Crucially, however, when the input state $\rho$ is provided as unknown quantum data, \emph{acquiring} $\mathbf{e}_0$ or discriminating initial quantum states still sits on the boundary between single-copy classical shadows ($\mathrm{Cl}(2)^{\otimes n}, \mathrm{Cl}(2^n)$) and coherent multi-copy quantum memory~\cite{huang2022quantum}—the exact seam probed in Section~\ref{sec:qesim-audit}.
+
+% =============================================================================
+\section{Systematic Synthesis of the 30-Paper Verified Corpus}
+\label{sec:corpus}
+% =============================================================================
+
+Tables~\ref{tab:foundations}--\ref{tab:frameworks} synthesize all 30 primary-verified papers across the repository's four focus areas, supplemented by the 11 verified foundational and barren-plateau references in \texttt{bibliography/references.bib}~\cite{nielsen2010quantum,dankert2009exact,vanerven2014renyi,rao1992information,mcclean2018barren,cerezo2021cost,wang2021noise,grant2019initialization,zhang2022escaping,skolik2021layerwise,schuld2019evaluating}. Verified safe anchors obey \texttt{ESC-002} Option~B.
+
+\subsection{Foundations: Computational \& Sample-Complexity Separations (6 Papers)}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Focus Area 1 (\texttt{foundations/}): 6 core papers. Note preprint status on \cite{gyurik2024exponential}.}
+  \label{tab:foundations}
+  \begin{tabularx}{\linewidth}{@{}p{0.14\linewidth}p{0.16\linewidth}p{0.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Citation} & \textbf{Access / Task} & \textbf{Verified Safe Anchors} & \textbf{Key Result \& Structural Caveat} \\
+    \midrule
+    \cite{liu2021rigorous} & Classical data $\mathbb{Z}_p^*$ & Def.~15, Lem.~21, Thms.~1, 2, 22 & $\mathrm{SVM\text{-}QKE}$ achieves $\ge 0.99$ acc.\ vs.\ $\le \frac{1}{2}+1/\operatorname{poly}(n)$ for $\BPP$ under $\mathrm{DLP}$; fault-tolerant modular arithmetic. \\
+    \cite{huang2021power} & Classical data + kernels & Prop.~1, Eq.~(5), Apps.~B, D, J, K & Geometric difference $\gCQ$ bounds $s_C \le \gCQ^2 s_Q$; projected kernels $\kPQ$ restore separation up to 30 qubits when fidelity kernels concentrate. \\
+    \cite{huang2022quantum} & Quantum states / channels & Thms.~1--3, SM Cor.~1, Thms.~5--9 & Unconditional $\mathcal{O}(1)$ vs.\ $\Omega(2^n)$ Pauli discrimination, $\operatorname{poly}(n)$ vs.\ $\Omega(2^{n/2})$ QPCA via 2-copy Bell memory. \\
+    \cite{caro2022generalization} & Supervised i.i.d.\ ($m$) & Thms.~1--5, Apps.~A, B, C.1 & Covering bounds $\mathcal{O}(\sqrt{p \log M_{\mathrm{reuse}}/m})$ and effective parameter count $K_{\mathrm{eff}}$; vacuous on random labels. \\
+    \cite{gyurik2024exponential} (\textbf{Preprint}) & Classical PAC $(\mathsf{C}/\mathsf{Q})^2$ & Defs.~1--5, Thms.~1--5, Lem.~6 & Separates $\mathsf{CC}/\mathsf{QC}$ identification hardness under $\mathrm{DCRA}/\mathrm{DLP}$; ties $\BQP$ random generatability to $\HeurBPP$ / $\Ppoly$. \\
+    \cite{gilfuster2024understanding} & Quantum states $\{\rho_i\}_{i=1}^m$ & Thms.~1--2, App.~A & Poly-size PQCs fit arbitrary random labels when overlap Gram matrix $W$ is well-conditioned; defeats uniform bounds. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Variational Models: Lie Algebras, Traps, and Simulability (6 Core + 7 Background)}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Focus Area 2 (\texttt{variational-models/}): 6 core papers (plus supporting origins \cite{mcclean2018barren,cerezo2021cost,wang2021noise,grant2019initialization,zhang2022escaping,skolik2021layerwise,schuld2019evaluating,dankert2009exact}).}
+  \label{tab:variational}
+  \begin{tabularx}{\linewidth}{@{}p{0.14\linewidth}p{0.18\linewidth}p{0.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Citation} & \textbf{Mechanism / Regime} & \textbf{Verified Safe Anchors} & \textbf{Key Result \& Structural Caveat} \\
+    \midrule
+    \cite{anschuetz2022quantum} & Shallow local VQAs & Defs.~3--5, Thms.~1, 7, Cor.~2 & Landscapes converge to WHRFs with superpolynomially rare near-optimal minima; $\mathrm{qCSQ}/\mathrm{qUSQ}$ query lower bounds. \\
+    \cite{fontana2024characterizing} & Adjoint DLA (LASA) & Defs.~2.1--2.4, 2.7, Thms.~2.6, 2.8--2.10 & Gradient variance splits over simple ideals $\propto 1/\dim(\dla_j)$ (zero center variance); poly-DLA LASAs mix in $\operatorname{poly}(n)$ depth. \\
+    \cite{ragone2024lie} & Reductive DLA $2$-design & Eqs.~(1),(2),(6),(7), Prop.~1, Thms.~1--3, Cors.~1--2 & Exact $\Var_{\params}[\ell] = \sum_j \mathcal{P}_{\dla_j}(\rho)\mathcal{P}_{\dla_j}(O)/\dim(\dla_j)$; unifies expressibility, locality, entanglement, and unital noise. \\
+    \cite{larocca2025barren} & Unified BP survey & Secs.~I--VI, Box~3 Eq.~(5), Boxes~1--10 & Connects $\Var_s[\hat{\ell}] = \Var_{\rho}[O]/\Mshots$ to $\Mshots = \Omega(b^n)$ shot barrier; covers local-parameter product-circuit exceptions (Box~7). \\
+    \cite{cerezo2025does} & BP-free $\to$ simulability & Secs.~II--V, Apps.~A.1--A.8, B, C & Audits 8 BP-free schemes into $\CSIM/\QESIM$; proves $\overline{\mathrm{BP}} \neq \QESIM$ via $U_n \prod_i e^{-i\theta_i X_i}$ (App.~B). \\
+    \cite{bermejo2026quantum} & QCNN witness & Secs.~III--IV, Results~1--2, App.~A Thm.~1 & Average $k$-purity $p_O^{(k)}$ decays exponentially in Pauli weight $k$; classical simulation up to $n=1024$ on locally-easy tasks. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Foundational origins in the verified bibliography establish the underlying mechanisms: Haar $2$-design variance decay~\cite{mcclean2018barren}, exact and approximate unitary $2$-designs~\cite{dankert2009exact}, global vs.\ local alternating layered costs~\cite{cerezo2021cost}, linear-depth local Pauli noise suppression~\cite{wang2021noise}, parameter-shift hardware gradient estimators~\cite{schuld2019evaluating}, and heuristic mitigations including identity-block~\cite{grant2019initialization}, Gaussian~\cite{zhang2022escaping}, and layerwise~\cite{skolik2021layerwise} initializations.
+
+\subsection{Learning Primitives: Kernels, Shadows, and Classical Surrogates (12 Papers)}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Focus Area 3 (\texttt{learning-primitives/}): 12 core papers.}
+  \label{tab:primitives}
+  \begin{tabularx}{\linewidth}{@{}p{0.14\linewidth}p{0.18\linewidth}p{0.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Citation} & \textbf{Primitive / Surrogate} & \textbf{Verified Safe Anchors} & \textbf{Key Result \& Structural Caveat} \\
+    \midrule
+    \cite{huang2020predicting} & Classical shadows & Prop.~1, Thms.~1--2, Lems.~1--3 & Unbiased $\mathrm{Cl}(2^n)/\mathrm{Cl}(2)^{\otimes n}$ shadows scale as $\mathcal{O}(\log M \max_i \norm{O_i}_{\mathrm{sh}}^2/\varepsilon^2)$; saturates single-copy $\Omega(\Tr[O_i^2])$ floor. \\
+    \cite{schuld2021effect} & Fourier expressivity & Sec.~I Eq.~(1), Secs.~II--III Thm., App.~C & PQC expectations form partial Fourier series whose frequency spectrum $\Omega$ is set by encoding eigenvalues and $\Lenc$. \\
+    \cite{kubler2021inductive} & Kernel inductive bias & Lem.~1, Thms.~1--2(a), App.~D Thm.~3 & Integral eigenvalue $\gamma_{\max}(T_\mu) \le \sqrt{\Tr[\rho_\mu^2]}$; small mean-embedding purity blocks poly-sample KRR generalization. \\
+    \cite{chia2022sampling} & $\mathrm{SQ}_\phi$ matrix sketching & Secs.~2--6, Def.~3.2 (arXiv) & Sublinear low-rank QML dequantization in $\operatorname{poly}(\norm{A}_F, r, \kappa, \varepsilon^{-1}, \log m, \log n)$ under $\mathrm{SQ}_\phi$ access. \\
+    \cite{jerbi2023quantum} & Data re-uploading & Eqs.~(1),(2),(5), Prop.~1, Thms.~1--2 & Explicit linear models beat implicit quantum kernels ($\mathcal{O}(\log(d_{\mathrm{in}}/\delta))$ vs.\ $\Omega(2^{d_{\mathrm{in}}/4})$) on parity tasks. \\
+    \cite{thanasilp2024exponential} & Kernel concentration & Def.~1, Eqs.~(3),(4),(17)--(19),(27)--(28), Prop.~1, Thms.~1--3 & Four drivers (expressivity, global readout, entanglement via $2\ln 2$, Pauli noise) collapse $\tilde{K} \to I_m$ under poly shots. \\
+    \cite{sweke2025potential} & RFF dequantization & Def.~1 Eq.~(23), Def.~2, Lems.~1--3, Thm.~1 & RFF dequantizes PQCs when RKHS norm is poly, $p_{\max} = \Omega(1/\operatorname{poly})$, and $p(\boldsymbol{\omega})$ is sampleable; flat spectra resist. \\
+    \cite{goh2025lie} & $\dla$-sim simulation & Defs.~1--3,5--6, Eq.~(1), Results~1--4, Thms.~1--2 & Linear adjoint simulation inside irrep $\mathcal{L}_\lambda$ in $\mathcal{O}(\Ldepth \dim(\mathcal{L}_\lambda)^2)$ time; requires initial $\mathbf{e}_0$. \\
+    \cite{angrisani2025classically} & Noiseless Pauli prop. & Def.~4, Props.~31, Thms.~1,2,17,39, Cor.~41 & Weight-$\le k$ truncation achieves MSE $(2/3)^{k+1}\norm{O}_{\mathrm{P},2}^2$ on locally scrambling circuits; fails at $\varepsilon = 2^{-\Omega(n)}$. \\
+    \cite{angrisani2026simulating} & Noisy Pauli prop. & Def.~9, Thms.~1--3, 7 & Under the specified layer-ensemble and constant-rate local noise assumptions, trailing $\mathcal{O}(\log n)$ layers suffice at inverse-polynomial precision for the expectation-estimation guarantee. \\
+    \cite{rudolph2026pauli} & Symbolic Pauli DAGs & Secs.~II.1--II.3, III.1--III.2 & \texttt{PauliPropagation.jl} coefficient/weight/overlap truncation turns shallow/noisy PQCs into classical surrogates. \\
+    \cite{kairon2026equivalence} & Kernel--BP equivalence & Defs.~1--2, Eqs.~(1)--(4),(9), Lems.~1--2, Thm.~1 & Bidirectional equivalence ($\boldsymbol{\theta} \leftrightarrow \inputvec$, $O=\ketbra{0}{0}^{\otimes n}$): FQK concentrates exp.\ iff corresponding QNN has a BP. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Frameworks: Information-Theoretic \& Statistical Limits (6 Core + 2 Math Refs)}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Focus Area 4 (\texttt{frameworks/}): 6 core papers (plus \cite{vanerven2014renyi,rao1992information}). Note preprint status on \cite{wang2025tight,rodriguezgrasa2026pac}.}
+  \label{tab:frameworks}
+  \begin{tabularx}{\linewidth}{@{}p{0.14\linewidth}p{0.16\linewidth}p{0.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Citation} & \textbf{Bound Type} & \textbf{Verified Safe Anchors} & \textbf{Key Result \& Behavior Under Concentration} \\
+    \midrule
+    \cite{caro2021encoding} & Uniform GTP / Rademacher & Thms.~1--6, Cors.~7--8, Thm.~19 & Scales with frequency count $\abs{\Omega}$ (including CPTP channels); blind to collapse and vacuous if $\abs{\Omega} = 2^{\Omega(n)}$. \\
+    \cite{banchi2021generalization} & QHT / R\'enyi-$2$ $I_2$ & Secs.~II--V, App.~A, Eq.~(7), Thm.~1 & Controls learned vs.\ optimal POVM excess risk via $2\sqrt{2^{I_2(X:Q)}/m} + \sqrt{2\ln(1/\delta)/m}$ ($I_2$ in bits); approaches $\Theta(m^{-1/2})$ floor as $I_2 \to 0$. \\
+    \cite{hinsche2023single} & Distribution learning & Thms.~1--4 & Pure Cliffords sample-learnable, yet one $T$-gate at depth $n^{\Omega(1)}$ makes evaluator learning LPN-hard despite simulability. \\
+    \cite{wang2025tight} (\textbf{Preprint}) & Uniform Pauli-norm & Thm.~1, Lem.~A.1, Thm.~A.1, Cor.~A.1, App.~B & Scales $\mathcal{O}(\LLip \norm{O}_\infty/\sqrt{m} + C\sqrt{\ln(2/\delta)/m})$ independent of $n, \Ldepth$; blind to barren plateaus and collapsed predictors. \\
+    \cite{kwon2026universal} & Inverse-FIM MLE & Sec.~III, Thms.~1--4, App.~B.4 & Small-error MLE sample complexity via diagonal inverse Fisher matrix of one repetition of a regular fixed-dim protocol. \\
+    \cite{rodriguezgrasa2026pac} (\textbf{Preprint}) & PAC-Bayes channel & Secs.~II.2, III.1, Thms.~1--5, Apps.~A--E & Perturbs PM/PTM weights around maximally depolarizing channel; perturbation scale tied to margin condition, not raw-angle norm. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{Unified Trilemma Taxonomy and Decision Tree}
+\label{sec:taxonomy}
+% =============================================================================
+
+Synthesizing Tables~\ref{tab:foundations}--\ref{tab:frameworks} yields a sharp structural classification of QML model regimes:
+
+\begin{itemize}
+  \item \textbf{Concentration Collapse Regime (Deep $2$-Design, Global FQK, Unital Noise):} Exponentially large DLA ($\dim(\dla_j) = 2^{\Omega(n)}$) or depth-linear unital noise ($\Ldepth = \Omega(n)$) collapses expectation variation across inputs and drives parameter gradients toward zero~\cite{ragone2024lie,larocca2025barren,thanasilp2024exponential,kairon2026equivalence}. Under a fixed binary POVM $M_\pm = \frac{1}{2}(I_n \pm O/B_O)$, normalized output concentration forces vanishing input--outcome mutual information and single-shot accuracy gain, while passive transcript distinguishability and finite-shot gradient resolution demand exponential shot budgets~\cite{vanerven2014renyi,rao1992information}.
+  \item \textbf{Simulable Trainable Regime (Poly-DLA, QCNNs, Locally Scrambling Shallow/Noisy):} Restricting $\dim(\dla) = \mathcal{O}(\operatorname{poly}(n))$, local light cones, or constant-rate noisy layers yields $\Omega(1/\operatorname{poly}(n))$ variance when $\dla_j$-purities are non-exponential~\cite{fontana2024characterizing,ragone2024lie}, yet places circuit dynamics in $\CSIM$ or $\QESIM$ via $\dla$-sim, LOWESA, or Pauli propagation~\cite{goh2025lie,cerezo2025does,bermejo2026quantum,angrisani2025classically,rudolph2026pauli}. The noisy random-circuit guarantee applies under the hypotheses of \cite[Theorems~1--3]{angrisani2026simulating}.
+  \item \textbf{Trap / Memorization Regime (Unstructured Shallow or Over-Parameterized):} Avoiding exponential concentration via shallow random initialization exposes superpolynomially dense bad WHRF traps~\cite{anschuetz2022quantum}, while uniform covering/Pauli-norm bounds~\cite{caro2021encoding,caro2022generalization,wang2025tight} fail to detect memorization of random labels~\cite{gilfuster2024understanding}.
+  \item \textbf{Surviving Advantage Seams:} Genuine non-dequantizable separations persist only where explicit structural barriers hold: (1) cryptographic classical-data maps ($\mathrm{DLP}/\mathrm{DCRA}$)~\cite{liu2021rigorous,gyurik2024exponential}; (2) non-Clifford distribution-learning hardness~\cite{hinsche2023single}; (3) problem-aligned projected/re-uploading models~\cite{huang2021power,jerbi2023quantum,sweke2025potential}; and (4) \textbf{quantum-data coherent-memory acquisition}, even when circuit evolution itself lies inside $\QESIM$~\cite{huang2022quantum,cerezo2025does}.
+\end{itemize}
+
+\begin{remark}[{Fixed Binary-Readout Trade-off Status, \pending{} (\texttt{ESC-003} \& \texttt{ESC-004})}]
+\label{rem:esc003-004}
+The repository frameworks note (\texttt{research/frameworks/concentration-generalization-trainability-tradeoff.md}, currently \texttt{status: blocked}) and companion barren-plateau working paper (\texttt{manuscripts/barren-plateaus/}) develop first-principles bounds for a fixed binary POVM $M_\pm = \frac{1}{2}(I_n \pm O/B_O)$:
+\begin{enumerate}
+  \item \emph{Unitary Invariance vs.\ Three Collapse Channels (Lemma~1, Prop.~2, \pending{}):} Any input-independent unitary $U(\params)$ preserves pre-measurement Sibson/Petz order-$2$ R\'enyi mutual information $I_2(X:Q)$ and collision mutual information $\Icoll(X:Q)$ identically; genuine collapse occurs strictly under (i) concentrating embeddings, (ii) CPTP noise channels, or (iii) post-measurement POVM registration ($I(X;\hat{Y}_{\params}) \le \Var_X[f_{\params}(X)]/(B_O^2 - \mu_{\params}^2)$ in nats).
+  \item \emph{Centered Generalization, Single-Shot Utility, and Detection (Thms.~3--5, \pending{}):} Under normalized concentration $\sup_{\inputvec}\abs{g_{\params}(\inputvec)-\E_X[g_{\params}]} \le \varepsilon$ ($g_{\params}=f_{\params}/B_O$), the centered generalization gap is bounded deterministically by $2\LLip B_O \varepsilon$, single-shot utility gain over the best constant classifier satisfies $\Delta_{\mathrm{util}} \le \frac{1}{2}\sqrt{v_{\params}} \le \sqrt{I(X;\hat{Y}_{\params})/2}$, and passive transcript detection at summed error $2\delta_{\mathrm{test}}$ requires $m\Mshots \ge 2(1-2\delta_{\mathrm{test}})^2 r_{\params}/v_{\params}$ where $r_{\params} = 1 - (\mu_{\params}/B_O)^2$ and $v_{\params} = \Var_X[g_{\params}]$.
+\end{enumerate}
+All quantitative inequalities in these two items remain \texttt{[DERIVED --- UNVERIFIED]} and \pending{} per \texttt{ESC-003} and \texttt{ESC-004} (which also tracks why general inverse-FIM rate inversions across $M_{\mathrm{shots}}$-shot blocks and architecture-wide regime claims remain open in \texttt{OQ-003}).
+\end{remark}
+
+Figure~\ref{fig:trilemma-tree} renders the unified decision tree classifying any candidate QML architecture across these regimes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize, align=center},
+  decision/.style={rectangle, rounded corners=3pt, draw=accent, fill=panelbg, thick, text width=3.0cm, inner sep=4pt},
+  outcome_bad/.style={rectangle, rounded corners=3pt, draw=warm, fill=warm!8, thick, text width=2.9cm, inner sep=4pt},
+  outcome_sim/.style={rectangle, rounded corners=3pt, draw=slate, fill=slate!10, thick, text width=2.9cm, inner sep=4pt},
+  outcome_good/.style={rectangle, rounded corners=3pt, draw=forest, fill=forest!10, thick, text width=3.0cm, inner sep=4pt},
+  arr/.style={->, >=latex, thick, draw=accent!85}
+]
+  \node[decision, text width=4.6cm] (root) at (0,0) {\textbf{QML Model $(V(\inputvec), \mathcal{E}_{\params}, O)$}\\Data type, DLA $\dla$, noise, and readout};
+
+  \node[decision] (qdata) at (-3.8,-1.85) {Input is unknown\\quantum data $\rho(\inputvec)$?};
+  \node[decision] (conc) at (3.4,-1.85) {Exponential concentration?\\$\dim(\dla_j)=2^{\Omega(n)}$, FQK, or noise};
+
+  \node[outcome_good] (oq008) at (-5.6,-3.95) {\textbf{Coherent-Memory Seam}\\2-copy Bell separation\\(\texttt{OQ-008}~\cite{huang2022quantum}, $\QESIM$)};
+  \node[outcome_bad] (oq010) at (-2.0,-3.95) {\textbf{Single-Input Blindness}\\Unknown $2$-design $U(\params)$:\\SWAP inv.\ (\texttt{OQ-010} Conj.)};
+
+  \node[outcome_bad] (bp) at (1.5,-3.95) {\textbf{Collapse Regime}\\$\Mshots=\Omega(b^n)$, vacuous gap\\(\cite{ragone2024lie,larocca2025barren,thanasilp2024exponential}, \texttt{OQ-003})};
+  \node[decision] (poly) at (5.1,-3.95) {Poly-DLA / local cone /\\noisy Pauli truncatable?};
+
+  \node[outcome_sim] (qesim) at (1.9,-6.05) {\textbf{Simulability Squeeze}\\Collapses to $\CSIM/\QESIM$\\(\cite{cerezo2025does,goh2025lie,bermejo2026quantum,angrisani2025classically})};
+  \node[decision, text width=3.2cm] (traps) at (5.5,-6.05) {Random shallow init.\ or\\unstructured uniform capacity?};
+
+  \node[outcome_bad] (whrf) at (2.2,-8.15) {\textbf{Traps / Memorization}\\WHRF traps~\cite{anschuetz2022quantum} or\\random-label fit~\cite{gilfuster2024understanding}};
+  \node[outcome_good, text width=3.3cm] (seam) at (5.9,-8.15) {\textbf{Candidate Advantage}\\Crypto.~\cite{liu2021rigorous,gyurik2024exponential}, re-upload~\cite{jerbi2023quantum},\\or structured \texttt{OQ-001/002/006}};
+
+  \draw[arr] (root) -- node[above left]{Quantum data} (qdata);
+  \draw[arr] (root) -- node[above right]{Classical data} (conc);
+  \draw[arr] (qdata) -- node[left]{Coherent memory\\+ known $U$} (oq008);
+  \draw[arr] (qdata) -- node[right]{Unknown $U$, pure\\$\rho$ (\texttt{OQ-010})} (oq010);
+  \draw[arr] (conc) -- node[left]{Yes} (bp);
+  \draw[arr] (conc) -- node[right]{No} (poly);
+  \draw[arr] (poly) -- node[left]{Yes} (qesim);
+  \draw[arr] (poly) -- node[right]{No} (traps);
+  \draw[arr] (traps) -- node[left]{Yes} (whrf);
+  \draw[arr] (traps) -- node[right]{No} (seam);
+\end{tikzpicture}
+\caption{Unified QML Trilemma decision tree routing models across concentration, classical simulability ($\CSIM/\QESIM$), WHRF/memorization traps, and surviving quantum-data or cryptographic seams.}
+\label{fig:trilemma-tree}
+\end{figure}
+
+% =============================================================================
+\section{Executable Quantum-Data $\QESIM$ Audit (\texttt{OQ-008} \& \texttt{OQ-010})}
+\label{sec:qesim-audit}
+% =============================================================================
+
+To ground the quantum-data seams in Figure~\ref{fig:trilemma-tree}, we executed a deterministic simulation witness in \texttt{simulations/qesim-coherent-memory-audit/} (\texttt{seed=42}) enforcing identical \texttt{StateOracle} copy budgets $N_{\mathrm{copies}} \in \{4, 16, 64, 256\}$ across coherent and single-copy learners. All numerical runs probe $n \in \{2, 4, 6\}$ qubits ($d \le 64$) and give finite-size evidence for the tested protocols.
+
+\subsection{\texttt{OQ-008} Coherent Bell vs.\ Single-Copy Shadows and Shadow-Fed $\dla$-sim}
+
+Following \cite[Theorem~1]{huang2022quantum}, the oracle hides either $H_0: \rho_0 = I_n / 2^n$ or $H_1: \rho_1(P, s) = (I_n + s P)/2^n$ ($s \in \{\pm 1\}$ random, unknown $P \in \mathcal{C}$) across three variants:
+\begin{enumerate}
+  \item \texttt{Pauli\_raw}: full non-identity Pauli set $\mathcal{C} = \Pauli_n \setminus \{I_n\}$ ($4^n - 1$ candidates), no evolution.
+  \item \texttt{QESIM\_evolved}: $\rho$ evolved through a known polynomial-DLA $\mathfrak{so}(2n)$ circuit $U_{\mathrm{QESIM}}$ (\texttt{ModelA\_polyDLA}, $\Ldepth = 2$, $R_Z + R_{XX}$ layers); Learner~1 coherently uncomputes $U_{\mathrm{QESIM}}^\dagger \otimes U_{\mathrm{QESIM}}^\dagger$ before Bell measurement, while single-copy learners are even granted single-copy uncomputation $U_{\mathrm{QESIM}}^\dagger$ to isolate the copy-budget separation.
+  \item \texttt{Majorana\_so2n\_subspace}: $P$ restricted to the $n(2n-1)$ Majorana-bilinear generators spanning $i\mathfrak{so}(2n)$ and evolved by $U_{\mathrm{QESIM}}$; single-copy learners measure $\rho_{\mathrm{evolved}}$ directly and feed classical shadows into exact $\dla$-sim inverse adjoint evolution $\hat{\mathbf{e}}_0 = U_{\mathrm{Ad}}^\top \hat{\mathbf{e}}(t)$~\cite{goh2025lie}.
+\end{enumerate}
+
+For every $Q \in \mathcal{P}_n$, measuring $M_{\mathrm{pairs}} = N_{\mathrm{copies}} / 2$ Bell pairs $(\mathbf{a}^{(t)}, \mathbf{b}^{(t)}) \in \{0,1\}^{2n}$ yields the exact unbiased estimator
+\[
+  \widehat{\Tr[Q\rho]^2} = (-1)^{n_Y(Q)} \frac{1}{M_{\mathrm{pairs}}} \sum_{t=1}^{M_{\mathrm{pairs}}} (-1)^{\langle \mathbf{x}(Q), \mathbf{a}^{(t)}\rangle + \langle \mathbf{z}(Q), \mathbf{b}^{(t)}\rangle},
+\]
+computed simultaneously across all $4^n$ Paulis via a $2n$-qubit Fast Walsh--Hadamard Transform. By contrast, single-copy local Pauli shadows ($\mathrm{Cl}(2)^{\otimes n}$) incur variance $3^{\mathrm{wt}(P)} - \Tr[P\rho]^2$ (exponential on typical Pauli weight $3n/4$), while global Clifford shadows ($\mathrm{Cl}(2^n)$) incur uniform variance $2^n + 1 - \Tr[P\rho]^2$~\cite{huang2020predicting,huang2022quantum}. The two Bell hypotheses are distinguished by thresholding the maximum score across candidates at $0.999$. The equal-prior shadow Bayes factors marginalize candidate and sign on the raw and uncomputed records. On the evolved Majorana subspace, the direct matching Bayes-factor rule serves as a heuristic, and the $\dla$-sim scores use inverse adjoint evolution. Table~\ref{tab:oq008-results} compares these fixed protocols on the tested grid.
+
+\begin{table}[htbp]
+  \centering\scriptsize
+  \caption{OQ-008 classification error over 200 balanced trials per cell (seed 42). Each cell gives Bell / local Pauli Bayes / local Pauli score / global Clifford Bayes / global Clifford score. The Majorana scores use shadow-fed inverse adjoint evolution.}
+  \label{tab:oq008-results}
+  \begin{tabular}{@{}rrccc@{}}
+    \toprule
+    $n$ & $N_{\mathrm{copies}}$ & Raw Pauli & $\QESIM$ evolved & Majorana subspace \\
+    \midrule
+    2 & 4 & 0.500/0.545/0.540/0.420/0.480 & 0.500/0.505/0.490/0.485/0.475 & 0.400/0.455/0.465/0.515/0.470 \\
+    2 & 16 & 0.035/0.315/0.415/0.425/0.430 & 0.035/0.340/0.455/0.370/0.380 & 0.010/0.355/0.430/0.340/0.385 \\
+    2 & 64 & 0.000/0.110/0.170/0.020/0.135 & 0.000/0.120/0.145/0.000/0.120 & 0.000/0.335/0.150/0.355/0.130 \\
+    2 & 256 & 0.000/0.000/0.060/0.000/0.050 & 0.000/0.000/0.080/0.000/0.080 & 0.000/0.445/0.055/0.465/0.070 \\
+    4 & 4 & 0.500/0.495/0.500/0.430/0.445 & 0.500/0.490/0.500/0.405/0.435 & 0.495/0.520/0.425/0.515/0.480 \\
+    4 & 16 & 0.325/0.470/0.485/0.480/0.470 & 0.335/0.495/0.480/0.455/0.460 & 0.045/0.495/0.505/0.490/0.495 \\
+    4 & 64 & 0.000/0.415/0.435/0.490/0.475 & 0.000/0.475/0.515/0.430/0.435 & 0.000/0.400/0.390/0.430/0.465 \\
+    4 & 256 & 0.000/0.280/0.325/0.085/0.260 & 0.000/0.265/0.350/0.045/0.205 & 0.000/0.455/0.235/0.425/0.100 \\
+    6 & 4 & 0.500/0.480/0.500/0.505/0.515 & 0.500/0.540/0.500/0.535/0.515 & 0.500/0.480/0.495/0.510/0.490 \\
+    6 & 16 & 0.500/0.450/0.500/0.535/0.480 & 0.500/0.480/0.500/0.500/0.485 & 0.115/0.500/0.490/0.505/0.500 \\
+    6 & 64 & 0.000/0.405/0.525/0.465/0.510 & 0.000/0.470/0.495/0.480/0.475 & 0.000/0.470/0.455/0.520/0.495 \\
+    6 & 256 & 0.000/0.400/0.455/0.460/0.510 & 0.000/0.425/0.515/0.505/0.485 & 0.000/0.460/0.335/0.410/0.440 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+At $n=6$, Bell errors at $N_{\mathrm{copies}}=16$ were $0.500$, $0.500$, and $0.115$ in table order. The first grid point where all three variants met the $0.05$ target was $N_{\mathrm{copies}}=64$, with zero observed Bell errors and single-copy errors from $0.405$ to $0.525$. The grid tests 4 and 16 below the proposed 32-copy cap. The target at 32 copies remains unresolved.
+
+\subsection{\texttt{OQ-010} Pure-State $k_{\mathrm{mem}} = 2$ SWAP Invariance and Mixed Control}
+
+To probe \texttt{OQ-010}, we evolve pure product-encoded states $\ket{\psi(\inputvec)} = \bigotimes_{j=0}^{n-1} R_Y(x_j)\ket{0}$ ($K = 24$ inputs) under unknown exponential-DLA \texttt{ModelB\_HEA} circuits ($\Ldepth = 2n$, 12 draws) and Haar-random $\mathcal{U}(2^n)$ unitaries (6 draws at each of $n \in \{2, 4\}$). Across all $n \in \{2, 4, 6\}$, the single-input 2-copy SWAP test yields $\Tr[\mathrm{SWAP}\,(U\rho(\inputvec)U^\dagger)^{\otimes 2}] = 1.000000$ identically across inputs and SWAP-outcome mutual information consistent with zero at numerical precision (while pre-measurement $\Icoll(X:Q)$ remains strictly positive). Conversely, a mixed-purity control with input-dependent purity breaks isospectrality and leaks nonzero SWAP mutual information, explaining why \texttt{OQ-010} requires pure (or isospectral) embeddings. Higher-copy invariance for $\kmem > 2$ remains \texttt{[CONJECTURE]} (Table~\ref{tab:oq010-results}).
+
+\begin{table}[htbp]
+  \centering\scriptsize
+  \caption{OQ-010 with 24 inputs per ensemble. The exact pure-state SWAP mean rounds to $1$ in every row, and all sampled means equal $1$ (32 shots on each of four inputs per draw). Information is in nats.}
+  \label{tab:oq010-results}
+  \begin{tabular}{@{}rlrrrrr@{}}
+    \toprule
+    $n$ & Ensemble & Draws & Max.\ purity error & Pure SWAP MI & Evolved $\Icoll$ & Mixed SWAP MI \\
+    \midrule
+    2 & HEA & 12 & $1.776357\times 10^{-15}$ & $2.636780\times 10^{-16}$ & 1.313432 & 0.140731 \\
+    2 & Haar & 6 & $1.776357\times 10^{-15}$ & $9.251859\times 10^{-18}$ & 1.313432 & 0.140731 \\
+    4 & HEA & 12 & $3.774758\times 10^{-15}$ & $2.296357\times 10^{-16}$ & 2.355366 & 0.183663 \\
+    4 & Haar & 6 & $1.887379\times 10^{-15}$ & $2.821817\times 10^{-16}$ & 2.355366 & 0.183663 \\
+    6 & HEA & 12 & $4.218847\times 10^{-15}$ & $1.110223\times 10^{-16}$ & 2.887503 & 0.195052 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Gate-Level Qiskit 2.6.2 and OpenQASM 3.0 Hardware Audit}
+
+At $n=2,4$, exact Qiskit statevectors agreed with NumPy to a maximum absolute difference of $2.220446\times 10^{-16}$ for Bell probabilities and $6.753118\times 10^{-16}$ for distinct-input SWAP expectations. The largest OpenQASM~3.0 statevector round-trip difference was $2.193901\times 10^{-15}$ across 9 logical exports. The 4096-shot checks returned $1$ for the target Bell statistic and same-input SWAP at both sizes and for the purified mixed-state Bell control at $n=2$.
+
+Table~\ref{tab:hardware-witnesses} uses 4096 shots per circuit and seed 42 in each mode. The synthetic nine-qubit target uses \texttt{GenericBackendV2} with Qiskit Aer and optimization level 1. The compiler reduces the raw and uncomputed Bell circuits to equal ISA depth and two-qubit gate counts. The ISA export contains five circuits. Both modes ran locally, with zero QPU submissions.
+
+\begin{table}[htbp]
+  \centering\scriptsize
+  \caption{Five gate-level witnesses with NumPy expectation references and sampled estimates. ISA depth and two-qubit gate counts come from the synthetic backend. Values are rounded.}
+  \label{tab:hardware-witnesses}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Witness & Qubits & ISA depth & 2q gates & NumPy & Statevector & Noisy Aer \\
+    \midrule
+    Raw Bell & 8 & 8 & 4 & 1.000000000 & 1.000000000 & 0.957031250 \\
+    $\QESIM$ Bell & 8 & 8 & 4 & 1.000000000 & 1.000000000 & 0.943359375 \\
+    Purified mixed Bell & 6 & 13 & 6 & 1.000000000 & 1.000000000 & 0.956542969 \\
+    Same-input SWAP & 9 & 65 & 48 & 1.000000000 & 1.000000000 & 0.811035156 \\
+    Distinct-input SWAP & 9 & 65 & 48 & 0.147601726 & 0.162109375 & 0.135742188 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Registered Open Problems Ledger (\texttt{OQ-001}--\texttt{OQ-015})}
+\label{sec:open-questions}
+% =============================================================================
+
+Table~\ref{tab:oq-ledger} catalogs all 15 open questions registered in \texttt{research/OPEN\_QUESTIONS.md}, preserving their epistemic classification (\texttt{Open Hypothesis} vs.\ \texttt{Conjecture}) and open blocker status on \texttt{OQ-003} (\texttt{ESC-003}/\texttt{ESC-004}).
+
+\begin{table}[htbp]
+  \centering\scriptsize
+  \caption{Complete ledger of registered open questions (\texttt{OQ-001}--\texttt{OQ-015}).}
+  \label{tab:oq-ledger}
+  \begin{tabularx}{\textwidth}{@{}p{0.08\linewidth}p{0.13\linewidth}p{0.14\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{ID} & \textbf{Focus Area} & \textbf{Type / Status} & \textbf{Concise Statement \& Primary Anchors} \\
+    \midrule
+    \texttt{OQ-001} & Variational & Open Hyp.\ (open) & Can structured non-poly-DLA circuits preserve $\Omega(1/\operatorname{poly}(n))$ variance outside $\QESIM$ without WHRF local traps~\cite{anschuetz2022quantum,ragone2024lie,fontana2024characterizing,cerezo2025does,bermejo2026quantum}? \\
+    \texttt{OQ-002} & Primitives & Open Hyp.\ (open) & Sharp boundary between non-concentrating projected/cryptographic kernels and RFF/Pauli-propagation surrogates~\cite{sweke2025potential,angrisani2025classically,rudolph2026pauli,kairon2026equivalence,huang2021power,liu2021rigorous,gyurik2024exponential}. \\
+    \texttt{OQ-003} & Frameworks & Open Hyp.\ (blocked) & Quantitative concentration--generalization--trainability trade-off coupling bounds, inverse-FIM/shot cost, and collapse (\texttt{ESC-004}, \pending{})~\cite{banchi2021generalization,rodriguezgrasa2026pac,kwon2026universal,larocca2025barren}. \\
+    \texttt{OQ-004} & Foundations & Open Hyp.\ (open) & Can FIM spectral functionals and PAC-Bayes norms separate benign generalization from random-label memorization~\cite{kwon2026universal,rodriguezgrasa2026pac,gilfuster2024understanding,jerbi2023quantum,caro2021encoding,caro2022generalization}? \\
+    \texttt{OQ-005} & Primitives & Open Hyp.\ (open) & Do gradient-descent parameter correlations preserve Pauli-path compactness for trained-trajectory surrogates~\cite{angrisani2025classically,rudolph2026pauli,goh2025lie}? \\
+    \texttt{OQ-006} & Foundations & Open Hyp.\ (open) & Can symmetry-constrained encodings achieve simultaneous non-dequantizability and poly sample complexity on natural AI tasks~\cite{huang2021power,kubler2021inductive,jerbi2023quantum,gyurik2024exponential}? \\
+    \texttt{OQ-007} & Variational & Open Hyp.\ (open) & Can warm starts evade WHRF traps without global-minimum knowledge or $\QESIM$ collapse~\cite{anschuetz2022quantum,cerezo2025does,larocca2025barren}? \\
+    \texttt{OQ-008} & Frameworks & \textbf{Conjecture} (open) & Coherent-memory quantum-data separations survive even when circuit dynamics fall inside $\QESIM$~\cite{cerezo2025does,goh2025lie,huang2022quantum,hinsche2023single}. \\
+    \texttt{OQ-009} & Frameworks & Open Hyp.\ (open) & Non-unital noise at linear depth sustaining $\Omega(1/\operatorname{poly}(n))$ readout MI collapses to $\mathcal{O}(\log n)$ trailing layers or needs active suppression~\cite[Theorems~3 and~7]{angrisani2026simulating}. \\
+    \texttt{OQ-010} & Frameworks & \textbf{Conjecture} (open) & No single-input $\kmem = \mathcal{O}(\operatorname{poly}(n))$ POVM rescues unknown exponential-DLA $2$-design plateaus on pure/isospectral states~\cite{ragone2024lie,huang2022quantum,kwon2026universal}. \\
+    \texttt{OQ-011} & Variational & Open Hyp.\ (open) & Support-indexed gradient-variance interpolation between global and local regimes of \cite{cerezo2021cost}. \\
+    \texttt{OQ-012} & Variational & Open Hyp.\ (open) & Approximate local $2$-design tolerance preserving \cite{cerezo2021cost} upper/lower bounds vs.\ depth and light cones. \\
+    \texttt{OQ-013} & Frameworks & Open Hyp.\ (open) & Mesoscopic observable-support window $\ksupp(n) = \Theta(\log n)$: joint governance of gradient variance, readout MI, and classical light cones~\cite{cerezo2021cost,angrisani2025classically,cerezo2025does}. \\
+    \texttt{OQ-014} & Variational & \textbf{Conjecture} (open) & Additive ($\varepsilon_{\mathrm{add}}$) vs.\ multiplicative ($\varepsilon_{\mathrm{rel}}$) asymmetry for approximate local $2$-design tolerances (\texttt{ESC-003})~\cite{cerezo2021cost,dankert2009exact}. \\
+    \texttt{OQ-015} & Frameworks & Open Hyp.\ (open) & Can adaptive closed-loop transcripts or near-boundary readouts separate $(m, \Mshots, T)$ from passive binary-POVM learners (\texttt{ESC-004})~\cite{huang2022quantum,anschuetz2022quantum,kwon2026universal}? \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{Reviewer Verification Checklist and Conclusions}
+\label{sec:conclusion}
+% =============================================================================
+
+Before claiming a theoretical quantum learning advantage or interpreting empirical QML benchmarks, researchers should audit six diagnostic gates established across this corpus:
+\begin{enumerate}
+  \item \textbf{DLA and Subspace Audit:} Compute $\dim(\dla_j)$ and state/observable projections $\mathcal{P}_{\dla_j}(\rho), \mathcal{P}_{\dla_j}(O)$~\cite{ragone2024lie,fontana2024characterizing}; if polynomial, verify whether $\CSIM/\QESIM$ surrogates already solve the task~\cite{goh2025lie,cerezo2025does}.
+  \item \textbf{Concentration and Readout Audit:} Check both loss/kernel variance and normalized readout variance $v_{\params} = \Var_X[f_{\params}(X)]/B_O^2$ alongside finite-shot SNR~\cite{larocca2025barren,thanasilp2024exponential,kairon2026equivalence}.
+  \item \textbf{Generalization vs.\ Collapse Check:} Never report small empirical-vs.-test risk gaps~\cite{wang2025tight} without reporting baseline constant-classifier accuracy, non-uniform capacity/mutual-information behavior~\cite{banchi2021generalization,rodriguezgrasa2026pac}, and random-label memorization controls~\cite{gilfuster2024understanding}.
+  \item \textbf{Trap and Optimization Audit:} For shallow non-concentrating ans\"atze, verify evasion of WHRF trap saturation~\cite{anschuetz2022quantum} without assuming knowledge of the global minimum.
+  \item \textbf{Surrogate and Noise Audit:} Compare against RFF~\cite{sweke2025potential}, $\mathrm{SQ}_\phi$ sketching~\cite{chia2022sampling}, and truncated Pauli propagation~\cite{angrisani2025classically,rudolph2026pauli}, including the noisy-ensemble setting of \cite[Theorems~1--3]{angrisani2026simulating}.
+  \item \textbf{Access-Model Parity:} When benchmarking quantum-data or coherent-memory tasks (\texttt{OQ-008}, \texttt{OQ-010}), enforce identical state-copy budgets across quantum and classical learners~\cite{huang2020predicting,huang2022quantum}.
+\end{enumerate}
+
+\paragraph{Conclusions.}
+The 30-paper synthesis shows that barren plateaus, kernel concentration, trap proliferation, vacuous generalization, and classical simulability form a single coupled geometry. Genuine quantum learning advantages survive along restricted seams—cryptographic classical encodings, non-Clifford distribution hardness, structured projected/re-uploading models, and coherent-memory quantum-data acquisition inside $\QESIM$. Resolving the remaining open questions (\texttt{OQ-001}--\texttt{OQ-015}) and completing maintainer verification of \texttt{ESC-003} and \texttt{ESC-004} will sharpen the boundary between classically dequantizable heuristics and provably useful QML architectures.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../../bibliography/references}
+\end{document}

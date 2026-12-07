@@ -1,0 +1,10 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+bit[4] meas;
+rz(-pi) $0;
+x $0;
+barrier $0, $1, $2, $3;
+meas[0] = measure $0;
+meas[1] = measure $1;
+meas[2] = measure $2;
+meas[3] = measure $3;

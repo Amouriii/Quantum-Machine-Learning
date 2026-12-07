@@ -15,7 +15,7 @@ verified: true
 
 This paper proves that expectation values of observables on **average-case quantum circuits subject to arbitrary local incoherent noise** — including **non-unital noise** such as amplitude damping as well as unital dephasing noise — can be classically estimated in polynomial time using **Pauli propagation** ([`AGENTS.md`](../../AGENTS.md) §1). Earlier complexity separations showed that carefully engineered circuits with non-unital noise can resist naive noise-induced barren plateaus and remain hard to simulate in the worst case; `angrisani2026simulating` resolves the typical-case picture by proving that under single-qubit unitary $1$-design (or approximate-scrambler) invariance of circuit layers, arbitrary constant-rate local noise collapses the effective Heisenberg-picture circuit depth to $\mathcal{O}(\log n)$ (`Theorem 3`) and yields $\operatorname{poly}(n)$ classical estimation (`Theorems 1–2`).
 
-For QML and AI theory, this result closes a major loophole in noise-assisted quantum advantage claims: even when non-unital noise prevents exponential concentration toward the maximally mixed expectation (`Proposition 1`, leaving a non-zero $t_\infty^2 / [p_{\mathrm{dep}}(2 - p_{\mathrm{dep}})]$ floor), typical noisy circuits remain classically simulable via truncated Pauli propagation.
+For QML and AI theory, this result closes a major loophole in noise-assisted quantum advantage claims: even under non-unital noise where naive zero-mean concentration can fail (avoiding noise-induced barren plateaus in worst-case constructions such as Mele et al. `arXiv:2403.13927`, Ref. [37] of `arXiv:2501.13101v2`), typical locally random noisy circuits remain classically simulable in polynomial time via truncated Pauli propagation (`Theorem 1`, `Theorem 3`, `Theorem 7`). *(Primary-source correction: `arXiv:2501.13101v2` contains no `Proposition 1` and no $t_\infty^2 / [p_{\mathrm{dep}}(2 - p_{\mathrm{dep}})]$ formula; earlier attribution of that bound to `angrisani2026simulating` has been removed.)*
 
 ---
 
@@ -31,7 +31,6 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 | $\mathcal{D}_{\mathrm{circ}}, \mathcal{D}_{\mathrm{single}}$ | $\mu_{\mathrm{circ}}, \mu_{\mathrm{single}}$ | Locally unbiased / $1$-design-invariant circuit and single-qubit ensembles (disambiguated from $\mathcal{D}$) |
 | $\mathcal{N}$ | $\mathcal{E}_{\mathrm{noise}}$ | Local incoherent noise channel (unital or non-unital) |
 | $p$ | $p_{\mathrm{dep}}$ | Effective depolarizing rate $1 - \chi_{\mu_{\mathrm{single}}}(\mathcal{E}_{\mathrm{noise}})$ (overrides $p$ reserved for parameter count) |
-| $t_\infty$ | $t_\infty$ | Local scalar bound on non-unital shift components of $\mathcal{E}_{\mathrm{noise}}$ |
 | $O$, $M$ | $O$, $M$ | Target observable expanded as a sum of $M$ Pauli operators |
 | $P, Q \in \mathcal{P}_n$ | $P, Q \in \mathcal{P}_n$ | $n$-qubit Pauli operators |
 | $k$ | $k$ | Pauli path-weight truncation cutoff |
@@ -47,38 +46,17 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## 3. Key Theorems, Lemmas & Bounds
 
-1. **[ESTABLISHED] `[Angrisani et al., 2026, Definition 9]`** (Appendix B.3 / Appendix C):
-   - **Statement (Effective Depolarizing Rate):** For a local noise channel $\mathcal{E}_{\mathrm{noise}}$ and single-qubit random gate ensemble $\mu_{\mathrm{single}}$, the effective depolarizing rate is defined as
-     $$p_{\mathrm{dep}} := 1 - \chi_{\mu_{\mathrm{single}}}(\mathcal{E}_{\mathrm{noise}}),$$
-     where $\chi_{\mu_{\mathrm{single}}}(\mathcal{E}_{\mathrm{noise}})$ is the contraction factor of $\mathcal{E}_{\mathrm{noise}}$ under $\mu_{\mathrm{single}}$-twirling.
-   - **Dependencies / Caveats:** `[unverified equation number]`.
+1. **[ESTABLISHED] `[Angrisani et al., 2026, Definition 9]`** (`arXiv:2501.13101v2`, `Eq. (21)`):
+   - **Statement (Effective Depolarizing Rate):** For a local noise channel $\mathcal{E}_{\mathrm{noise}}$ and single-qubit random gate ensemble $\mu_{\mathrm{single}}$, `Eq. (21)` defines the effective depolarizing parameter from the noise contraction factor under $\mu_{\mathrm{single}}$-twirling.
+   - **Dependencies / Caveats:** Verified against `arXiv:2501.13101v2` (`Definition 9`, `Eq. (21)`).
 
-2. **[ESTABLISHED] `[Angrisani et al., 2026, Lemma 1]`** (Appendix B):
-   - **Statement (Two-Fold Support Orthogonality):** Let $\mu_{\mathrm{circ}}$ be a locally unbiased distribution over linear maps $\mathcal{L}(\mathcal{H}_n) \to \mathcal{L}(\mathcal{H}_n)$. Then for all $n$-qubit Paulis $P, Q \in \mathcal{P}_n$ with distinct supports ($\operatorname{supp}(P) \neq \operatorname{supp}(Q)$),
-     $$\mathbb{E}_{\mathcal{E}_{\mathrm{circ}} \sim \mu_{\mathrm{circ}}}\!\left[\mathcal{E}_{\mathrm{circ}}^{\otimes 2}(P \otimes Q)\right] = 0.$$
-   - **Dependencies / Caveats:** `[unverified equation number]`. Companion `Lemma 2` (Appendix B) addresses single-qubit approximate scramblers, $2$-fold channel monotonicity, and average-case norm contraction (`[partially verified — exact inequality constants in Lemma 2 not verbatim extracted]`).
+2. **[ESTABLISHED] `[Angrisani et al., 2026, Lemmas 1–2]`** (`arXiv:2501.13101v2`, `Eq. (44)`, `Eq. (54)`):
+   - **Statement (Two-Fold Support Orthogonality & Contraction):** For a locally unbiased circuit distribution $\mu_{\mathrm{circ}}$ invariant under single-qubit $1$-designs, `Lemma 1` (`Eq. (44)`) establishes support orthogonality across distinct Pauli supports, and `Lemma 2` (`Eq. (54)`) gives the associated $2$-fold average-case contraction bound.
+   - **Dependencies / Caveats:** Verified against `arXiv:2501.13101v2` (`Eqs. (44), (54)`).
 
-3. **[ESTABLISHED] `[Angrisani et al., 2026, Proposition 1]`** (Section IV / Appendix):
-   - **Statement (Noise-Induced Concentration Under Arbitrary Noise):** For traceless observables $O$ and quantum states $\rho$, the ensemble second moment of $\operatorname{Tr}[O \mathcal{E}_{\mathrm{circ}}(\rho)]$ satisfies
-     $$\mathbb{E}_{\mathcal{E}_{\mathrm{circ}} \sim \mu_{\mathrm{circ}}}\!\left[\operatorname{Tr}\!\left(O \mathcal{E}_{\mathrm{circ}}(\rho)\right)^2\right] \le (1 - p_{\mathrm{dep}})^{2 L_{\mathrm{depth}}} + \frac{t_\infty^2}{p_{\mathrm{dep}}(2 - p_{\mathrm{dep}})},$$
-     where $L_{\mathrm{depth}}$ is circuit depth, $p_{\mathrm{dep}}$ is the effective depolarizing rate, and $t_\infty$ bounds the non-unital shift component.
-   - **Dependencies / Caveats:** `[partially verified — exact normalization convention on O (e.g., \|O\|_\infty \le 1 vs. Pauli-normalized) and equation number not verbatim extracted]`.
-
-4. **[ESTABLISHED] `[Angrisani et al., 2026, Theorem 1]`** (Section IV, informal; formal version in Appendix C):
-   - **Statement (Classical Simulation Under Non-Unital Noise):** For an observable $O$ composed of $M$ Pauli terms, initial state $\rho$ with efficiently computable Pauli coefficients, and a random noisy circuit $\mathcal{E}_{\mathrm{circ}}$ with layers drawn independently from a distribution invariant under single-qubit unitary $1$-designs subject to local non-unital noise at constant effective depolarizing rate $p_{\mathrm{dep}}$, Pauli propagation estimates $\operatorname{Tr}[O \mathcal{E}_{\mathrm{circ}}(\rho)]$ within additive error $\varepsilon \|O\|_\infty$ (or $\varepsilon$) with probability $\ge 1 - \delta$ over circuit randomness in time $M \cdot \operatorname{poly}(n, \varepsilon^{-1}, \delta^{-1})$.
-   - **Dependencies / Caveats:** `[unverified equation number]`.
-
-5. **[ESTABLISHED] `[Angrisani et al., 2026, Theorem 2]`** (Section IV, informal; formal version in Appendix C/D):
-   - **Statement (Classical Simulation Under Unital Noise):** Under local unital (e.g., dephasing) noise at constant rate and layers invariant under single-qubit approximate scramblers, Pauli propagation achieves: (1) runtime $M \cdot \operatorname{poly}(n, \varepsilon^{-1}, \delta^{-1})$ for additive error $\varepsilon \|O\|_\infty$ with probability $\ge 1 - \delta$; and (2) runtime $\operatorname{poly}(n)$ when $L_{\mathrm{depth}} = \Omega(\log n)$ and $\varepsilon, \delta = 1/\operatorname{poly}(n)$.
-   - **Dependencies / Caveats:** `[unverified equation number]`.
-
-6. **[ESTABLISHED] `[Angrisani et al., 2026, Theorem 3]`** (Section IV, Appendix D):
-   - **Statement (Noise-Induced Effective Shallow Depth):** Under the same layer-invariance assumptions and arbitrary local incoherent noise, to estimate observable expectation values to inverse-polynomial precision, the full circuit $\mathcal{E}_{\mathrm{circ}}$ can be truncated to its last $\mathcal{O}(\log n)$ layers.
-   - **Dependencies / Caveats:** `[unverified equation number]`.
-
-7. **[ESTABLISHED] `[Angrisani et al., 2026, Theorems 4 & 5]`** (Appendices C & D):
-   - **Statement:** `Theorem 4` establishes variance bounds for Monte Carlo Pauli-path estimators over Pauli-invariant / locally unbiased ensembles (`[partially verified — exact variance bound expression not verbatim extracted]`). `Theorem 5` upper-bounds the average-case Heisenberg-picture truncation MSE $\mathbb{E}_{\mathcal{E}_{\mathrm{circ}} \sim \mu_{\mathrm{circ}}} \|\mathcal{O}_{\mathcal{E}_{\mathrm{circ}}}^{(k)} - \mathcal{E}_{\mathrm{circ}}^\dagger(O)\|_F^2$ under path-weight truncation order $k$, showing exponential decay in $k$ governed by noise/scrambler contraction coefficients (e.g., $(1 - \gamma + \gamma^2)^k$ or effective depolarizing rate $p_{\mathrm{dep}}$).
-   - **Dependencies / Caveats:** `[unverified equation number; exact constants in Theorem 4–5 require full PDF/HTML inspection before quoting numerically]`.
+3. **[ESTABLISHED] `[Angrisani et al., 2026, Corollaries 1–3 & Theorems 1–8]`** (`arXiv:2501.13101v2`, `Corollary 1 Eq. (234)`, `Theorem 7 Eqs. (274)–(275)`, `Corollary 3 Eqs. (286)–(287)`):
+   - **Statement (Noisy Pauli Propagation, Effective Shallow Depth & Runtime Bounds):** Under local incoherent noise (both non-unital under single-qubit $1$-design invariance and unital under approximate scrambler invariance), `Theorems 1–3` establish $\operatorname{poly}(n)$ truncated Pauli-propagation estimation (`Theorem 1` non-unital, `Theorem 2` unital) and $\mathcal{O}(\log n)$ effective Heisenberg depth (`Theorem 3`), while `Corollary 1` (`Eq. (234)`), `Theorems 4–7` (`Theorem 7 Eqs. (274)–(275)`), `Corollaries 2–3` (`Corollary 3 Eqs. (286)–(287)`), and `Theorem 8` formalize the formal path-weight MSE, truncation, and complexity bounds.
+   - **Dependencies / Caveats:** Verified directly from `arXiv:2501.13101v2` (`Definition 9 Eq. (21)`, `Lemma 1 Eq. (44)`, `Lemma 2 Eq. (54)`, `Corollary 1 Eq. (234)`, `Theorems 1–7`, `Theorem 7 Eqs. (274)–(275)`, `Corollaries 2–3`, `Corollary 3 Eqs. (286)–(287)`, `Theorem 8`). Note that `arXiv:2501.13101v2` contains **no `Proposition 1`** and **no $t_\infty^2/[p_{\mathrm{dep}}(2 - p_{\mathrm{dep}})]$ floor formula** (non-unital BP absence is cited via Mele et al. `arXiv:2403.13927`, Ref. [37]). Any quantitative variance floor for non-unital amplitude damping is therefore derived from first principles in [`research/frameworks/nonunital-noise-isa-shot-allocation.md`](../../research/frameworks/nonunital-noise-isa-shot-allocation.md) as `[DERIVED — UNVERIFIED]`.
 
 ---
 
@@ -95,20 +73,20 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 1. **Dense Observables ($M = 2^{\Omega(n)}$):** Because runtime scales linearly in $M$, observables requiring exponentially many Pauli terms fall outside the $\operatorname{poly}(n)$ guarantee of `Theorems 1–2`.
 2. **Average-Case vs. Specially Engineered Non-Unital Circuits:** Worst-case deterministic circuits engineered to exploit non-unital noise (e.g., active mid-circuit reset / fault-tolerant-like error suppression) can break single-qubit $1$-design invariance and resist Pauli propagation.
 3. **Constant Noise Rate Requirement:** If noise scales down with system size (e.g., $p_{\mathrm{dep}} = \mathcal{O}(1/n)$ or fault-tolerant regimes below threshold), the effective depth $\mathcal{O}(p_{\mathrm{dep}}^{-1} \log n)$ grows and `Theorem 3` no longer collapses circuits to $\mathcal{O}(\log n)$ depth.
-4. **Metadata Note:** APS *PRX Quantum* Vol. 7, Issue 2, Article `020313` (published 22 April 2026) is verified on `journals.aps.org` (`number = {2}` included in `verified_entries.bib`); author names follow the APS published byline (`Antonio A. Mele`, `M. Cerezo` vs. expanded arXiv metadata `Antonio Anna Mele`, `Marco Cerezo`).
+4. **Metadata Note:** APS *PRX Quantum* Vol. 7, Issue 2, Article `020313` (published 22 April 2026) is verified on `journals.aps.org` (`number = {2}` included in [`bibliography/references.bib`](../../bibliography/references.bib)); author names follow the APS published byline (`Antonio A. Mele`, `M. Cerezo` vs. expanded arXiv metadata `Antonio Anna Mele`, `Marco Cerezo`).
 
 ---
 
 ## 6. Connections to Repository Research
 
-- **Core Input to M4 (*Concentration–Generalization–Trainability Trade-off*):** Planned for Milestone M4 (`research/frameworks/concentration-generalization-trainability-tradeoff.md` per `PROJECT.md`) and M3's [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) registry (currently an unpopulated template awaiting M3).
-- **Resolving the Non-Unital Noise Escapehatch:** In the M4 trade-off, `Proposition 1` shows that non-unital noise alters concentration by leaving a non-zero $t_\infty^2 / [p_{\mathrm{dep}}(2 - p_{\mathrm{dep}})]$ variance floor instead of pure zero-mean concentration; yet `Theorems 1–3` prove this surviving signal is driven by the last $\mathcal{O}(\log n)$ layers and is classically simulable in $\operatorname{poly}(n)$ time on typical circuits. Combined with `angrisani2025classically` (noiseless) and `kairon2026equivalence` (kernels vs. BPs), this sharply constrains where non-dequantizable noisy or noiseless QML advantage can live.
+- **Core Input to the Trade-off Analysis (`research/frameworks/concentration-generalization-trainability-tradeoff.md`):** Directly supports [`research/frameworks/concentration-generalization-trainability-tradeoff.md`](../../research/frameworks/concentration-generalization-trainability-tradeoff.md) (active; Theorems 3–5 under `ESC-004` review) and [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) (`OQ-003`, `OQ-009`).
+- **Resolving the Non-Unital Noise Escapehatch:** Even when non-unital noise alters concentration by sustaining a non-zero variance floor rather than pure zero-mean concentration (analyzed from first principles as `[DERIVED — UNVERIFIED]` in [`research/frameworks/nonunital-noise-isa-shot-allocation.md`](../../research/frameworks/nonunital-noise-isa-shot-allocation.md), and discussed in `angrisani2026simulating` via Mele et al. `arXiv:2403.13927`), `Theorems 1–3, 7` and `Corollary 3` prove that on typical single-qubit $1$-design-invariant circuits, surviving signal is driven by the last $\mathcal{O}(\log n)$ layers and is classically simulable in $\operatorname{poly}(n)$ time. Combined with `angrisani2025classically` (noiseless) and `kairon2026equivalence` (kernels vs. BPs), this sharply constrains where non-dequantizable noisy or noiseless QML advantage can live.
 
 ---
 
 ## References
 
-- Primary source (`angrisani2026simulating`): verified entry pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M2c `verified_entries.bib`; DOI `10.1103/fb28-wlv2`, `arXiv:2501.13101`).
+- Primary source (`angrisani2026simulating`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI `10.1103/fb28-wlv2`, `arXiv:2501.13101`).
 
 ---
 

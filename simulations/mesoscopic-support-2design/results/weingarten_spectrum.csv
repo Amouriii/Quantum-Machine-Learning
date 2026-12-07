@@ -1,0 +1,4 @@
+n,operator_dimension,eigenvalue_one_multiplicity,eigenvalue_zero_multiplicity,max_action_error
+4,65536,2,65534,0.0
+6,16777216,2,16777214,0.0
+8,4294967296,2,4294967294,0.0

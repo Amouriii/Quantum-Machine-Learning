@@ -97,7 +97,7 @@ In `kubler2021inductive`, **$d$ denotes the number of qubits** ($\dim(\mathcal{H
 
 ## References
 
-- Primary source (`kubler2021inductive`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (`arXiv:2106.03747`; NeurIPS 2021 URL `https://proceedings.neurips.cc/paper/2021/hash/69adc1e107f7f7d035d7baf04342e1ca-Abstract.html`).
+- Primary source (`kubler2021inductive`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`arXiv:2106.03747`; NeurIPS 2021 URL `https://proceedings.neurips.cc/paper/2021/hash/69adc1e107f7f7d035d7baf04342e1ca-Abstract.html`).
 - Related internal notes: [`huang2021power.md`](huang2021power.md), [`jerbi2023quantum.md`](jerbi2023quantum.md), [`thanasilp2024exponential.md`](thanasilp2024exponential.md).
 
 ---

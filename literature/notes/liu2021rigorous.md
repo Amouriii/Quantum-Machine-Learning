@@ -6,7 +6,7 @@ year: 2021
 venue: "Nature Physics 17(9), 1013--1017"
 identifier: "DOI: 10.1038/s41567-021-01287-z | arXiv:2010.02174"
 focus_areas: [foundations, learning-primitives]
-verified: true # Verified via primary sources; staged in M1 verified_entries.bib for M3 merge into bibliography/references.bib
+verified: true # Verified via primary sources; consolidated in bibliography/references.bib
 ---
 
 # A rigorous and robust quantum speed-up in supervised machine learning (`liu2021rigorous`)
@@ -73,13 +73,13 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
 
 - Directly motivates `gyurik2024exponential` (`literature/notes/gyurik2024exponential.md`), which refines evaluation-hardness vs. identification-hardness separations beyond $\mathrm{DLP}$.
 - Contrasts with kernel concentration analyses (`huang2021power`, `thanasilp2024exponential`, `kubler2021inductive`): `liu2021rigorous` avoids exponential kernel concentration precisely by embedding group-theoretic algebraic structure into $U(x)$ rather than using generic hardware-efficient ansätze.
-- Relevant to the planned comparative review (`literature/reviews/qml-theoretical-bottlenecks-survey.md`) and open questions on structural inductive biases enabling genuine quantum kernel advantage in [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md).
+- Relevant to the comparative review (`literature/reviews/qml-theoretical-bottlenecks-survey.md`) and open questions on structural inductive biases enabling genuine quantum kernel advantage in [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md).
 
 ---
 
 ## References
 
-- Primary source (`liu2021rigorous`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1038/s41567-021-01287-z`, `arXiv:2010.02174`).
+- Primary source (`liu2021rigorous`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1038/s41567-021-01287-z`, `arXiv:2010.02174`).
 
 ---
 

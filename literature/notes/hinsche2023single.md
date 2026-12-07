@@ -83,7 +83,7 @@ Following [`NOTATION.md`](../../NOTATION.md), consider $n$-qubit quantum circuit
 
 ## References
 
-- Primary source (`hinsche2023single`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M1 `verified_entries.bib` for M3 consolidation; DOI: `10.1103/PhysRevLett.130.240602`, `arXiv:2207.03140`).
+- Primary source (`hinsche2023single`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1103/PhysRevLett.130.240602`, `arXiv:2207.03140`).
 
 ---
 

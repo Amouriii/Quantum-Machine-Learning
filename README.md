@@ -1,6 +1,13 @@
 # Quantum Machine Learning — Theoretical Research Repository
 
-This repository hosts **theoretical research applying quantum computation to machine learning (Quantum Machine Learning, or QML) to advance Artificial Intelligence (AI)**. All contributions—human or AI-assisted—operate under the mandatory governance, citation integrity, and escalation rules defined in [`AGENTS.md`](AGENTS.md).
+This repository studies **quantum neural networks for image processing** and **quantum computational advantage in pharmaceutical and medical research**. All contributions operate under the governance, citation, and escalation rules in [`AGENTS.md`](AGENTS.md).
+
+## Research priorities
+
+1. **Image processing.** Start with classical-image classification. Compare patch-based quantum layers and hierarchical quantum neural networks against tuned convolutional networks and classical simulations of the quantum layers. Measure predictive quality, data efficiency, and the full cost of training and inference. [Image-processing review](literature/reviews/quantum-neural-networks-image-processing.md)
+2. **Pharmaceutical and medical computing.** Start with electronic-structure calculations for small molecules. Compare quantum and classical solvers on the same Hamiltonians at specified energy error and confidence, then ask whether the result improves the downstream research task. Use public medical-image classification as a bridge to the image-processing work. [Pharmaceutical and medical computing review](literature/reviews/quantum-advantage-pharmaceutical-computation.md)
+
+The [theory survey](literature/reviews/qml-theoretical-bottlenecks-survey.md) connects these priorities to existing work on trainability, generalization, and classical simulation. The [open-question registry](research/OPEN_QUESTIONS.md#application-priorities) records the initial questions for both tracks.
 
 ---
 

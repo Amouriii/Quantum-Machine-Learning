@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "euler_gates": 0,
+      "expectation_error": 9.020562075079397e-17,
+      "geometry": "line_contiguous",
+      "gradient_error": 5.551115123125783e-17,
+      "n": 4,
+      "qasm3": "verify_line_contiguous.qasm",
+      "qasm3_phase_aligned_state_error": 9.80915185026648e-16,
+      "state_error": 1.3668035872266426e-16
+    },
+    {
+      "euler_gates": 1,
+      "expectation_error": 2.7755575615628914e-17,
+      "geometry": "grid_scattered",
+      "gradient_error": 8.326672684688674e-17,
+      "n": 4,
+      "qasm3": "verify_grid_scattered.qasm",
+      "qasm3_phase_aligned_state_error": 7.099407485460599e-16,
+      "state_error": 1.1102230246251565e-16
+    },
+    {
+      "euler_gates": 4,
+      "expectation_error": 1.6653345369377348e-16,
+      "geometry": "line_strided",
+      "gradient_error": 0.0,
+      "n": 6,
+      "qasm3": "verify_line_strided.qasm",
+      "qasm3_phase_aligned_state_error": 1.69732076915748e-15,
+      "state_error": 1.1775693440128314e-16
+    }
+  ],
+  "numpy": "2.4.6",
+  "qiskit": "2.6.2",
+  "seed": 42
+}

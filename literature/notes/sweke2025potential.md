@@ -87,7 +87,7 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 - **Fourier–RKHS Embedding:** Combines the trigonometric Fourier characterization of PQCs (Schuld, Sweke, & Meyer 2021) with explicit finite-dimensional feature maps (`Definition 1`) and minimum-norm RKHS characterizations (`Lemma 2`, adapted from Steinwart & Christmann 2008).
 - **Random Features Generalization Theory:** Generalizes the risk-bound framework of Rudi & Rosasco (2017, *NIPS*, arXiv:1602.04474) for regularized RFF regression (Rahimi & Recht 2007) to bounded-frequency PQC kernels (`Theorem 1` / `Appendix B Theorem 2`), tracking explicit dependence on RKHS norm $C$ and kernel integral operator norm $\|T_k\|$.
 - **Spectral Diagonalization & Orthogonality:** Under uniform $P_X$ and integer frequencies, the Fourier basis is orthonormal in $L^2(P_X)$, diagonalizing $T_{k_{(\mathcal{D}_{\mathrm{enc}}, \mathbf{w})}}$ (`Lemma 1`, Appendix C) and yielding second-moment / concentration lower bounds on the expected relative approximation error (`Lemma 3`, Appendix D).
-- *(Note: External lemmas such as Rudi & Rosasco 2017 and Steinwart & Christmann 2008 are cited as internal proof dependencies of `sweke2025potential`; their standalone BibTeX entries are not independently staged in M2c unless verified separately.)*
+- *(Note: External lemmas such as Rudi & Rosasco 2017 and Steinwart & Christmann 2008 are cited as internal proof dependencies of `sweke2025potential`; their standalone BibTeX entries are not consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) unless verified separately.)*
 
 ---
 
@@ -101,7 +101,7 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## 6. Connections to Repository Research
 
-- **Core Input to M4 (*Concentration–Generalization–Trainability Trade-off*):** Planned for Milestone M4 (`research/frameworks/concentration-generalization-trainability-tradeoff.md` per `PROJECT.md`) and M3's [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) registry (currently an unpopulated template awaiting M3). `sweke2025potential` formalizes the **spectral concentration vs. classical dequantizability** tension:
+- **Core Input to the Trade-off Analysis (`research/frameworks/concentration-generalization-trainability-tradeoff.md`):** Directly supports [`research/frameworks/concentration-generalization-trainability-tradeoff.md`](../../research/frameworks/concentration-generalization-trainability-tradeoff.md) (active; Theorems 3–5 under `ESC-004` review) and [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) (`OQ-002`, `OQ-003`). `sweke2025potential` formalizes the **spectral concentration vs. classical dequantizability** tension:
   - If a PQC's inductive bias concentrates spectral energy on $\mathcal{O}(\mathrm{poly}(n, d_{\mathrm{in}}))$ known/sampleable frequencies (a natural mechanism for low effective dimension and good generalization), RFF classically dequantizes it (`Theorem 1`).
   - Conversely, spreading spectral weight uniformly across $2^{\Omega(n)}$ frequencies foils uniform RFF (`Lemma 1`, `Lemma 3`) *but* induces high effective rank / exponential kernel or model concentration unless balanced by structured observables (connecting directly to `kairon2026equivalence` and `goh2025lie`).
 
@@ -109,7 +109,7 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## References
 
-- Primary source (`sweke2025potential`): verified entry pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M2c `verified_entries.bib`; DOI `10.22331/q-2025-02-20-1640`, `arXiv:2309.11647`).
+- Primary source (`sweke2025potential`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI `10.22331/q-2025-02-20-1640`, `arXiv:2309.11647`).
 
 ---
 

@@ -101,7 +101,7 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## 6. Connections to Repository Research
 
-- **Core Input to M4 (*Concentration–Generalization–Trainability Trade-off*):** Planned for Milestone M4 (`research/frameworks/concentration-generalization-trainability-tradeoff.md` per `PROJECT.md`) and M3's [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) registry (currently an unpopulated template awaiting M3).
+- **Core Input to the Trade-off Analysis (`research/frameworks/concentration-generalization-trainability-tradeoff.md`):** Directly supports [`research/frameworks/concentration-generalization-trainability-tradeoff.md`](../../research/frameworks/concentration-generalization-trainability-tradeoff.md) (active; Theorems 3–5 under `ESC-004` review) and [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) (`OQ-003`, `OQ-005`, `OQ-013`).
 - **The Concentration–Simulability Nexus:** Together with `angrisani2026simulating` (noisy extension) and `kairon2026equivalence` (kernel–BP equivalence), `angrisani2025classically` explains why unstructured expressive PQCs suffer a **no-win squeeze**:
   - At large depth under locally scrambling layers, $\operatorname{Var}_U[f_U(O)]$ concentrates exponentially (barren plateaus), rendering gradients untrainable while constant-error estimation is trivially $\mathrm{poly}(n)$ (yet Pauli propagation still beats guessing zero via `Proposition 31`).
   - At shallow depth or structured regimes where $\operatorname{Var}_U[\tilde{f}_U^{(k)}(O)]$ is sizable (non-concentrating), low-weight Pauli propagation captures the low-weight signal in quasi-polynomial/polynomial time (`Theorem 2`), threatening classical dequantization unless the signal resides exclusively in correlated high-weight paths.
@@ -110,7 +110,7 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## References
 
-- Primary source (`angrisani2025classically`): verified entry pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M2c `verified_entries.bib`; DOI `10.1103/PhysRevLett.135.170602`, APS internal cross-ID `10.1103/lh6x-7rc3`, `arXiv:2409.01706`).
+- Primary source (`angrisani2025classically`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI `10.1103/PhysRevLett.135.170602`, APS internal cross-ID `10.1103/lh6x-7rc3`, `arXiv:2409.01706`).
 
 ---
 

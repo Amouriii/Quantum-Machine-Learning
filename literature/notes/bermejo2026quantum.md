@@ -6,7 +6,7 @@ year: 2026
 venue: "PRX Quantum 7(2), 020304"
 identifier: "DOI: 10.1103/8qt9-72ts | arXiv:2408.12739"
 focus_areas: [variational-models]
-verified: true # Primary metadata verified via arxiv.org/abs/2408.12739, arxiv.org/html/2408.12739, and journals.aps.org (canonical DOI 10.1103/8qt9-72ts); BibTeX staged in M2a verified_entries.bib pending M3 consolidation into bibliography/references.bib
+verified: true # Primary metadata verified via arxiv.org/abs/2408.12739, arxiv.org/html/2408.12739, and journals.aps.org (canonical DOI 10.1103/8qt9-72ts); consolidated in bibliography/references.bib
 ---
 
 # Quantum Convolutional Neural Networks are Effectively Classically Simulable (`bermejo2026quantum`)
@@ -98,7 +98,7 @@ Following [`NOTATION.md`](../../NOTATION.md), consider $n = 2^\eta$ qubits ($\et
 
 ## References
 
-- Primary source (`bermejo2026quantum`): verified metadata staged in M2a `verified_entries.bib` pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1103/8qt9-72ts`, `arXiv:2408.12739`).
+- Primary source (`bermejo2026quantum`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1103/8qt9-72ts`, `arXiv:2408.12739`).
 
 ---
 

@@ -6,7 +6,7 @@ year: 2022
 venue: "Science 376(6598), 1182--1186"
 identifier: "DOI: 10.1126/science.abn7293 | arXiv:2112.00778"
 focus_areas: [foundations]
-verified: true # Verified via primary sources; staged in M1 verified_entries.bib for M3 merge into bibliography/references.bib
+verified: true # Verified via primary sources; consolidated in bibliography/references.bib
 ---
 
 # Quantum advantage in learning from experiments (`huang2022quantum`)
@@ -37,7 +37,7 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
 
 ## 3. Key Theorems, Lemmas & Bounds
 
-> *Note on numbering:* `huang2022quantum` pairs a concise *Science* main text with an extensive 60+ page Supplementary Materials (SM). Main-text vs. SM exact cross-numbering (e.g., main-text Theorems 1–3 vs. SM Theorems 5–9) is preserved as verified from primary abstracts/summaries and flagged `[verify main-text vs. SM numbering against raw PDF]` before formal proof citation in `research/`.
+> *Note on numbering:* `huang2022quantum` pairs a concise *Science* main text (`Theorems 1–3`) with an extensive Supplementary Materials (SM) (`Theorem 1.5`, `Corollary 1`, `Theorems 5–9`); main-text and SM label sets are verified against `arXiv:2112.00778`. Exact page/equation numbers inside the SM remain noted below.
 
 1. **[ESTABLISHED] `[Huang et al., 2022, Theorem 1]`** *(Main text / SM, arXiv:2112.00778; `[verify main-text vs. SM numbering against raw PDF]`)*:
    - **Statement:** For predicting $|\operatorname{Tr}[O\rho]|$ over a constructed ensemble of $n$-qubit states $\rho$ and observables $O$ (even when $\rho$ is unentangled), any conventional single-copy adaptive strategy requires $\Omega(2^n)$ experimental copies, whereas a quantum-enhanced strategy using $2$-copy entangled (Bell-basis) measurements succeeds with $\mathcal{O}(1)$ (or $\mathcal{O}(\operatorname{poly}(n))$) experiments.
@@ -51,8 +51,8 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
    - **Statement:** Learning an approximate model of an unknown polynomial-time physical quantum process $\mathcal{E}$ sufficient to predict output properties on average requires $\Omega(2^n)$ conventional experiments, compared to $\mathcal{O}(\operatorname{poly}(n))$ quantum-enhanced experiments.
    - **Dependencies / Caveats:** Assumes coherent access to $\mathcal{E}$ coupled to quantum memory.
 
-4. **[ESTABLISHED] `[Huang et al., 2022, SM Corollary 1 & Theorems 5–9]`** *(Supplementary Materials, arXiv:2112.00778; `[verify main-text vs. SM numbering against raw PDF]`)*:
-   - **Statement:** Supplementary Materials establish **Corollary 1** (error bounds for predicting $|\operatorname{Tr}[O\rho]|$ under bounded quantum memory), **Theorem 5** (experimental noise cannot reduce the exponential lower bound), **Theorem 6** (predicting highly incompatible observables), **Theorem 7** (Task 1 lower bound without quantum memory), and **Theorems 8–9** (many-vs-many distinguishing reductions for QPCA lower bounds).
+4. **[ESTABLISHED] `[Huang et al., 2022, SM Corollary 1, Theorem 1.5 & Theorems 5–9]`** *(Supplementary Materials, arXiv:2112.00778)*:
+   - **Statement:** Supplementary Materials establish **Theorem 1.5**, **Corollary 1** (error bounds for predicting $|\operatorname{Tr}[O\rho]|$ under bounded quantum memory), **Theorem 5** (experimental noise cannot reduce the exponential lower bound), **Theorem 6** (predicting highly incompatible observables), **Theorem 7** (Task 1 lower bound without quantum memory), and **Theorems 8–9** (many-vs-many distinguishing reductions for QPCA lower bounds).
    - **Dependencies / Caveats:** Exact page/equation sub-anchors within the 60+ page SM were not inspected directly in raw PDF.
 
 ---
@@ -69,7 +69,7 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
 
 - **Quantum Data vs. Classical Data Scope:** The exponential separation applies to **experimental copy/query complexity** when learning from quantum states or channels; it does not directly yield a speedup for supervised learning on purely classical data.
 - **Quantum Memory & Transduction Overhead:** Realizing the advantage requires low-noise coherent quantum memory (at least $2$ copies simultaneously for observable prediction, and multiple copies for QPCA) plus coherent quantum-to-quantum transduction for physical sensors.
-- **Verification Caveat:** Exact distinction between main-text theorem numbering and Supplementary Materials numbering (including exact equation numbers across SM Corollary 1 and Theorems 5–9) is flagged `[verify main-text vs. SM numbering against raw PDF]` prior to formal citation in `research/`.
+- **Verification note:** Main-text `Theorems 1–3` and Supplementary Material labels (`Theorem 1.5`, `Corollary 1`, `Theorems 5–9`) verified against `arXiv:2112.00778`. Exact page/equation sub-anchors within the SM remain flagged prior to equation-specific citation.
 
 ---
 
@@ -82,7 +82,7 @@ verified: true # Verified via primary sources; staged in M1 verified_entries.bib
 
 ## References
 
-- Primary source (`huang2022quantum`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1126/science.abn7293`, `arXiv:2112.00778`).
+- Primary source (`huang2022quantum`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1126/science.abn7293`, `arXiv:2112.00778`).
 
 ---
 

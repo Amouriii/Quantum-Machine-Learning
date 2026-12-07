@@ -97,14 +97,14 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## 6. Connections to Repository Research
 
-- **Core Input to M4 (*Concentration–Generalization–Trainability Trade-off*):** Planned for Milestone M4 (`research/frameworks/concentration-generalization-trainability-tradeoff.md` per `PROJECT.md`) and M3's [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) registry (currently an empty template awaiting M3).
+- **Core Input to the Trade-off Analysis (`research/frameworks/concentration-generalization-trainability-tradeoff.md`):** Directly supports [`research/frameworks/concentration-generalization-trainability-tradeoff.md`](../../research/frameworks/concentration-generalization-trainability-tradeoff.md) (active; Theorems 3–5 under `ESC-004` review) and [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) (`OQ-003`, `OQ-005`, `OQ-008`).
 - **Closing the Trainability–Simulability Loop:** Paired with DLA barren-plateau characterizations (Fontana et al. 2024; Ragone et al. 2024; Cerezo et al. 2025), `goh2025lie` demonstrates that the canonical barren-plateau-free regime ($\dim(\mathfrak{g}) = \mathcal{O}(\mathrm{poly}(n))$) is **classically simulable** once $\mathbf{e}_0$ is known. Together with `kairon2026equivalence` (which links barren plateaus to kernel exponential concentration), this anchors the trilemma: avoiding exponential concentration via polynomially bounded DLAs forces classical simulability of the circuit dynamics, leaving initial-state complexity ($\mathbf{e}_0$) or controlled non-DLA structure as the primary candidates for non-dequantizable quantum learning advantage.
 
 ---
 
 ## References
 
-- Primary source (`goh2025lie`): verified entry pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M2c `verified_entries.bib`; DOI `10.1103/3y65-f5w6`, `arXiv:2308.01432`).
+- Primary source (`goh2025lie`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI `10.1103/3y65-f5w6`, `arXiv:2308.01432`).
 
 ---
 

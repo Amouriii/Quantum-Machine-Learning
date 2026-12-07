@@ -6,7 +6,7 @@ year: 2025
 venue: "Nature Communications 16, 7907"
 identifier: "DOI: 10.1038/s41467-025-63099-6 | arXiv:2312.09121"
 focus_areas: [variational-models]
-verified: true # Primary metadata (12 authors) verified via arxiv.org/abs/2312.09121, arxiv.org/html/2312.09121, semanticscholar.org, and nature.com; BibTeX staged in M2a verified_entries.bib pending M3 consolidation into bibliography/references.bib
+verified: true # Primary metadata (12 authors) verified via arxiv.org/abs/2312.09121, arxiv.org/html/2312.09121, semanticscholar.org, and nature.com; consolidated in bibliography/references.bib
 ---
 
 # Does provable absence of barren plateaus imply classical simulability? (`cerezo2025does`)
@@ -122,7 +122,7 @@ Following [`NOTATION.md`](../../NOTATION.md), consider an $n$-qubit Hilbert spac
 
 ## References
 
-- Primary source (`cerezo2025does`): verified metadata (12 authors) staged in M2a `verified_entries.bib` pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1038/s41467-025-63099-6`, `arXiv:2312.09121`).
+- Primary source (`cerezo2025does`): verified entry (12 authors) consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1038/s41467-025-63099-6`, `arXiv:2312.09121`).
 
 ---
 

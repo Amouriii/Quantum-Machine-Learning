@@ -20,6 +20,7 @@ import argparse
 import csv
 import json
 import math
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -1137,11 +1138,18 @@ def generate_figure(
     exp2: list[dict[str, Any]],
     exp3: list[dict[str, Any]],
     exp4: list[dict[str, Any]],
-) -> None:
-    import matplotlib
+) -> bool:
+    try:
+        import matplotlib
 
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError as exc:
+        print(
+            f"Warning: matplotlib unavailable ({exc}); skipping figure generation ({out_path.name}).",
+            file=sys.stderr,
+        )
+        return False
 
     plt.rcParams.update(
         {
@@ -1238,6 +1246,7 @@ def generate_figure(
     fig.tight_layout()
     fig.savefig(out_path, dpi=150)
     plt.close(fig)
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -1460,7 +1469,7 @@ def verify_qiskit_and_qasm3(
         qc_meas = build_qiskit_circuit(model_name, x, theta, depth, measure=True, barrier=True)
 
         sv_qk = Statevector(qc)
-        sv_diff = float(np.max(np.abs(sv_qk.reverse_bits().data - psi_np)))
+        sv_diff = float(np.max(np.abs(sv_qk.reverse_qargs().data - psi_np)))
         if sv_diff >= 1e-12:
             raise AssertionError(f"{model_name} Statevector mismatch: {sv_diff}")
 
@@ -1515,13 +1524,20 @@ def verify_qiskit_and_qasm3(
             }
 
         if export_dir is not None:
+            rel_base = export_dir.resolve().parent
             p_log = export_dir / f"{file_stem}_n{n}_d{depth}.qasm"
             p_meas = export_dir / f"{file_stem}_n{n}_d{depth}_measured.qasm"
             p_echo = export_dir / f"{file_stem}_n{n}_d{depth}_echo_measured.qasm"
             p_log.write_text(qasm_logical, encoding="utf-8")
             p_meas.write_text(qasm_measured, encoding="utf-8")
             p_echo.write_text(qasm_echo, encoding="utf-8")
-            exported_files.extend([str(p_log), str(p_meas), str(p_echo)])
+            exported_files.extend(
+                [
+                    p_log.resolve().relative_to(rel_base).as_posix(),
+                    p_meas.resolve().relative_to(rel_base).as_posix(),
+                    p_echo.resolve().relative_to(rel_base).as_posix(),
+                ]
+            )
 
         models_report[model_name] = {
             "n": n,

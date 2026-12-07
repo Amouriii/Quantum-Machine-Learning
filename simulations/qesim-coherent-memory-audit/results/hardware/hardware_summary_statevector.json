@@ -1,0 +1,112 @@
+{
+  "backend_mode": "statevector",
+  "backend_name": "StatevectorSampler",
+  "isa_target": "GenericBackendV2(n=9)",
+  "dry_run": false,
+  "executed": true,
+  "submitted": false,
+  "seed": 42,
+  "n": 4,
+  "depth_qesim": 2,
+  "depth_hea": 2,
+  "shots": 4096,
+  "circuit_count": 5,
+  "total_shot_budget": 20480,
+  "qiskit_version": "2.6.2",
+  "openqasm3_version": "1.0.2",
+  "qiskit_aer_installed": true,
+  "qiskit_ibm_runtime_installed": false,
+  "simulation_noise_mode": "noiseless_statevector",
+  "exported_isa_qasm3_files": [],
+  "circuits": {
+    "bell_2copy_raw_n4": {
+      "num_qubits": 8,
+      "logical_depth": 6,
+      "isa_depth": 8,
+      "isa_two_qubit_gates": 4,
+      "isa_ops": {
+        "rz": 23,
+        "sx": 12,
+        "measure": 8,
+        "cx": 4,
+        "barrier": 1
+      }
+    },
+    "bell_2copy_qesim_n4": {
+      "num_qubits": 8,
+      "logical_depth": 20,
+      "isa_depth": 8,
+      "isa_two_qubit_gates": 4,
+      "isa_ops": {
+        "rz": 23,
+        "sx": 12,
+        "measure": 8,
+        "cx": 4,
+        "barrier": 1
+      }
+    },
+    "bell_purified_mixed_n2": {
+      "num_qubits": 6,
+      "logical_depth": 8,
+      "isa_depth": 13,
+      "isa_two_qubit_gates": 6,
+      "isa_ops": {
+        "rz": 16,
+        "sx": 8,
+        "cx": 6,
+        "measure": 4
+      }
+    },
+    "swap_test_same_n4": {
+      "num_qubits": 9,
+      "logical_depth": 15,
+      "isa_depth": 65,
+      "isa_two_qubit_gates": 48,
+      "isa_ops": {
+        "rz": 124,
+        "sx": 62,
+        "cx": 48,
+        "measure": 1
+      }
+    },
+    "swap_test_distinct_n4": {
+      "num_qubits": 9,
+      "logical_depth": 15,
+      "isa_depth": 65,
+      "isa_two_qubit_gates": 48,
+      "isa_ops": {
+        "rz": 124,
+        "sx": 62,
+        "cx": 48,
+        "measure": 1
+      }
+    }
+  },
+  "metrics": {
+    "bell_raw": {
+      "numpy_exact": 0.9999999999999987,
+      "sampled_estimate": 1.0,
+      "abs_err": 1.3322676295501878e-15
+    },
+    "bell_qesim": {
+      "numpy_exact": 0.9999999999999987,
+      "sampled_estimate": 1.0,
+      "abs_err": 1.3322676295501878e-15
+    },
+    "bell_purified_n2": {
+      "numpy_exact": 1.0,
+      "sampled_estimate": 1.0,
+      "abs_err": 0.0
+    },
+    "swap_same": {
+      "numpy_exact": 1.0,
+      "sampled_estimate": 1.0,
+      "abs_err": 0.0
+    },
+    "swap_distinct": {
+      "numpy_exact": 0.1476017261735056,
+      "sampled_estimate": 0.162109375,
+      "abs_err": 0.014507648826494413
+    }
+  }
+}

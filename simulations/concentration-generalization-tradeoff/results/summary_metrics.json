@@ -2,7 +2,7 @@
   "seed": 42,
   "quick": false,
   "units": "nats (ln)",
-  "elapsed_seconds": 14.701,
+  "elapsed_seconds": 41.668,
   "counts": {
     "exp1_rows": 60,
     "exp2_rows": 39,

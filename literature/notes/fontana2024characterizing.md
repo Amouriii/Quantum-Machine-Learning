@@ -6,7 +6,7 @@ year: 2024
 venue: "Nature Communications 15, 7171"
 identifier: "DOI: 10.1038/s41467-024-49910-w | arXiv:2309.07902"
 focus_areas: [variational-models]
-verified: true # Primary metadata verified via PMC11341719, nature.com, and arXiv:2309.07902; BibTeX staged in M2a verified_entries.bib pending M3 consolidation into bibliography/references.bib
+verified: true # Primary metadata verified via PMC11341719, nature.com, and arXiv:2309.07902; consolidated in bibliography/references.bib
 ---
 
 # Characterizing barren plateaus in quantum ansätze with the adjoint representation (`fontana2024characterizing`)
@@ -121,7 +121,7 @@ Following [`NOTATION.md`](../../NOTATION.md), let $\mathcal{H}_n = (\mathbb{C}^2
 
 ## References
 
-- Primary source (`fontana2024characterizing`): verified metadata staged in M2a `verified_entries.bib` pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1038/s41467-024-49910-w`, `arXiv:2309.07902`, `PMCID: PMC11341719`).
+- Primary source (`fontana2024characterizing`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1038/s41467-024-49910-w`, `arXiv:2309.07902`, `PMCID: PMC11341719`).
 
 ---
 

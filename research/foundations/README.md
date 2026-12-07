@@ -18,4 +18,4 @@ This directory covers **Core Focus Area 1** of [`AGENTS.md`](../../AGENTS.md) §
 
 | Note | Status | Primary Question | Blocker |
 | :--- | :--- | :--- | :--- |
-| <!-- `topic-slug.md` --> | <!-- `draft` \| `in-review` \| `verified` \| `blocked` --> | <!-- Concise summary --> | <!-- `None` or `escalations/ESC-NNN-...` --> |
+| [`spectral-fim-memorization-benchmark.md`](spectral-fim-memorization-benchmark.md) | `draft` | Can CFIM spectral functionals and PAC-Bayes perturbation norms separate structured generalization from random-label memorization (`OQ-004`), and do trained-trajectory correlations preserve weight-truncated Pauli propagation (`OQ-005`)? | `None` *(all original derivations `[DERIVED — UNVERIFIED]`)* |

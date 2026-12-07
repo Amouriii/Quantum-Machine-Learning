@@ -27,7 +27,7 @@ Following [`NOTATION.md`](../../NOTATION.md), classical inputs $\mathbf{x} \in \
 - In the source paper, $N$ denotes the training sample size; we record both $N$ and [`NOTATION.md`](../../NOTATION.md) $m$ in the mapping table and use $N$ only when referring to the paper's symbol directly.
 - In the source paper, $C$ denotes the class random variable / register and $Q$ (or $Q'$) denotes the quantum embedding register (rather than label space $\mathcal{Y}$ and Hilbert space $\mathcal{H}$ in [`NOTATION.md`](../../NOTATION.md)).
 - In the source paper, $P(x,c)$ denotes the joint data distribution and $\Lambda$ / $\mathcal{E}_{Q \to Q'}$ denotes the CPTP channel (mapped to $\mathcal{D}$ and $\mathcal{E}$ to avoid colliding with Pauli operators $P \in \mathcal{P}_n$).
-- Logarithms in mutual-information quantities follow the paper's convention (binary $\log_2$ or natural $\ln$ scaling consistently within the bound; exact base in individual equations is flagged pending raw PDF/TeX inspection).
+- Logarithms in mutual-information quantities (`Eq. (12)` for $I_\alpha$, `Theorem 1 Eqs. (9)–(10)`) use base $2$ ($\log_2$, bits; verified against `arXiv:2102.08991`).
 
 | Paper Symbol | Repository Symbol (`NOTATION.md`) | Meaning |
 | :--- | :--- | :--- |
@@ -46,11 +46,11 @@ Following [`NOTATION.md`](../../NOTATION.md), classical inputs $\mathbf{x} \in \
 
 ## 3. Key Theorems, Lemmas & Bounds
 
-*(Organizational note: `banchi2021generalization` structures its main results across Sections I–VI, Appendices A–C, and numbered equations rather than numbered `Theorem` environments. Because exact `Eq. (X)` numbers could not be inspected verbatim without raw PDF/TeX access, equation-level references carry `[unverified anchor]` notices.)*
+*(Eq. (7), Theorem 1 Eqs. (9)–(10), and Eq. (12) ($I_\alpha$ in $\log_2$) were verified against the primary source `arXiv:2102.08991`. Remaining section-level anchors retain their existing status.)*
 
-1. **[ESTABLISHED] `[Banchi et al., 2021, Section II & Section III.1]`** *(Hypothesis-testing formulation and Rényi-$2$ generalization bound)* `[unverified anchor — exact Eq. number requires direct PDF/TeX inspection]`:
-   - **Statement:** Formulates supervised quantum classification as optimal quantum state discrimination over class-conditioned average states, and proves that the generalization error between true and empirical classification risk is upper-bounded in terms of the order-$2$ Rényi mutual information $I_2(X:Q)$ (governed by embedding overlaps $\operatorname{Tr}[\rho(\mathbf{x})\rho(\mathbf{x}')]$) and training set size $N$ ($= m$).
-   - **Dependencies / Caveats:** Depends explicitly on the data-embedding ensemble through $I_2(X:Q)$. When quantum states concentrate toward an input-independent state $\bar{\rho}$, $I_2(X:Q) \to 0$ and the generalization gap vanishes—even if classification accuracy simultaneously collapses to random guessing.
+1. **[ESTABLISHED]** [Banchi et al., 2021, Eq. (7) and Theorem 1, Eqs. (9)–(10)](https://arxiv.org/pdf/2102.08991#page=5).
+   - **Statement:** For a fixed embedding, $G^T(\rho)=R(\Pi^T)-R(\Pi^*)$ compares the population risks of the empirical-risk minimizing POVM and the population-optimal POVM. With probability at least $1-\delta$, the paper bounds $G^T$ by $2\sqrt{2^{I_2(X:Q)}/T}+\sqrt{2\log(1/\delta)/T}$, using its convention of $I_2$ in bits.
+   - **Dependencies / Caveats:** As $I_2(X:Q)\to0$, $2^{I_2(X:Q)}\to1$. At fixed confidence the upper bound retains a positive term of order $T^{-1/2}$. The approximation error against Bayes risk is the separate term in Eqs. (6) and (8).
 
 2. **[ESTABLISHED] `[Banchi et al., 2021, Section III.2 & Section IV.1]`** *(Approximation error and trace-distance contractivity under CPTP channels)* `[unverified anchor — exact Eq. number requires direct PDF/TeX inspection]`:
    - **Statement:** Applies contractivity of the trace norm under CPTP channels $\mathcal{E}$, $\|\mathcal{E}(\rho_1) - \mathcal{E}(\rho_2)\|_1 \le \|\rho_1 - \rho_2\|_1$ (equivalently $D(\mathcal{E}(\rho_1), \mathcal{E}(\rho_2)) \le D(\rho_1, \rho_2)$), to show that dissipative noise, pooling, and coarse-graining contract state distinguishability—suppressing $I_2(X:Q)$ (tightening generalization) while potentially degrading $I(C:Q)$ (increasing approximation error).
@@ -78,7 +78,7 @@ Following [`NOTATION.md`](../../NOTATION.md), classical inputs $\mathbf{x} \in \
 
 - **Vacuous generalization under exponential concentration:** If expressive encodings or hardware noise force $\rho(\mathbf{x}) \to \bar{\rho}$ (exponential concentration), $I_2(X:Q) \to 0$ drives the generalization gap $|R(f) - \hat{R}_S(f)| \to 0$, producing an apparently "ideal" zero-gap bound while $I(C:Q) \to 0$ destroys predictive utility and finite-shot trainability (`[OPEN HYPOTHESIS]` central to `OQ-003`).
 - **Estimation overhead:** Directly evaluating $I_2(X:Q)$ and $I(C:Q)$ on unknown high-dimensional distributions or mixed states can itself be sample-intensive.
-- **Primary-text verification gap:** Exact equation numbering (`Eq. (X)`) and logarithmic base conventions inside Sections II–V and Appendices A–C remain flagged `[unverified anchor]` pending direct raw PDF/TeX inspection.
+- **Primary-text verification:** Equation (7), Theorem 1 (`Eqs. (9)–(10)`), and `Eq. (12)` (`I_\alpha` in $\log_2$ bits) were verified against `arXiv:2102.08991`. Remaining uninspected anchors retain their flags.
 
 ---
 
@@ -91,7 +91,7 @@ Following [`NOTATION.md`](../../NOTATION.md), classical inputs $\mathbf{x} \in \
 
 ## References
 
-- Primary source (`banchi2021generalization`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M1 `verified_entries.bib` for M3 consolidation; DOI: `10.1103/PRXQuantum.2.040321`, `arXiv:2102.08991`).
+- Primary source (`banchi2021generalization`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1103/PRXQuantum.2.040321`, `arXiv:2102.08991`).
 
 ---
 

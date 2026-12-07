@@ -18,4 +18,4 @@ This directory covers **Core Focus Area 2** of [`AGENTS.md`](../../AGENTS.md) §
 
 | Note | Status | Primary Question | Blocker |
 | :--- | :--- | :--- | :--- |
-| <!-- `topic-slug.md` --> | <!-- `draft` \| `in-review` \| `verified` \| `blocked` --> | <!-- Concise summary --> | <!-- `None` or `escalations/ESC-NNN-...` --> |
+| [`mesoscopic-support-approx-2design.md`](mesoscopic-support-approx-2design.md) | `draft` | Gradient variance, binary readout MI, light-cone contraction, and additive vs. relative $2$-design tolerance defects across mesoscopic observable supports $k$ (`OQ-011`–`OQ-014`). | `None` *(all original derivations `[DERIVED — UNVERIFIED]`)* |

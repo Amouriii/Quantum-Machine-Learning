@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "seed": 42,
+  "shots": 4096,
+  "qiskit_version": "2.6.2",
+  "openqasm3_version": "1.0.2",
+  "models": {
+    "ModelA_polyDLA": {
+      "n": 4,
+      "depth": 3,
+      "num_params": 21,
+      "statevector_max_abs_diff": 1.7554167342883506e-16,
+      "openqasm3_roundtrip_max_abs_diff": 1.5100665727558131e-15,
+      "loschmidt_echo_overlap_abs_diff": 6.591949208711867e-17,
+      "qfi_diag0_exact": 0.9775142290876159,
+      "observables": {
+        "Z0": {
+          "numpy_exact": -0.1197244826051106,
+          "qiskit_exact": -0.11972448260511075,
+          "abs_diff": 1.5265566588595902e-16,
+          "sampler_estimate": -0.1025390625,
+          "sampler_abs_err": 0.017185420105110594
+        },
+        "Zall": {
+          "numpy_exact": 0.028467858618517763,
+          "qiskit_exact": 0.028467858618517805,
+          "abs_diff": 4.163336342344337e-17,
+          "sampler_estimate": 0.02099609375,
+          "sampler_abs_err": 0.0074717648685177634
+        },
+        "Pi0": {
+          "numpy_exact": 0.006491798375271193,
+          "qiskit_exact": 0.0064917983752712195,
+          "abs_diff": 2.688821387764051e-17,
+          "sampler_estimate": 0.00634765625,
+          "sampler_abs_err": 0.0001441421252711926
+        }
+      }
+    },
+    "ModelB_HEA": {
+      "n": 4,
+      "depth": 3,
+      "num_params": 24,
+      "statevector_max_abs_diff": 1.5700924586837752e-16,
+      "openqasm3_roundtrip_max_abs_diff": 0.0,
+      "loschmidt_echo_overlap_abs_diff": 1.5411261707232965e-32,
+      "qfi_diag0_exact": 1.0,
+      "observables": {
+        "Z0": {
+          "numpy_exact": -0.6318425666586183,
+          "qiskit_exact": -0.6318425666586184,
+          "abs_diff": 1.1102230246251565e-16,
+          "sampler_estimate": -0.66162109375,
+          "sampler_abs_err": 0.029778527091381735
+        },
+        "Zall": {
+          "numpy_exact": -0.08015287792236057,
+          "qiskit_exact": -0.08015287792236042,
+          "abs_diff": 1.5265566588595902e-16,
+          "sampler_estimate": -0.10009765625,
+          "sampler_abs_err": 0.019944778327639426
+        },
+        "Pi0": {
+          "numpy_exact": 0.017854792157494376,
+          "qiskit_exact": 0.017854792157494387,
+          "abs_diff": 1.0408340855860843e-17,
+          "sampler_estimate": 0.01513671875,
+          "sampler_abs_err": 0.0027180734074943765
+        }
+      }
+    }
+  },
+  "exported_files": [
+    "qasm3/model_a_poly_dla_n4_d3.qasm",
+    "qasm3/model_a_poly_dla_n4_d3_measured.qasm",
+    "qasm3/model_a_poly_dla_n4_d3_echo_measured.qasm",
+    "qasm3/model_b_hea_n4_d3.qasm",
+    "qasm3/model_b_hea_n4_d3_measured.qasm",
+    "qasm3/model_b_hea_n4_d3_echo_measured.qasm"
+  ]
+}

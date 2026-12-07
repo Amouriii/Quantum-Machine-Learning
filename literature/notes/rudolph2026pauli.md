@@ -84,14 +84,14 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## 6. Connections to Repository Research
 
-- **Supporting Infrastructure for M4 (*Concentration–Generalization–Trainability Trade-off*):** Planned for Milestone M4 (`research/frameworks/concentration-generalization-trainability-tradeoff.md` per `PROJECT.md`) and M3's [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) registry (currently an empty template awaiting M3).
+- **Supporting Infrastructure for the Trade-off Analysis (`research/frameworks/concentration-generalization-trainability-tradeoff.md`):** Directly supports [`research/frameworks/concentration-generalization-trainability-tradeoff.md`](../../research/frameworks/concentration-generalization-trainability-tradeoff.md) (active; Theorems 3–5 under `ESC-004` review) and [`research/OPEN_QUESTIONS.md`](../../research/OPEN_QUESTIONS.md) (`OQ-002`, `OQ-005`).
 - **Operationalizing Classical Dequantization:** While `angrisani2025classically` and `angrisani2026simulating` establish asymptotic simulability guarantees for random noiseless and noisy circuits, `rudolph2026pauli` provides the explicit **variational surrogate** mechanism (`Section II.3`) showing how low-weight/low-coefficient Pauli propagation turns trainable, non-concentrating variational circuits into reusable classical trigonometric surrogates, directly reinforcing the *trainability $\leftrightarrow$ dequantizability* tension alongside `sweke2025potential` and `goh2025lie`.
 
 ---
 
 ## References
 
-- Primary source (`rudolph2026pauli`): verified entry pending M3 merge into [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M2c `verified_entries.bib`; DOI `10.1103/6vd7-l9bn`, `arXiv:2505.21606`).
+- Primary source (`rudolph2026pauli`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI `10.1103/6vd7-l9bn`, `arXiv:2505.21606`).
 
 ---
 

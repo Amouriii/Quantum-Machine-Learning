@@ -6,7 +6,10 @@ Welcome to this research repository. This document defines the mandatory operati
 
 ## 1. Research Scope & Mission
 
-This repository is dedicated exclusively to **theoretical research applying quantum computation to machine learning (Quantum Machine Learning, or QML) in order to advance Artificial Intelligence (AI) research**.
+This repository advances **theoretical research in quantum machine learning (QML) and quantum computation**, with two application priorities.
+
+1. **Quantum neural networks for image processing.** Study classical-image tasks, starting with classification, and compare hybrid and quantum architectures against tuned classical models. Account for encoding, training, measurement shots, and inference. See the [image-processing review](literature/reviews/quantum-neural-networks-image-processing.md).
+2. **Quantum computational advantage in pharmaceutical and medical applications.** Start with molecular electronic-structure calculations and study how the resulting quantities could inform downstream research. Compare against the strongest applicable classical methods at matched accuracy and confidence. Identify the assumptions behind proofs and resource estimates, and distinguish them from measured performance. See the [pharmaceutical and medical computing review](literature/reviews/quantum-advantage-pharmaceutical-computation.md).
 
 ### Core Focus Areas
 Agents should align all investigations, literature reviews, derivations, and conceptual architectures with this mission, including but not limited to:
@@ -68,7 +71,7 @@ Do **not** silently work around critical blockers by making unverified assumptio
 ## 5. Pre-Submission Checklist for Agents
 
 Before finalizing any contribution or commit, verify the following:
-- [ ] The work directly supports theoretical research in Quantum Machine Learning to advance AI.
+- [ ] The work supports a research priority in §1 or a core theoretical method that informs it.
 - [ ] All repository activities remain strictly within research purposes.
 - [ ] Every external claim, theorem, and resource is accurately cited and verified.
 - [ ] Mathematical notation is clean, consistent, and rigorously checked.

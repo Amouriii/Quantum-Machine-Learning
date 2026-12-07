@@ -1,0 +1,4 @@
+Europe PMC Terms & License Acknowledgment
+Date: 2026-12-03T11:51:30+02:00
+Source Terms: https://europepmc.org/
+Notice: Accessed open-access articles only via literature_search_europepmc utility script; user is reminded to verify individual article licenses (e.g., CC BY) and comply with Europe PMC terms of use.

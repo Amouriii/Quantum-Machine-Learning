@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{accent}{HTML}{183458}
+\definecolor{warm}{HTML}{A1432C}
+\usepackage[numbers]{natbib}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+
+\input{macros}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remarks}{Remarks}
+
+\title{\Large\textbf{\color{accent}Why Barren Plateaus Are Not Just a Training Problem}\\
+  \large When gradients fade, predictions can fade too}
+\author{Mohamed Atef \and Omar Nouh \and Habiba Mohamed}
+\date{Working paper, December 2026}
+\hypersetup{
+  pdftitle={Why Barren Plateaus Are Not Just a Training Problem},
+  pdfauthor={Mohamed Atef, Omar Nouh, Habiba Mohamed}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A barren plateau occurs when typical gradients of a parameterized quantum circuit are exponentially small in the number of qubits. We state a criterion for random initialization, illustrate it with an exactly solvable circuit, and summarize known mechanisms. We then study what can be inferred from repeated measurements of a fixed observable. If its normalized output has zero mean and exponentially small variance over initialization for each input, then with high probability a polynomial number of repetitions of the specified binary measurement carries exponentially little information about the input. In this setting the best classifier based on those outcomes gains exponentially little over the best constant classifier. We state separate conditions for the gradient estimation and prediction results.
+\end{abstract}
+
+\section{Introduction}
+
+In a variational quantum model, a classical optimizer proposes parameters, a quantum device runs the circuit, and measurement outcomes are used to estimate a cost or a gradient. For suitably random circuits, typical gradients can become exponentially small in the number of qubits \cite[Results, Eqs.~(3)--(7)]{mcclean2018barren}. Independent measurements with variance of order one yield a sample mean whose standard error decreases as the inverse square root of the number of shots. That slow standard-error decay makes small gradients expensive to resolve when the gradient estimator uses such measurements, as in parameter-shift estimation \cite[Sec.~III.A, Eqs.~(12)--(13)]{schuld2019evaluating}.
+
+Prediction raises a separate question. After choosing parameters, does a measured output distinguish the inputs well enough to support classification? The analysis below addresses training and prediction separately, first reviewing conditions for small gradients and then deriving a finite-shot bound for a particular binary readout. Some architectures admit both trainable regimes and efficient classical simulation of the relevant observables \cite[Claim~2 and Caveats]{cerezo2025does}. The existence of a measurable gradient alone leaves predictive value and simulation cost open.
+
+\section{Background}
+
+\subsection*{Notation \& Assumptions}
+
+An \(n\)-qubit register has Hilbert space \(\mathcal H_n=(\mathbb C^2)^{\otimes n}\) of dimension \(d=2^n\). A state is a density operator \(\rho\in\mathcal D(\mathcal H_n)\), and an observable \(O=O^\dagger\) has operator norm \(\norm{O}_\infty\). We write \(I_n\) for the identity on \(\mathcal H_n\), and use \(X_j,Y_j,Z_j\) for Pauli operators on qubit \(j\) tensored with identities elsewhere \cite[Secs.~2.1.3, 2.1.7, and 2.4]{nielsen2010quantum}.
+
+A parameterized quantum circuit is a family \(U(\params)\) with angles \(\params\in\mathbb R^p\). A gate \(e^{-i\theta_j G_j}\) has Hermitian generator \(G_j\). When phases are irrelevant its period \(T\), if one exists, satisfies \(T(\lambda-\lambda')\in 2\pi\mathbb Z\) for all generator eigenvalues \(\lambda,\lambda'\). For the Pauli rotations \(G_j=X_j/2\) in Section~\ref{sec:product-example}, cost and measurement probabilities have period \(2\pi\), and the example uses angles on \([0,2\pi)\). Elsewhere the initialization law \(\mu_n\) is specified by the result in use.
+
+For a fixed input state the cost is \(C(\params)=\Tr[O U(\params)\rho U(\params)^\dagger]\). For a data input \(\inputvec\), let the encoding produce \(\rho(\inputvec)\), so the measured expectation is
+\[
+  f_{\params}(\inputvec)=\Tr[O U(\params)\rho(\inputvec)U(\params)^\dagger].
+\]
+We use \((\mathbf X,Y)\sim\mathcal D\) for the random input and class label, with input marginal \(\mathcal D_X\). Bold \(\mathbf X\) denotes a random vector and \(X_j\) a specified Pauli operator. The measured outcomes are \(\widehat Y_1,\ldots,\widehat Y_M\). Information quantities use natural logarithms and are measured in nats.
+
+\begin{itemize}
+  \item A \emph{shot} is one preparation and measurement. For the repeated-readout model below, we assume independence conditional on the input and circuit settings \cite[Secs.~2.2.3 and 2.2.6]{nielsen2010quantum}.
+  \item A unitary \(t\)-design matches Haar unitary moments through order \(t\), so it suffices for a first or second moment calculation when \(t=1\) or \(2\), respectively \cite[Sec.~II, Eq.~(1)]{dankert2009exact}.
+  \item A local cost uses observable terms supported on few qubits. The particular global costs studied below use a joint condition on many qubits. Precise definitions for the layered-circuit bounds are those of the source \cite[Eqs.~(9) and (15)]{cerezo2021cost}.
+  \item The dynamical Lie algebra (DLA) is the Lie closure generated by the skew-Hermitian gate generators. It describes the infinitesimal operations available to the circuit family \cite[Eq.~(5)]{ragone2024lie}.
+\end{itemize}
+
+\begin{remarks}
+The manuscript reproduces established results with citations. Proofs supplied here for the concentration and finite-shot arguments remain \emph{derived and pending maintainer verification}.
+\end{remarks}
+
+\section{When do gradients vanish?}
+
+\subsection{The gradient can have zero mean}
+
+Suppose \(\theta_j\) appears in a single gate. Write \(U=U_A e^{-i\theta_j G_j}U_B\), where \(U_B\) acts first, and let
+\[
+  \rho_j=e^{-i\theta_j G_j}U_B\rho U_B^\dagger e^{i\theta_j G_j},
+  \qquad O_A=U_A^\dagger O U_A.
+\]
+
+\begin{lemma}[{Gradient formula and zero mean, adapted from \cite[Eq.~(3) and Methods]{mcclean2018barren}}]
+  The derivative is \(\partial_j C=i\Tr[\rho_j[G_j,O_A]]\), with \([A,B]=AB-BA\). If \(U_A,U_B,\theta_j\) are mutually independent and the law of either \(U_A\) or \(U_B\) is a unitary \(1\)-design, then \(\E_{\params\sim\mu_n}[\partial_j C]=0\).
+\end{lemma}
+
+\begin{proof}
+  Differentiating gives \(\partial_j\rho_j=-i[G_j,\rho_j]\). Cyclicity of the trace gives the derivative formula. If \(U_B\) is a \(1\)-design, its average sends \(\rho\) to \(I_n/d\). The conditional mean of the derivative vanishes because a commutator has trace zero. If \(U_A\) is a \(1\)-design, averaging sends \(O_A\) to \(\Tr[O]I_n/d\), which commutes with \(G_j\).
+\end{proof}
+
+\subsection{A working criterion}
+\label{sec:criterion}
+
+\begin{definition}[Barren-plateau coordinate]
+  For a family of costs \(C_n\) whose observables are non-scalar, coordinate \(j\) is barren under \(\mu_n\) if \(\E_{\params\sim\mu_n}[\partial_j C_n]=0\) and
+  \(\Var_{\params\sim\mu_n}[\partial_j C_n]\le A n^k e^{-cn}\) for constants \(A,c>0\) and \(k\ge0\) independent of \(n\). This is the criterion used here for random initialization, following the variance-based analysis of \cite[Results, Eqs.~(3)--(7)]{mcclean2018barren}.
+\end{definition}
+
+\begin{proposition}[Concentration, pending maintainer verification]
+  Under this criterion, for every \(\varepsilon>0\),
+  \[
+    \Pr_{\params\sim\mu_n}[\abs{\partial_j C_n}\ge\varepsilon]
+    \le \frac{A n^k e^{-cn}}{\varepsilon^2}.
+  \]
+  There is an \(n_0(c,k)\) such that for \(n\ge n_0(c,k)\) the right-hand side is at most \(A e^{-cn/2}/\varepsilon^2\).
+\end{proposition}
+
+\begin{proof}
+  The squared gradient is at least \(\varepsilon^2\) on the indicated event. Its expectation is its variance by the zero-mean assumption. Finally \(n^k\le e^{cn/2}\) for all sufficiently large \(n\).
+\end{proof}
+
+\begin{corollary}[Typical size, pending maintainer verification]
+  \label{cor:gradient-size}
+  For \(\delta\in(0,1)\) and \(n\ge n_0(c,k)\), with probability at least \(1-\delta\) over \(\params\sim\mu_n\),
+  \[
+    \abs{\partial_j C_n}<\sqrt{A/\delta}\,e^{-cn/4}.
+  \]
+\end{corollary}
+
+\begin{proof}
+  Evaluate the preceding probability bound at \(\varepsilon=\sqrt{A/\delta}\,e^{-cn/4}\).
+\end{proof}
+
+For a two-term parameter-shift estimator with a fixed nonzero shift prefactor, independent sample means, and order-one shot variance in at least one shifted circuit, the estimator variance is bounded below by a constant times \(1/M\) for \(M\) total shots. Matching the standard error to the gradient magnitude therefore requires \(\Omega(e^{cn/2})\) shots for fixed \(\delta\) and fixed estimator constants on the event in Corollary~\ref{cor:gradient-size}. The resulting shot requirement applies to a single coordinate under the specified estimator \cite[Sec.~III.A, Eqs.~(12)--(13)]{schuld2019evaluating}.
+
+\subsection{An exactly solvable example}
+\label{sec:product-example}
+
+Start every qubit in \(\ket{0}\), and rotate qubit \(j\) by \(e^{-i\theta_j X_j/2}\) with independent angles uniform on \([0,2\pi)\). The chance of measuring \(0\) on qubit \(j\) is \(\cos^2(\theta_j/2)\). This is the \(X\)-rotation version of the warm-up in \cite[Results, Warm-up example, Eqs.~(1)--(3)]{cerezo2021cost}. The probability of any \(1\) in the whole register and the expected fraction of \(1\)'s give two costs:
+\[
+  C_{\mathrm G}=1-\prod_{j=1}^n\cos^2(\theta_j/2),
+  \qquad
+  C_{\mathrm L}=1-\frac{1}{n}\sum_{j=1}^n\cos^2(\theta_j/2).
+\]
+Both vanish exactly when every qubit yields \(0\) with probability one.
+
+\begin{proposition}[{Product-circuit variances, adapted from \cite[Results, Warm-up example]{cerezo2021cost}}]
+  \label{prop:product-variances}
+  Both gradients have zero mean under the product uniform law \(\mu_n\), and
+  \[
+    \Var_{\params\sim\mu_n}[\partial_1 C_{\mathrm G}]
+      =\frac18\left(\frac38\right)^{n-1},
+    \qquad
+    \Var_{\params\sim\mu_n}[\partial_1 C_{\mathrm L}]
+      =\frac{1}{8n^2}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  The gradients are \(\tfrac12\sin(\theta_1)\prod_{j\ge2}\cos^2(\theta_j/2)\) and \(\tfrac{1}{2n}\sin(\theta_1)\). Under an angle uniform on \([0,2\pi)\), the averages of \(\sin\theta\), \(\sin^2\theta\), and \(\cos^4(\theta/2)\) are \(0\), \(1/2\), and \(3/8\), respectively. Independence gives the stated means and variances.
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Gradient variances computed from Proposition~\ref{prop:product-variances}, rounded as shown.}
+  \label{tab:product-variances}
+  \begin{tabular}{rrrr}
+    \toprule
+    Qubits \(n\) & Global cost & Local cost & Local / global \\
+    \midrule
+    2  & \(4.69\times10^{-2}\)  & \(3.13\times10^{-2}\) & \(0.67\) \\
+    4  & \(6.59\times10^{-3}\)  & \(7.81\times10^{-3}\) & \(1.2\) \\
+    8  & \(1.30\times10^{-4}\)  & \(1.95\times10^{-3}\) & \(15\) \\
+    16 & \(5.10\times10^{-8}\)  & \(4.88\times10^{-4}\) & \(9.6\times10^3\) \\
+    32 & \(7.80\times10^{-15}\) & \(1.22\times10^{-4}\) & \(1.6\times10^{10}\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{semilogyaxis}[
+      width=.89\linewidth,height=5.1cm,domain=2:32,samples=31,
+      xlabel={Number of qubits \(n\)},ylabel={Gradient variance},
+      xmin=2,xmax=32,ymin=1e-15,ymax=1,
+      xtick={2,4,8,12,16,20,24,28,32},ytick={1e-15,1e-10,1e-5,1},
+      grid=major,grid style={gray!18},legend pos=south west,
+      legend style={draw=none,font=\small,fill=white}
+    ]
+      \addplot[accent,thick] {1/(8*x*x)};
+      \addlegendentry{Local cost}
+      \addplot[warm,thick,dashed] {(3/8)^(x-1)/8};
+      \addlegendentry{Global cost}
+    \end{semilogyaxis}
+  \end{tikzpicture}
+  \caption{The same product circuit with two cost functions. The vertical axis is logarithmic.}
+\end{figure}
+
+The global variance is \(\tfrac13(3/8)^n\), whereas the local variance decays as \(1/(8n^2)\). The local variance is smaller at two qubits and about \(16\) billion times larger at 32 qubits. The crossover illustrates why small examples can give a different ordering from the asymptotic regime.
+
+\subsection{Main known mechanisms}
+
+\paragraph{Highly random circuits.}
+Suppose \(U_A,U_B,\theta_j\) are mutually independent, \(U_A,U_B\) are drawn from exact unitary \(2\)-designs, the input \(\rho\) is pure, and \(O,G_j\) are traceless. The leading term as \(d=2^n\) grows is
+\[
+  \Var_{\params\sim\mu_n}[\partial_j C]\;\sim\;
+  \frac{2}{d^3}\Tr[O^2]\Tr[G_j^2].
+\]
+Identity components can be removed from \(O\) and \(G_j\) because they have zero contribution to the commutator. For nonidentity Pauli strings \(O,G_j\) with eigenvalues \(\pm1\) and gate \(e^{-i\theta_jG_j}\), the leading term is \(2^{1-n}\). Replacing \(G_j\) by \(G_j/2\) multiplies the variance by \(1/4\) \cite[Results, Eq.~(7), and Methods, Eq.~(18)]{mcclean2018barren}.
+
+\paragraph{Dynamical Lie algebras.}
+Let \(\mathfrak g=\mathfrak g_1\oplus\cdots\oplus\mathfrak g_s\oplus\mathfrak c\), with simple ideals \(\mathfrak g_j\) and center \(\mathfrak c\). In the noiseless setting, assume the ensemble matches the joint Haar moments through order two on the dynamical group and either \(O\in i\mathfrak g\) or \(\rho\in i\mathfrak g\). Let \(P_j\) be the Hilbert--Schmidt orthogonal projection onto \(i\mathfrak g_j\), and \(\mathcal P_j(A)=\norm{P_j(A)}_F^2\). Then
+\[
+  \Var_{\params\sim\mu_n}[C(\params)]
+    =\sum_{j=1}^{s}\frac{\mathcal P_j(\rho)\mathcal P_j(O)}
+                            {\dim\mathfrak g_j}.
+\]
+The center can shift the mean. The scaling of the variance depends on the projected state and observable as well as the dimensions. This is a loss variance \cite[Theorem~1, Eqs.~(8)--(9)]{ragone2024lie}. For gradient variance under the hypotheses on the two random circuit portions and the generators and observable, see \cite[Definition~2.7 and Theorems~2.8--2.9]{fontana2024characterizing}.
+
+\paragraph{Global and local costs.}
+In the alternating layered circuit, the blocks and the two portions of the differentiated block must satisfy the local \(2\)-design hypotheses. For the global cost families with the block-size, depth, and coefficient and rank conditions in \cite[Theorem~1 and Corollary~1]{cerezo2021cost}, the gradient-variance bound is exponentially small even at shallow depth. For the specified local observables, the variance lower bound at \(\mathcal O(\log n)\) layers is inverse polynomial provided at least one product of a squared observable coefficient and the relevant input and observable deviations from scalar operators is bounded below by an inverse polynomial. At polylogarithmic depth the same analysis gives a quasipolynomial lower bound under the corresponding light-cone condition. For deep circuits, the same source discusses flattening once the ansatz approaches a global \(2\)-design \cite[Theorem~2, Corollary~2, and paragraph following Corollary~2]{cerezo2021cost}.
+
+\paragraph{Local Pauli noise.}
+Let \(\widetilde C\) denote the cost when a tensor product of single-qubit Pauli channels acts before the first layer, between layers, and after the last of \(L\) layers. In the model of \cite[Eq.~(7)]{wang2021noise}, the one-qubit noise multipliers \(q_\sigma\) on \(\sigma\in\{X,Y,Z\}\) define \(q=\max_{\sigma\in\{X,Y,Z\}}\abs{q_\sigma}\). With generator decomposition \(H_{lm}=\sum_{i=1}^{N_{lm}}\eta_{lm}^i\sigma_n^i\) and coefficient vector \(\boldsymbol{\eta}_{lm}\), the bound at every parameter value is
+\[
+  \abs{\partial_{lm}\widetilde C}
+    \le \sqrt{8\ln 2}\,N_O\,\norm{\boldsymbol{\eta}_{lm}}_1\,
+         \norm{\boldsymbol{\omega}}_\infty\,\sqrt n\,q^{cL+1},
+    \qquad c = \frac{1}{2\ln 2},
+\]
+where \(N_O\) counts the nonzero Pauli coefficients of \(O\) and \(\boldsymbol{\omega}\) is their vector \cite[Theorem~1, Eqs.~(11)--(12)]{wang2021noise}.
+
+\begin{proposition}[{Linear-depth noise bound, adapted from \cite[Corollary~1]{wang2021noise}}]
+  If \(N_{lm}\), \(N_O\), \(\norm{\boldsymbol{\eta}_{lm}}_\infty\) (so that \(\norm{\boldsymbol{\eta}_{lm}}_1\le N_{lm}\norm{\boldsymbol{\eta}_{lm}}_\infty\)), and \(\norm{\boldsymbol{\omega}}_\infty\) are bounded polynomially in \(n\) uniformly over the differentiated gates, \(q\le q_*<1\) for an \(n\)-independent \(q_*\in(0,1)\), and \(L(n)\ge an\) for a fixed \(a>0\) and all sufficiently large \(n\), then every gradient component is exponentially small uniformly in \(\params\).
+\end{proposition}
+
+\begin{proof}
+  With \(c=1/(2\ln 2)\), the factor \(q^{cL+1}\) satisfies \(q^{cL+1}\le q_*^{cL}\le e^{-can\ln(1/q_*)}\). A fixed-degree polynomial in \(n\) bounding \(N_O\,\norm{\boldsymbol{\eta}_{lm}}_1\,\norm{\boldsymbol{\omega}}_\infty\,\sqrt n\) is absorbed into a smaller exponential rate. The rate can be chosen using \(a,q_*\), and the onset of the bound depends also on the polynomial prefactor.
+\end{proof}
+
+This suppression is uniform over the parameter landscape. The variance criterion in Section~\ref{sec:criterion} concerns the distribution of gradients under initialization.
+
+\section{When do predictions fade?}
+
+\subsection{An input-independent unitary preserves quantum information}
+
+For discrete classical inputs, the encoded joint state is
+\(\rho_{\mathbf X Q}=\sum_{\inputvec}p_X(\inputvec)\ket{\inputvec}\bra{\inputvec}
+\otimes\rho(\inputvec)\), with marginal \(\rho_{\mathbf X}\) on the classical register. We use Petz order-two R\'enyi divergence \(D_2(\rho\|\sigma)=\ln\Tr[\rho^2\sigma^{-1}]\) when \(\operatorname{supp}(\rho)\subseteq\operatorname{supp}(\sigma)\), with the inverse taken on the support of \(\sigma\). Otherwise the divergence is infinite. The associated mutual information is
+\[
+  I_2(\mathbf X:Q)=
+    \inf_{\sigma\in\mathcal D(\mathcal H_n)}
+    D_2(\rho_{\mathbf X Q}\| \rho_{\mathbf X}\otimes\sigma).
+\]
+This agrees with the Petz-based convention of \cite[Sec.~III and Eq.~(12)]{banchi2021generalization}, expressed in nats. For these states, set \(R=\sum_{\inputvec}p_X(\inputvec)\rho(\inputvec)^2\). The infimum of \(\Tr[R\sigma^{-1}]\) is \((\Tr[\sqrt R])^2\), by Hilbert--Schmidt Cauchy--Schwarz with equality for \(\sigma=\sqrt R/\Tr[\sqrt R]\).
+
+\begin{proposition}[Unitary invariance, pending maintainer verification]
+  A noiseless unitary \(V\) applied to the register after encoding, with the same \(V\) for every input, preserves \(I_2(\mathbf X:Q)\).
+\end{proposition}
+
+\begin{proof}
+  Conjugating both arguments of \(D_2\) by \(I\otimes V\) preserves their supports and the trace in its definition. In the infimum, \(\sigma\mapsto V^\dagger\sigma V\) is a bijection of density operators.
+\end{proof}
+
+Thus an input-independent unitary can preserve the information in the full register while changing what a particular measurement can read. The argument assumes coherent evolution after a single encoding step.
+
+\subsection{Flat outputs carry little information through a fixed readout}
+\label{sec:binary-povm}
+
+Fix \(\params\) and write \(f(\inputvec)=f_{\params}(\inputvec)\). For a nonzero Hermitian observable \(O\), pin the canonical normalization \(B=\norm{O}_\infty>0\). The canonical binary POVM \(M_\pm=(I_n\pm O/B)/2\) has outcomes \(\widehat Y=\pm1\) with probabilities \((1\pm f(\inputvec)/B)/2\) \cite[Sec.~2.2.6]{nielsen2010quantum}. Let \(\widehat Y^M\) be the record of \(M\) repetitions of this POVM, conditionally independent given the same \(\mathbf X\). Write \(\mu_f=\E_{\mathbf X\sim\mathcal D_X}[f(\mathbf X)]\).
+
+\begin{remarks}
+Choosing any larger normalization \(B'>\norm{O}_\infty\) replaces \(M_\pm\) by the convex mixture \((1-\gamma)(I_n/2)+\gamma M_\pm\) with \(\gamma=\norm{O}_\infty/B'<1\), which post-processes each shot through a binary symmetric channel, dilutes outcome probabilities toward \(1/2\), and cannot increase mutual information by data processing; hence \(B=\norm{O}_\infty\) is canonical and prevents artificial dilution.
+\end{remarks}
+
+\begin{theorem}[Information in \(M\) shots, pending maintainer verification]
+  \label{thm:shot-information}
+  Let \(\mathcal Y\) be a finite label set with \(\abs{\mathcal Y}\ge 2\), let \(p_{\max}=\max_{y\in\mathcal Y}\Pr[Y=y]\) be the best constant accuracy, and for any classifier \(\hat h:\{-1,+1\}^M\to\mathcal Y\) using only \(\widehat Y^M\) (possibly with independent internal randomization) define the accuracy gain \(\Delta_{\mathrm{acc}}(\hat h):=\max\{0,\Pr[\hat h(\widehat Y^M)=Y]-p_{\max}\}\). Assume \(Y\) and \(\widehat Y^M\) are independent given \(\mathbf X\). If \(\abs{\mu_f}<B\), then
+  \[
+    I(\mathbf X:\widehat Y^M)
+      \le \frac{M\Var_{\mathbf X\sim\mathcal D_X}[f(\mathbf X)]}{B^2-\mu_f^2}.
+  \]
+  Under \(0\)--\(1\) loss, \(\Delta_{\mathrm{acc}}(\hat h)\le\sqrt{I(\mathbf X:\widehat Y^M)/2}\) for every such classifier \(\hat h\).
+\end{theorem}
+
+\begin{proof}
+  Let \(P_{\inputvec}\) be the single-shot law and \(\overline P=\E_{\mathbf X\sim\mathcal D_X}[P_{\mathbf X}]\) its marginal. The single-shot mutual information equals \(\E_{\mathbf X\sim\mathcal D_X}[D_{\mathrm{KL}}(P_{\mathbf X}\|\overline P)]\). Jensen's inequality for \(\ln\) gives \(D_{\mathrm{KL}}(P\|Q)\le\ln(1+\chi^2(P\|Q))\le\chi^2(P\|Q)\), where \(\chi^2(P\|Q)=\sum_y (P(y)-Q(y))^2/Q(y)\) for \(Q\) of full support \cite[Sec.~I and Theorem~3]{vanerven2014renyi}. In this binary setting,
+  \[
+    \chi^2(P_{\inputvec}\|\overline P)
+       =\frac{(f(\inputvec)-\mu_f)^2}{B^2-\mu_f^2}.
+  \]
+  The entropy chain rule bounds the joint entropy of the shot record by the sum of its marginal entropies \cite[Sec.~11.2.3]{nielsen2010quantum}. The conditional entropy is exactly the sum of the conditional entropies, by conditional independence. Subtracting yields \(I(\mathbf X:\widehat Y^M)\le M I(\mathbf X:\widehat Y)\).
+
+  Let \(P_{\inputvec}^{(M)}\) denote the conditional law of \(\widehat Y^M\) given \(\mathbf X=\inputvec\), and let \(\overline P^{(M)}=\E_{\mathbf X\sim\mathcal D_X}[P_{\mathbf X}^{(M)}]\) be its marginal. Replace \(\widehat Y^M\) by an independent draw \(\widetilde Y^M\sim\overline P^{(M)}\) independent of \((\mathbf X,Y)\). Then \(\hat h(\widetilde Y^M)\) is independent of \(Y\), so \(\Pr[\hat h(\widetilde Y^M)=Y]=\sum_{y\in\mathcal Y}\Pr[\hat h(\widetilde Y^M)=y]\Pr[Y=y]\le p_{\max}\). Conditional on \(\mathbf X=\inputvec\), \(Y\) and \(\widehat Y^M\) are independent, and \(\hat y^M\mapsto\Pr[Y=\hat h(\hat y^M)\mid\mathbf X=\inputvec]\) takes values in \([0,1]\); hence changing the shot distribution from \(P_{\inputvec}^{(M)}\) to \(\overline P^{(M)}\) changes accuracy by at most the half-\(L_1\) total variation distance \(D_{\mathrm{TV}}(P_{\inputvec}^{(M)},\overline P^{(M)}):=\frac{1}{2}V(P_{\inputvec}^{(M)},\overline P^{(M)})=\frac{1}{2}\norm{P_{\inputvec}^{(M)}-\overline P^{(M)}}_1\), where \(V(P,Q)=\norm{P-Q}_1\) is the variational distance in \cite{vanerven2014renyi}. Under this convention, Pinsker's inequality \cite[Theorem~31 at order \(1\)]{vanerven2014renyi} states \(D_{\mathrm{KL}}(P\|Q)\ge\frac{1}{2}V(P,Q)^2=2\,D_{\mathrm{TV}}(P,Q)^2\) in nats, giving \(D_{\mathrm{TV}}(P_{\inputvec}^{(M)},\overline P^{(M)})\le\sqrt{\frac{1}{2}D_{\mathrm{KL}}(P_{\inputvec}^{(M)}\|\overline P^{(M)})}\). Averaging over \(\mathbf X\sim\mathcal D_X\) and applying Jensen's inequality to \(\sqrt{\cdot}\) yields \(\Delta_{\mathrm{acc}}(\hat h)\le\sqrt{I(\mathbf X:\widehat Y^M)/2}\).
+\end{proof}
+
+At the boundary \(\abs{\mu_f}=B\), boundedness forces \(f(\mathbf X)=\mu_f\) almost surely. Every shot is then constant and the accuracy gain is zero. For equiprobable labels with \(f(\inputvec)=\pm0.1\) according to the label and \(B=1\), each shot matches the label with probability \(0.55\). The chance that a strict majority of \(M\) odd shots matches the label is
+\(\sum_{k=(M+1)/2}^M\binom{M}{k}(0.55)^k(0.45)^{M-k}\).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Majority-vote accuracy computed from the binomial tail, rounded as shown.}
+  \begin{tabular}{lrrr}
+    \toprule
+    Shots \(M\) & \(1\) & \(101\) & \(1001\) \\
+    \midrule
+    Accuracy & \(55.0\%\) & \(84.4\%\) & \(99.9\%\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{From random initialization to low-information predictions}
+
+\begin{theorem}[Random initialization, pending maintainer verification]
+  \label{thm:initialization}
+  Draw \(\params\sim\mu_n\) independently of the input and labels. Use the fixed binary POVM of Section~\ref{sec:binary-povm}. For each circuit draw, the shots are mutually independent given \(\mathbf X\), and \(Y\) and the shot record \(\widehat Y^M\) are also independent given \(\mathbf X\). Assume
+  \(\E_{\params\sim\mu_n}[f_{\params}(\inputvec)]=0\) and
+  \(\Var_{\params\sim\mu_n}[f_{\params}(\inputvec)]\le v\) for every input \(\inputvec\).
+  For \(\delta\in(0,1)\) with \(v/\delta\le B^2/2\), with probability at least \(1-\delta\) over \(\params\), the mutual information and the accuracy gain \(\Delta_{\mathrm{acc}}(\hat h)\) over \(p_{\max}\) satisfy
+  \[
+    I(\mathbf X:\widehat Y^M)\le \frac{2Mv}{\delta B^2},
+    \qquad \Delta_{\mathrm{acc}}(\hat h)\le \sqrt{\frac{Mv}{\delta B^2}} .
+  \]
+  Both bounds are for the fixed draw, holding for every classifier \(\hat h\) using only the shot record.
+\end{theorem}
+
+\begin{proof}
+  Exchange the averages of the nonnegative squared output to obtain
+  \[
+    \E_{\params\sim\mu_n}\E_{\mathbf X\sim\mathcal D_X}
+        [f_{\params}(\mathbf X)^2]
+    = \E_{\mathbf X\sim\mathcal D_X}\Var_{\params\sim\mu_n}
+        [f_{\params}(\mathbf X)]\le v .
+  \]
+  For \(v>0\), Markov's inequality shows that outside an event of probability at most \(\delta\), the inner second moment is at most \(v/\delta\). For \(v=0\), the inner second moment is zero almost surely. This moment equals the input variance plus the squared input mean, so the variance is at most \(v/\delta\) and \(B^2-\mu_f^2\ge B^2/2\). Apply Theorem~\ref{thm:shot-information} conditional on the draw.
+\end{proof}
+
+\begin{corollary}[Polynomial shot budgets, pending maintainer verification]
+  \label{cor:poly-shots}
+  For each \(n\ge 1\), let \(O_n\) be a nonzero observable with canonical normalization \(B_n=\norm{O_n}_\infty>0\), let \(M_n\le C n^r\) be a shot-budget sequence with constants \(C>0\) and \(r\ge 0\) independent of \(n\), and assume the hypotheses of Theorem~\ref{thm:initialization} hold at size \(n\) with variance bound \(v_n\) satisfying \(v_n/B_n^2\le A b^{-n}\) for constants \(A>0\) and \(b>1\) independent of \(n\). Choose \(n_0(A,b)\in\mathbb N\) such that \(A b^{-n/2}\le 1/2\) for all \(n\ge n_0(A,b)\). Then for each fixed \(n\ge n_0(A,b)\), with probability at least \(1-b^{-n/2}\) over \(\params\sim\mu_n\), every classifier \(\hat h\) using only \(\widehat Y^{M_n}\) satisfies
+  \[
+    I(\mathbf X:\widehat Y^{M_n})\le 2 A M_n b^{-n/2}
+    \qquad\textnormal{and}\qquad
+    \Delta_{\mathrm{acc}}(\hat h)\le \sqrt{A M_n}\,b^{-n/4}.
+  \]
+\end{corollary}
+
+\begin{proof}
+  Fix \(n\ge n_0(A,b)\) and invoke Theorem~\ref{thm:initialization} with \(B=B_n\), \(M=M_n\), \(v=v_n\), and \(\delta=b^{-n/2}\in(0,1)\). Then \(v_n/(\delta B_n^2)\le A b^{-n/2}\le 1/2\), giving the stated bounds at size \(n\).
+\end{proof}
+
+\begin{remarks}
+On any probability space jointly coupling the sequence \(\{\mu_n\}_{n\ge 1}\), because \(\sum_{n=1}^\infty b^{-n/2}<\infty\) for \(b>1\), the first Borel--Cantelli lemma implies that almost surely the stated bounds hold for all sufficiently large \(n\).
+\end{remarks}
+
+\paragraph{Illustration.}
+For each pure encoded input, an exact \(2\)-design on \(n\) qubits and a nonidentity Pauli observable give \(B=1\) and \(v=1/(2^n+1)\). Indeed, \(i\mathfrak{su}(d)\) is the traceless Hermitian subspace, with squared projection norms \(1-1/d\) for the state and \(d\) for the observable. The variance formula of \cite[Theorem~1, Eq.~(9)]{ragone2024lie} divides their product by \(d^2-1\). Table~\ref{tab:haar-accuracy} evaluates the bound for \(M=1000\) and \(\delta=0.01\).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Upper bound on accuracy gain at confidence \(99\%\), in percentage points.}
+  \label{tab:haar-accuracy}
+  \begin{tabular}{lrrr}
+    \toprule
+    Qubits \(n\) & \(20\) & \(30\) & \(40\) \\
+    \midrule
+    Gain bound & \(31\) & \(0.97\) & \(0.030\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{The cost of estimating a parameter}
+
+For a single scalar angle \(\theta\) with the other parameters held fixed, the binary POVM score gives conditional Fisher information
+\[
+  \mathcal I(\theta\mid\inputvec)
+    =\sum_{y\in\{+,-\}}\frac{(\partial_\theta p_y(\inputvec))^2}{p_y(\inputvec)}
+    =\frac{(\partial_\theta f_\theta(\inputvec))^2}{B^2-f_\theta(\inputvec)^2}
+\]
+at regular interior points, where \(\abs{f_\theta(\inputvec)}<B\). If each shot uses an observed input drawn independently from the parameter-independent input law, the per-shot information is
+\(\mathcal I(\theta)=\E_{\mathbf X\sim\mathcal D_X}[\mathcal I(\theta\mid\mathbf X)]\).
+For repeated shots at one fixed input, use \(\mathcal I(\theta\mid\inputvec)\). With independent observations, differentiable strictly positive probabilities in a neighborhood of the true angle, and a regular unbiased estimator, the Cram\'er--Rao inequality requires at least \(1/(\varepsilon^2\mathcal I)\) shots to attain standard error at most \(\varepsilon\), with the applicable per-shot information \(\mathcal I>0\) \cite[Single Parameter and the Efficiency Attainable, Eqs.~(3.1)--(3.4)]{rao1992information}. In particular, when \(\abs{f_\theta(\inputvec)}\le (1-\eta)B\) for fixed \(\eta\in(0,1)\), the denominator is at least \(\eta(2-\eta)B^2\). Small gradients relative to \(B\) then give small Fisher information for this observation model.
+
+\begin{figure}[htbp]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}X@{\hspace{1em}}X@{}}
+    \toprule
+    \textbf{Training signal} & \textbf{Prediction signal} \\
+    \midrule
+    Small typical gradients and order-one shifted-shot variance raise the shot cost of resolving a gradient.
+    &
+    Small normalized input variation under the stated random initialization limits the accuracy gain from repeated binary readout. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Gradient-estimation and binary-readout shot bottlenecks under their respective hypotheses.}
+\end{figure}
+
+\input{discussion}
+
+\bibliographystyle{unsrtnat}
+\bibliography{../../bibliography/references}
+\end{document}

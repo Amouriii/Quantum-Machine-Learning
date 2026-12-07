@@ -101,7 +101,7 @@ All symbols below are aligned with [`NOTATION.md`](../../NOTATION.md). **Explici
 
 ## References
 
-- Primary source (`jerbi2023quantum`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1038/s41467-023-36159-y`, `PMC9889392`, `arXiv:2110.13162`).
+- Primary source (`jerbi2023quantum`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`DOI: 10.1038/s41467-023-36159-y`, `PMC9889392`, `arXiv:2110.13162`).
 - Related internal notes: [`schuld2021effect.md`](schuld2021effect.md), [`kubler2021inductive.md`](kubler2021inductive.md), [`thanasilp2024exponential.md`](thanasilp2024exponential.md), [`sweke2025potential.md`](sweke2025potential.md), [`kairon2026equivalence.md`](kairon2026equivalence.md).
 
 ---

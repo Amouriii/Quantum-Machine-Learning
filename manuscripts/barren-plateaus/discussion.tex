@@ -1,0 +1,391 @@
+\section{Can we escape, and at what price?}
+\label{sec:mitigation}
+
+\subsection{Mitigation strategies and what supports them}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{
+    @{}>{\raggedright\arraybackslash}p{0.21\linewidth}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Strategy} & \textbf{What is supported} & \textbf{Conditions} \\
+\midrule
+Local costs &
+Gradient-variance lower bounds
+\cite[Theorem~2 and Corollary~2]{cerezo2021cost}. &
+Alternating layered circuits with local design blocks and nonvanishing input and observable terms. \\[0.4em]
+Gaussian initialization &
+Lower bounds on the expected squared gradient norm or a coordinate's second moment
+\cite[Theorems~4.1--4.2]{zhang2022escaping}. &
+At initialization, under the circuit, observable, and initialization conditions of the corresponding theorem. \\[0.4em]
+Identity blocks &
+The initialized blocks compose to the identity
+\cite[Section~3, Eqs.~(7)--(8)]{grant2019initialization}. &
+The cancellation argument controls effective depth for the first gradient update. \\[0.4em]
+Layerwise learning &
+Empirical comparison under finite-shot sampling
+\cite[Sections~4.3--4.4]{skolik2021layerwise}. &
+Demonstrated for the circuit and classification task studied. \\[0.4em]
+Less noise or slower depth growth &
+A larger $q$ or smaller depth makes the noise-induced upper bound less restrictive
+\cite[Theorem~1 and Corollary~1]{wang2021noise}. &
+An upper bound alone gives no lower bound on gradient magnitude. \\[0.4em]
+Small Lie algebras &
+Inverse-polynomial loss variance is possible when a low-dimensional component has sufficient state and observable overlap
+\cite[Theorem~1, Eq.~(9)]{ragone2024lie}. &
+The loss variance also depends on how the state and observable project onto that component. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{The simulability question}
+
+For several studied circuit families, the structure that prevents a barren plateau
+also makes the relevant expectation values efficiently computable on a
+classical computer, though some protocols still rely on quantum measurements to acquire
+the input data before classical evaluation
+\cite[Claim~2 and the Caveats section]{cerezo2025does}. For example, Lie-algebraic
+simulation can evaluate a circuit expectation in time polynomial in circuit
+length and the dimension of the relevant representation. The method requires
+the observable's decomposition, the gate-generator representations, and
+access to the input-state expectation values for the corresponding basis
+\cite[Section~II.3.1, Result~1 and Theorem~1]{goh2025lie}.
+
+Existing case-by-case results do not settle whether other architectures and
+initialization schemes remain trainable without classical simulability
+\cite[Caveats section]{cerezo2025does}. Evaluating a candidate method therefore
+requires checking three properties. Can the chosen training method resolve the gradient
+signal within its budget? Can the readout distinguish inputs well enough to
+predict labels? How does the resulting method compare with classical
+algorithms on the same task and access model?
+
+\section{A practical checklist}
+\label{sec:checklist}
+
+\begin{enumerate}
+  \item \textbf{Study the algebra.} Estimate the dimension of each relevant
+  component and the projections of the input state and observable
+  \cite[Theorem~1, Eq.~(9)]{ragone2024lie}.
+  \item \textbf{Check the locality guarantee.} Record the depth, block
+  structure, and state and observable conditions
+  \cite[Theorem~2 and Corollary~2]{cerezo2021cost}.
+  \item \textbf{Account for noise as depth grows.} Test the assumptions behind
+  the bound, including the uniform contraction parameter in the local Pauli
+  noise model \cite[Eq.~(7), Theorem~1 and Corollary~1]{wang2021noise}.
+  \item \textbf{Measure the prediction signal.} Compare output variation
+  across inputs with shot noise. If estimating mutual information, report the
+  sample count and explain how estimator bias was assessed.
+  \item \textbf{Report accuracy alongside the generalization gap.} Include
+  the best constant classifier as a baseline and state which loss defines the
+  gap.
+  \item \textbf{State the simulability evidence.} Identify the classical
+  baseline and account for its data access, measurement, and computation
+  costs.
+\end{enumerate}
+
+\section{Limitations and open questions}
+\label{sec:limitations}
+
+\paragraph{Limitations.}
+Theorem~\ref{thm:initialization} treats random parameters drawn independently
+of the data, a fixed binary measurement, and a decision rule using its shot
+record. Its hypotheses concern concentration of the measured output.
+Trained parameters require a separate argument. Data-loading costs and fault-tolerant implementations lie outside the scope
+of this analysis.
+Exponential concentration also occurs for certain quantum kernels
+\cite[Theorems~1--3]{thanasilp2024exponential}. The numerical evidence in
+Appendix~\ref{app:simulation} comes from a reproduction of the repository's
+existing single-seed study.
+
+\paragraph{Open questions.}
+\begin{enumerate}
+  \item Under the layered-circuit assumptions, can a bound indexed by the
+  support of the cost interpolate between the global and local regimes?
+  \item How closely must individual blocks approximate a 2-design for the
+  layered-circuit variance bounds to remain informative?
+  \item Can a circuit, cost, and initialization preserve a resolvable
+  signal with polynomial shot cost under noise while meeting a stated
+  expressivity requirement?
+  \item What can be said about the mutual information between an input and
+  the binary shot record after training?
+\end{enumerate}
+
+The first two questions are tracked as \texttt{OQ-011} and \texttt{OQ-012}
+in \path{research/OPEN_QUESTIONS.md}. Questions 3 and 4 connect to
+\texttt{OQ-003}. Question 3 also connects to the more specific non-unital-noise
+setting of \texttt{OQ-009}.
+
+\paragraph{Proposed numerical tests.}
+A multi-seed study could compare how input-wise output variance and
+single-shot information change with $n$ across circuit families. For
+trained models, measure the shot budget needed to reach a fixed accuracy.
+Under local Pauli noise, compare logarithmic and linear circuit depths
+while reporting both gradients and accuracy.
+
+\section{Conclusion}
+
+For the two-term parameter-shift estimator with a fixed nonzero shift
+prefactor, independent sample means, and order-one shot variance in at least
+one shifted circuit, small gradients raise the shot cost of resolving one
+gradient coordinate.
+Normalized-output concentration at random initialization can leave a fixed
+binary readout with too little information for a polynomial number of shots to
+improve appreciably on the best constant classifier. Because these two barriers
+govern distinct quantities, demonstrating a practically useful quantum model
+requires joint evidence on the training method, the readout, and classical
+alternatives for the same task.
+
+\appendix
+\section{Preliminary numerical observations}
+\label{app:simulation}
+
+The values in Tables~\ref{tab:sim-variance} and~\ref{tab:sim-performance}
+come from the repository's state-vector simulation with seed~42 at
+$n\in\{4,6,8\}$. The protocol, circuit definitions, dependencies, and
+reproduction instructions are in
+\path{simulations/concentration-generalization-tradeoff/README.md},
+Sections~2--3. Re-running the simulation with NumPy~2.5.4 in a temporary
+output directory reproduced both source CSV files byte for byte. These
+single-seed values illustrate small-system behavior. Assessing scaling and
+uncertainty across seeds requires a larger study.
+
+Both experiments encode inputs drawn uniformly from $[-\pi,\pi]^n$ using
+one $R_Y(x_j)$ rotation per qubit on $\lvert 0\rangle^{\otimes n}$.
+Model~A uses $R_Z$ and nearest-neighbor $R_{XX}$ gates with a $Z_0$
+readout, where the simulation counts qubits from zero. Model~B uses
+$R_Y$ and $R_Z$ rotations with controlled-$Z$ entanglers and the
+readout $Z^{\otimes n}$. In Table~\ref{tab:sim-variance}, the estimator
+averages the variance of the middle-layer derivative for qubit~0 over
+six inputs, using 48 random parameter draws. Because Model~A and Model~B differ in both circuit architecture and observable,
+Table~\ref{tab:sim-variance} contrasts two distinct designs. The source column is
+\texttt{var\_grad\_mid} in \path{results/concentration_vs_depth_n.csv} under the
+simulation directory.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Average middle-layer gradient variance at depth 12.}
+  \label{tab:sim-variance}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Model and observable & $n=4$ & $n=6$ & $n=8$ \\
+    \midrule
+    A, local $Z_0$ & 0.0584 & 0.0675 & 0.0617 \\
+    B, global $Z^{\otimes n}$ & 0.0301 & 0.00653 & 0.00180 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+For Table~\ref{tab:sim-performance}, the synthetic label is
+$y=\operatorname{sign}(\cos x_0-\sin x_0\sin x_1)$.
+The models use 64 training and 400 test inputs. They are fitted for
+12 Adam steps with minibatches of four and a simulated budget of 100 shots
+per circuit expectation estimate used in the training update. The depths
+are 3 for Model~A and 8 for Model~B, and their Adam learning rates are
+0.25 and 0.08, respectively. Threshold accuracy uses the sign of
+the state-vector expectation, with zero assigned to the positive class.
+Single-shot accuracy averages the probability of a correct label from the
+randomized binary measurement in Section~\ref{sec:binary-povm}, with $B=1$,
+over the test inputs. The generalization gap is the absolute difference
+between the training and test means of $(f_{\boldsymbol{\theta}}(\mathbf{x})-y)^2/4$.
+The best constant classifier on this test set achieves $50.25\%$ accuracy.
+The reported columns are \texttt{det\_threshold\_acc}, \texttt{povm\_acc}, and
+\texttt{gen\_gap} in \path{results/generalization_tradeoff.csv} under the
+simulation directory.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Predictive performance at $n=8$.}
+  \label{tab:sim-performance}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Model and observable & Threshold accuracy & Single-shot accuracy & Squared-loss gap \\
+    \midrule
+    A, local $Z_0$ & 97.75\% & 74.51\% & 0.0061 \\
+    B, global $Z^{\otimes n}$ & 50.75\% & 50.07\% & 0.0104 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{samepage}
+From the repository root, use a Python environment with NumPy~2.5.4 and the
+dependencies specified in the simulation protocol.
+\begin{verbatim}
+python3 -c 'import numpy; assert numpy.__version__ == "2.5.4"' &&
+qml_output=$(mktemp -d /tmp/qml-bp-reproduction.XXXXXX) &&
+python3 simulations/concentration-generalization-tradeoff/run.py \
+  --seed 42 --no-plot --output-dir "$qml_output"
+\end{verbatim}
+\end{samepage}
+
+
+\section*{Appendix B: Deconfounded Multi-Seed Factorial Ablation and Classical Baselines}
+\label{app:deconfounded}
+
+The saved sweep uses seeds 42 through 51 and crosses architecture
+(Models~A and~B), readout ($Z_0$ and $Z^{\otimes n}$), and depth (3 and 8).
+The tables show the factorial slice at $n=8$, shared by all sweeps,
+and selected shot-budget comparisons. Entries give the mean and endpoints
+of the 95\% percentile bootstrap interval over seeds (1,000 resamples),
+displayed to six significant digits. Accuracy is a fraction and
+information is in nats. The full grids and unrounded values are in
+\path{results/deconfounded/summary_metrics.json} and the associated CSVs
+in the simulation directory.
+
+\paragraph{Untrained factorial.}
+The grid covers $n\in\{4,6,8,10,12\}$. For each input the simulation
+computes the variance over parameter draws and then averages over inputs.
+The gradient diagnostic uses the qubit-0 parameter of the middle layer.
+Table~\ref{tab:dc-untrained} reports \verb|var_grad_mid| and
+\verb|var_out| from \path{untrained_factorial.csv}. Model~A preserves
+global $Z$ parity under its gates. The very small nonzero entries for
+that readout reflect floating-point roundoff.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Untrained variance diagnostics at $n=8$.}\label{tab:dc-untrained}
+\begin{tabularx}{\linewidth}{@{}lllXr@{}}
+\toprule
+Model & Readout & Depth & Gradient variance & Output variance \\
+\midrule
+A & \(Z_0\) & 3 & \shortstack[r]{\(0.0766125\)\\\([0.0682106, 0.0850131]\)} & \shortstack[r]{\(0.176746\)\\\([0.166806, 0.187692]\)} \\
+A & \(Z_0\) & 8 & \shortstack[r]{\(0.0733496\)\\\([0.0682016, 0.0783902]\)} & \shortstack[r]{\(0.112853\)\\\([0.105482, 0.119923]\)} \\
+A & \(Z^{\otimes n}\) & 3 & \shortstack[r]{\(2.13713\times10^{-33}\)\\\([1.67747\times10^{-33}, 2.80611\times10^{-33}]\)} & \shortstack[r]{\(1.0374\times10^{-32}\)\\\([8.04791\times10^{-33}, 1.36363\times10^{-32}]\)} \\
+A & \(Z^{\otimes n}\) & 8 & \shortstack[r]{\(2.44379\times10^{-33}\)\\\([2.13968\times10^{-33}, 2.91209\times10^{-33}]\)} & \shortstack[r]{\(1.82744\times10^{-32}\)\\\([1.38049\times10^{-32}, 2.53737\times10^{-32}]\)} \\
+B & \(Z_0\) & 3 & \shortstack[r]{\(0.146454\)\\\([0.129659, 0.163668]\)} & \shortstack[r]{\(0.182324\)\\\([0.170464, 0.193789]\)} \\
+B & \(Z_0\) & 8 & \shortstack[r]{\(0.0230615\)\\\([0.0204462, 0.0255747]\)} & \shortstack[r]{\(0.0369144\)\\\([0.032944, 0.0407766]\)} \\
+B & \(Z^{\otimes n}\) & 3 & \shortstack[r]{\(0.00150226\)\\\([0.00129574, 0.00169605]\)} & \shortstack[r]{\(0.00241291\)\\\([0.00219014, 0.00264934]\)} \\
+B & \(Z^{\otimes n}\) & 8 & \shortstack[r]{\(0.00170739\)\\\([0.00161738, 0.00178758]\)} & \shortstack[r]{\(0.00338395\)\\\([0.00321351, 0.00352506]\)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Trained factorial.}
+Each cell uses the Appendix A label rule with 64 training, 64 validation,
+and 400 test inputs, and 12 minibatch-four Adam steps with 100 simulated
+shots per expectation estimate in the update. For $n\in\{4,6,8\}$, the
+learning rate is selected per seed and cell from
+$\{0.05,0.08,0.15,0.25\}$ by validation loss. At $n=10$ each cell uses
+the rate selected by mean validation loss at $n=8$.
+Table~\ref{tab:dc-trained} uses \path{trained_deconfounded_summary.csv}.
+The gap compares mean squared loss, scaled by $1/4$, on the training
+and test sets. Threshold accuracy evaluates the sign of the exact
+expectation. Single-shot accuracy integrates the randomized binary
+measurement on the same test set.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Trained factorial at $n=8$.}\label{tab:dc-trained}
+\begin{tabularx}{\linewidth}{@{}lllXrr@{}}
+\toprule
+Model & Readout & Depth & Threshold accuracy & Single-shot accuracy & Squared-loss gap \\
+\midrule
+A & \(Z_0\) & 3 & \shortstack[r]{\(0.93025\)\\\([0.916244, 0.9445]\)} & \shortstack[r]{\(0.760399\)\\\([0.744681, 0.775282]\)} & \shortstack[r]{\(0.0101627\)\\\([0.00572112, 0.0150893]\)} \\
+A & \(Z_0\) & 8 & \shortstack[r]{\(0.944\)\\\([0.92625, 0.960256]\)} & \shortstack[r]{\(0.75237\)\\\([0.745702, 0.758498]\)} & \shortstack[r]{\(0.0138652\)\\\([0.00969872, 0.0181642]\)} \\
+A & \(Z^{\otimes n}\) & 3 & \shortstack[r]{\(0.5035\)\\\([0.487244, 0.519756]\)} & \shortstack[r]{\(0.500544\)\\\([0.499708, 0.501377]\)} & \shortstack[r]{\(0.00320622\)\\\([0.00239065, 0.00409325]\)} \\
+A & \(Z^{\otimes n}\) & 8 & \shortstack[r]{\(0.5035\)\\\([0.487244, 0.520506]\)} & \shortstack[r]{\(0.500544\)\\\([0.499708, 0.501403]\)} & \shortstack[r]{\(0.00320622\)\\\([0.00245723, 0.00408418]\)} \\
+B & \(Z_0\) & 3 & \shortstack[r]{\(0.8265\)\\\([0.8125, 0.83875]\)} & \shortstack[r]{\(0.740534\)\\\([0.732568, 0.74995]\)} & \shortstack[r]{\(0.0246833\)\\\([0.0170723, 0.0349669]\)} \\
+B & \(Z_0\) & 8 & \shortstack[r]{\(0.8155\)\\\([0.80025, 0.83225]\)} & \shortstack[r]{\(0.683917\)\\\([0.656304, 0.710629]\)} & \shortstack[r]{\(0.0130311\)\\\([0.00749938, 0.0187745]\)} \\
+B & \(Z^{\otimes n}\) & 3 & \shortstack[r]{\(0.5115\)\\\([0.49925, 0.52375]\)} & \shortstack[r]{\(0.500435\)\\\([0.499837, 0.500976]\)} & \shortstack[r]{\(0.0061856\)\\\([0.00406669, 0.00861322]\)} \\
+B & \(Z^{\otimes n}\) & 8 & \shortstack[r]{\(0.50075\)\\\([0.486, 0.512506]\)} & \shortstack[r]{\(0.499945\)\\\([0.499044, 0.500852]\)} & \shortstack[r]{\(0.00635377\)\\\([0.0035339, 0.00909469]\)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Classical comparisons.}
+All comparisons use the same data splits.
+Exact $\mathfrak{g}$-sim propagates a $2n\times2n$ Majorana covariance
+for Model~A with $Z_0$ \cite{goh2025lie}. The exact-gradient training rows
+use 12 or 50 steps. The random Fourier feature comparison draws on work on
+parameterized quantum circuit (PQC) dequantization \cite{sweke2025potential}.
+The implementation uses Gaussian frequencies and random phases with
+as many features as parameters in depth-8 Model~B. It fits logistic and
+ridge heads with five-fold training-set cross-validation. Truncated
+Heisenberg Pauli propagation uses weight cutoff 4 on the fitted Model~B
+circuits \cite{angrisani2025classically}. For $Z^{\otimes n}$ at $n>4$
+the initial observable exceeds the cutoff and is discarded.
+The trigonometric logistic regressions fit degree-one and degree-two
+features, with full and budget-limited variants. The budget-limited
+feature selection and regularization are fit using training-set
+cross-validation. The multilayer perceptron (MLP) uses one hidden layer
+sized to the indicated parameter budget, with hyperparameters selected on
+validation inputs.
+
+Table~\ref{tab:dc-baselines} uses \path{classical_baselines_summary.csv}.
+At depth 8 the local readout of Model~B and its weight-4 Pauli surrogate
+have similar mean threshold accuracy (0.8155 and 0.81625). At depth 3,
+Model~A with the local readout reaches mean threshold accuracy 0.93025
+under shot-based training and 0.93125 under 12-step exact-gradient
+training. The 50-step rows use a longer optimization horizon.
+The maximum absolute expectation errors against the state-vector
+reference were $2.220446049250313\times10^{-15}$ for exact
+$\mathfrak{g}$-sim and $1.7763568394002505\times10^{-15}$ for untruncated
+Pauli propagation on the checked cells.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Classical deterministic test accuracy at $n=8$.}\label{tab:dc-baselines}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Baseline & Parameters & Test accuracy \\
+\midrule
+Exact \(\mathfrak{g}\)-sim, depth 3, 12 steps & 45 & \shortstack[r]{\(0.93125\)\\\([0.91, 0.948756]\)} \\
+Exact \(\mathfrak{g}\)-sim, depth 3, 50 steps & 45 & \shortstack[r]{\(0.96525\)\\\([0.95175, 0.9775]\)} \\
+Exact \(\mathfrak{g}\)-sim, depth 8, 12 steps & 120 & \shortstack[r]{\(0.931\)\\\([0.91375, 0.949506]\)} \\
+Exact \(\mathfrak{g}\)-sim, depth 8, 50 steps & 120 & \shortstack[r]{\(0.9445\)\\\([0.91975, 0.963013]\)} \\
+Trig. logistic, B depth-3 budget & 49 & \shortstack[r]{\(0.78075\)\\\([0.76625, 0.794756]\)} \\
+Trig. logistic, B depth-8 budget & 117 & \shortstack[r]{\(0.7315\)\\\([0.719994, 0.743756]\)} \\
+Trig. logistic, full & 117 & \shortstack[r]{\(0.7315\)\\\([0.72, 0.744506]\)} \\
+MLP, A depth-3 budget & 41 & \shortstack[r]{\(0.65375\)\\\([0.573238, 0.727506]\)} \\
+MLP, B depth-8 budget & 131 & \shortstack[r]{\(0.72775\)\\\([0.667494, 0.780506]\)} \\
+Weight-4 Pauli, \(Z_0\), depth 3 & 48 & \shortstack[r]{\(0.8255\)\\\([0.81275, 0.83825]\)} \\
+Weight-4 Pauli, \(Z_0\), depth 8 & 128 & \shortstack[r]{\(0.81625\)\\\([0.80025, 0.832262]\)} \\
+Weight-4 Pauli, \(Z^{\otimes n}\), depth 3 & 48 & \shortstack[r]{\(0.491\)\\\([0.478494, 0.5045]\)} \\
+Weight-4 Pauli, \(Z^{\otimes n}\), depth 8 & 128 & \shortstack[r]{\(0.491\)\\\([0.47875, 0.50275]\)} \\
+Random Fourier features, logistic & 129 & \shortstack[r]{\(0.5745\)\\\([0.538488, 0.611025]\)} \\
+Random Fourier features, ridge & 129 & \shortstack[r]{\(0.57925\)\\\([0.537994, 0.619262]\)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Sweep 2 fixed-readout checks.}
+For $n\in\{4,6,8\}$ the same factorial grid evaluates each circuit at
+initialization and after training. For a fixed circuit and readout,
+the binomial count $K$ records the positive outcomes among
+$M\in\{1,10,100,1000\}$ independent shots conditional on the input.
+Accuracy integrates that count distribution over the empirical test set,
+with fair random tie-breaking. The positive accuracy gain is measured
+against the best constant on the same empirical label distribution.
+The information ceilings use $I(X;K)$, $I(Y;K)$ and the single-shot
+information $I_1=I(X;\widehat Y_1)$ as in the fixed-readout analysis of
+Section~\ref{sec:binary-povm}. Table~\ref{tab:dc-shots} uses
+\path{multishot_majority_vote_summary.csv}.
+
+The fixed-readout checks survived all 1,920 rows at tolerance $10^{-12}$.
+The CLI counter \verb|sweep2_violations| equals zero and is recorded as
+\verb|sweep2_bound_violations| in the saved JSON. The checks compare
+majority-vote gain with both Pinsker ceilings, $I(X;K)$ with $M I_1$,
+and $I(Y;K)$ with $\min\{\ln 2, M I_1\}$. The findings apply to this
+finite grid and fixed observation protocol. The original derivations
+retain \emph{[DERIVED --- UNVERIFIED]} status pending maintainer review.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Trained majority vote at $n=8$ for A (depth 3) and B (depth 8).}\label{tab:dc-shots}
+\begin{tabularx}{\linewidth}{@{}lllXrr@{}}
+\toprule
+Model & Readout & Shots & Accuracy & Positive gain & $\sqrt{I(Y;K)/2}$ \\
+\midrule
+A & \(Z_0\) & 1 & \shortstack[r]{\(0.760399\)\\\([0.743957, 0.774293]\)} & \shortstack[r]{\(0.240899\)\\\([0.225148, 0.252456]\)} & \shortstack[r]{\(0.266914\)\\\([0.249695, 0.282607]\)} \\
+A & \(Z_0\) & 10 & \shortstack[r]{\(0.879015\)\\\([0.87022, 0.88753]\)} & \shortstack[r]{\(0.359515\)\\\([0.350907, 0.368408]\)} & \shortstack[r]{\(0.459701\)\\\([0.450268, 0.468559]\)} \\
+A & \(Z_0\) & 100 & \shortstack[r]{\(0.92344\)\\\([0.913309, 0.934245]\)} & \shortstack[r]{\(0.40394\)\\\([0.392155, 0.416604]\)} & \shortstack[r]{\(0.518913\)\\\([0.510634, 0.52707]\)} \\
+A & \(Z_0\) & 1000 & \shortstack[r]{\(0.928396\)\\\([0.91645, 0.940548]\)} & \shortstack[r]{\(0.408896\)\\\([0.394738, 0.423249]\)} & \shortstack[r]{\(0.53033\)\\\([0.521658, 0.539259]\)} \\
+B & \(Z^{\otimes n}\) & 1 & \shortstack[r]{\(0.499945\)\\\([0.498883, 0.500863]\)} & \shortstack[r]{\(0\)\\\([0, 0]\)} & \shortstack[r]{\(0.00142479\)\\\([0.000919736, 0.0018616]\)} \\
+B & \(Z^{\otimes n}\) & 10 & \shortstack[r]{\(0.499862\)\\\([0.497432, 0.502457]\)} & \shortstack[r]{\(0\)\\\([0, 0]\)} & \shortstack[r]{\(0.00462587\)\\\([0.00321315, 0.00590394]\)} \\
+B & \(Z^{\otimes n}\) & 100 & \shortstack[r]{\(0.499597\)\\\([0.491806, 0.506601]\)} & \shortstack[r]{\(0.00134162\)\\\([0, 0.00359343]\)} & \shortstack[r]{\(0.0158111\)\\\([0.0122122, 0.0193834]\)} \\
+B & \(Z^{\otimes n}\) & 1000 & \shortstack[r]{\(0.50018\)\\\([0.489023, 0.51222]\)} & \shortstack[r]{\(0.00287654\)\\\([0, 0.00686335]\)} & \shortstack[r]{\(0.0440783\)\\\([0.0359319, 0.0524873]\)} \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "seed": 42,
+  "shots": 4096,
+  "qiskit_version": "2.6.2",
+  "openqasm3_version": "1.0.2",
+  "configs": {
+    "n2": {
+      "n": 2,
+      "bell_qubits": 4,
+      "swap_qubits": 5,
+      "bell_probs_max_abs_diff": 2.220446049250313e-16,
+      "bell_qasm3_roundtrip_max_abs_diff": 1.509620118835668e-15,
+      "bell_sampled_target_pauli_sq": 1.0,
+      "purified_mixed_bell_target_abs_diff": 0.0,
+      "swap_same_statevector": 1.0,
+      "swap_same_sampled": 1.0,
+      "swap_distinct_numpy_exact": 0.6699254756903235,
+      "swap_distinct_qiskit_exact": 0.6699254756903237,
+      "swap_distinct_abs_diff": 2.220446049250313e-16,
+      "swap_distinct_sampled": 0.666015625,
+      "swap_qasm3_roundtrip_max_abs_diff": 0.0
+    },
+    "n4": {
+      "n": 4,
+      "bell_qubits": 8,
+      "swap_qubits": 9,
+      "bell_probs_max_abs_diff": 8.326672684688674e-17,
+      "bell_qasm3_roundtrip_max_abs_diff": 2.1939006033951294e-15,
+      "bell_sampled_target_pauli_sq": 1.0,
+      "purified_mixed_bell_target_abs_diff": null,
+      "swap_same_statevector": 1.0,
+      "swap_same_sampled": 1.0,
+      "swap_distinct_numpy_exact": 8.691874848662331e-07,
+      "swap_distinct_qiskit_exact": 8.691874855415449e-07,
+      "swap_distinct_abs_diff": 6.753118402750679e-16,
+      "swap_distinct_sampled": 0.0126953125,
+      "swap_qasm3_roundtrip_max_abs_diff": 0.0
+    }
+  },
+  "exported_files": [
+    "qasm3/bell_2copy_qesim_n2.qasm",
+    "qasm3/bell_2copy_qesim_n2_measured.qasm",
+    "qasm3/swap_test_hea_n2.qasm",
+    "qasm3/swap_test_hea_n2_measured.qasm",
+    "qasm3/bell_purified_mixed_n2_measured.qasm",
+    "qasm3/bell_2copy_qesim_n4.qasm",
+    "qasm3/bell_2copy_qesim_n4_measured.qasm",
+    "qasm3/swap_test_hea_n4.qasm",
+    "qasm3/swap_test_hea_n4_measured.qasm"
+  ]
+}

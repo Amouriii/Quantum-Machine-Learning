@@ -8,10 +8,11 @@
 %   3. Place unverified or paywalled candidates in PENDING_VERIFICATION.md and
 %      open an escalation ticket under escalations/ESC-NNN-<slug>.md.
 %
-% REQUIRED TEMPLATE (replace all placeholders with verified metadata):
+% REQUIRED TEMPLATE (prefix the entry type with an at sign and replace
+% all placeholders with verified metadata):
 %
 % % verified: YYYY-MM-DD by <human-or-direct-source>
-% @article{lastnameYYYYkeyword,
+% article{lastnameYYYYkeyword,
 %   author        = {Last, First and Coauthor, Second},
 %   title         = {Exact Title of the Paper},
 %   journal       = {Journal or Conference Name},
@@ -26,7 +27,34 @@
 % }
 % =============================================================================
 
-% === Foundations (6) ===
+% === Foundations (8) ===
+
+% verified: 2026-12-01 by Cambridge University Press (10.1017/CBO9780511976667)
+@book{nielsen2010quantum,
+  author        = {Nielsen, Michael A. and Chuang, Isaac L.},
+  title         = {Quantum Computation and Quantum Information},
+  edition       = {10th anniversary},
+  publisher     = {Cambridge University Press},
+  year          = {2010},
+  doi           = {10.1017/CBO9780511976667},
+  url           = {https://doi.org/10.1017/CBO9780511976667}
+}
+
+% verified: 2026-12-01 by journals.aps.org (10.1103/PhysRevA.80.012304) and arxiv.org/abs/quant-ph/0606161
+@article{dankert2009exact,
+  author        = {Dankert, Christoph and Cleve, Richard and Emerson, Joseph and Livine, Etera},
+  title         = {Exact and approximate unitary 2-designs and their application to fidelity estimation},
+  journal       = {Physical Review A},
+  year          = {2009},
+  volume        = {80},
+  number        = {1},
+  pages         = {012304},
+  doi           = {10.1103/PhysRevA.80.012304},
+  eprint        = {quant-ph/0606161},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://doi.org/10.1103/PhysRevA.80.012304}
+}
 
 % verified: 2026-11-28 by search_web (arxiv.org:2010.02174, semanticscholar.org, umich.edu) via M1 Explorer
 @article{liu2021rigorous,
@@ -118,7 +146,38 @@
   url           = {https://doi.org/10.1038/s41467-024-45882-z}
 }
 
-% === Frameworks (6) ===
+% === Frameworks (8) ===
+
+% verified: 2026-12-01 by IEEE Xplore (10.1109/TIT.2014.2320500) and arxiv.org/abs/1206.2459
+@article{vanerven2014renyi,
+  author        = {van Erven, Tim and Harremo{\"e}s, Peter},
+  title         = {{R{\'e}nyi} Divergence and {Kullback--Leibler} Divergence},
+  journal       = {IEEE Transactions on Information Theory},
+  year          = {2014},
+  volume        = {60},
+  number        = {7},
+  pages         = {3797--3820},
+  doi           = {10.1109/TIT.2014.2320500},
+  eprint        = {1206.2459},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.IT},
+  url           = {https://doi.org/10.1109/TIT.2014.2320500}
+}
+
+% verified: 2026-12-01 by Springer (10.1007/978-1-4612-0919-5_16)
+@incollection{rao1992information,
+  author        = {Rao, C. Radhakrishna},
+  title         = {Information and the Accuracy Attainable in the Estimation of Statistical Parameters},
+  booktitle     = {Breakthroughs in Statistics},
+  editor        = {Kotz, Samuel and Johnson, Norman L.},
+  series        = {Springer Series in Statistics},
+  publisher     = {Springer},
+  address       = {New York, NY},
+  year          = {1992},
+  pages         = {235--247},
+  doi           = {10.1007/978-1-4612-0919-5_16},
+  url           = {https://doi.org/10.1007/978-1-4612-0919-5_16}
+}
 
 % verified: 2026-11-28 by search_web (quantum-journal.org, arxiv.org)
 @article{caro2021encoding,
@@ -217,7 +276,113 @@
   url           = {https://arxiv.org/abs/2603.22964}
 }
 
-% === Variational Models (6) ===
+% === Variational Models (13) ===
+
+% verified: 2026-12-01 by Nature Communications (10.1038/s41467-018-07090-4) and arxiv.org/abs/1803.11173
+@article{mcclean2018barren,
+  author        = {McClean, Jarrod R. and Boixo, Sergio and Smelyanskiy, Vadim N. and Babbush, Ryan and Neven, Hartmut},
+  title         = {Barren plateaus in quantum neural network training landscapes},
+  journal       = {Nature Communications},
+  year          = {2018},
+  volume        = {9},
+  pages         = {4812},
+  doi           = {10.1038/s41467-018-07090-4},
+  eprint        = {1803.11173},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://doi.org/10.1038/s41467-018-07090-4}
+}
+
+% verified: 2026-12-01 by Nature Communications (10.1038/s41467-021-21728-w) and arxiv.org/abs/2001.00550
+@article{cerezo2021cost,
+  author        = {Cerezo, M. and Sone, Akira and Volkoff, Tyler and Cincio, Lukasz and Coles, Patrick J.},
+  title         = {Cost function dependent barren plateaus in shallow parametrized quantum circuits},
+  journal       = {Nature Communications},
+  year          = {2021},
+  volume        = {12},
+  pages         = {1791},
+  doi           = {10.1038/s41467-021-21728-w},
+  eprint        = {2001.00550},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://doi.org/10.1038/s41467-021-21728-w}
+}
+
+% verified: 2026-12-01 by Nature Communications (10.1038/s41467-021-27045-6) and arxiv.org/abs/2007.14384
+@article{wang2021noise,
+  author        = {Wang, Samson and Fontana, Enrico and Cerezo, M. and Sharma, Kunal and Sone, Akira and Cincio, Lukasz and Coles, Patrick J.},
+  title         = {Noise-induced barren plateaus in variational quantum algorithms},
+  journal       = {Nature Communications},
+  year          = {2021},
+  volume        = {12},
+  pages         = {6961},
+  doi           = {10.1038/s41467-021-27045-6},
+  eprint        = {2007.14384},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://doi.org/10.1038/s41467-021-27045-6}
+}
+
+% verified: 2026-12-01 by Quantum (10.22331/q-2019-12-09-214) and arxiv.org/abs/1903.05076
+@article{grant2019initialization,
+  author        = {Grant, Edward and Wossnig, Leonard and Ostaszewski, Mateusz and Benedetti, Marcello},
+  title         = {An initialization strategy for addressing barren plateaus in parametrized quantum circuits},
+  journal       = {Quantum},
+  year          = {2019},
+  volume        = {3},
+  pages         = {214},
+  doi           = {10.22331/q-2019-12-09-214},
+  eprint        = {1903.05076},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://doi.org/10.22331/q-2019-12-09-214}
+}
+
+% verified: 2026-12-01 by the NeurIPS proceedings (10.52202/068431-1352) and arxiv.org/abs/2203.09376
+@inproceedings{zhang2022escaping,
+  author        = {Zhang, Kaining and Liu, Liu and Hsieh, Min-Hsiu and Tao, Dacheng},
+  title         = {Escaping from the Barren Plateau via {Gaussian} Initializations in Deep Variational Quantum Circuits},
+  booktitle     = {Advances in Neural Information Processing Systems},
+  year          = {2022},
+  volume        = {35},
+  pages         = {18612--18627},
+  doi           = {10.52202/068431-1352},
+  eprint        = {2203.09376},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://papers.nips.cc/paper_files/paper/2022/hash/7611a3cb5d733e628081431445cb01fd-Abstract-Conference.html}
+}
+
+% verified: 2026-12-01 by Springer (10.1007/s42484-020-00036-4) and arxiv.org/abs/2006.14904
+@article{skolik2021layerwise,
+  author        = {Skolik, Andrea and McClean, Jarrod R. and Mohseni, Masoud and van der Smagt, Patrick and Leib, Martin},
+  title         = {Layerwise learning for quantum neural networks},
+  journal       = {Quantum Machine Intelligence},
+  year          = {2021},
+  volume        = {3},
+  pages         = {5},
+  doi           = {10.1007/s42484-020-00036-4},
+  eprint        = {2006.14904},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://doi.org/10.1007/s42484-020-00036-4}
+}
+
+% verified: 2026-12-01 by journals.aps.org (10.1103/PhysRevA.99.032331) and arxiv.org/abs/1811.11184
+@article{schuld2019evaluating,
+  author        = {Schuld, Maria and Bergholm, Ville and Gogolin, Christian and Izaac, Josh and Killoran, Nathan},
+  title         = {Evaluating analytic gradients on quantum hardware},
+  journal       = {Physical Review A},
+  year          = {2019},
+  volume        = {99},
+  number        = {3},
+  pages         = {032331},
+  doi           = {10.1103/PhysRevA.99.032331},
+  eprint        = {1811.11184},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://doi.org/10.1103/PhysRevA.99.032331}
+}
 
 % verified: 2026-11-28 by pmc.ncbi.nlm.nih.gov (PMC9755303), nature.com (DOI 10.1038/s41467-022-35364-5), arxiv.org (2205.05786)
 @article{anschuetz2022quantum,
@@ -521,4 +686,263 @@
   archivePrefix = {arXiv},
   primaryClass  = {quant-ph},
   url           = {https://doi.org/10.1103/6hbr-kj64}
+}
+
+% === Quantum neural networks for image processing ===
+
+% verified: 2026-12-04 by Springer Nature (10.1038/s41567-019-0648-8) and arxiv.org/abs/1810.03787
+@article{cong2019quantum,
+  author        = {Cong, Iris and Choi, Soonwon and Lukin, Mikhail D.},
+  title         = {Quantum convolutional neural networks},
+  journal       = {Nature Physics},
+  year          = {2019},
+  volume        = {15},
+  number        = {12},
+  pages         = {1273--1278},
+  doi           = {10.1038/s41567-019-0648-8},
+  eprint        = {1810.03787},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://doi.org/10.1038/s41567-019-0648-8}
+}
+
+% verified: 2026-12-04 by Springer Nature (10.1007/s42484-020-00012-y) and arxiv.org/abs/1904.04767
+@article{henderson2020quanvolutional,
+  author        = {Henderson, Maxwell and Shakya, Samriddhi and Pradhan, Shashindra and Cook, Tristan},
+  title         = {Quanvolutional neural networks: powering image recognition with quantum circuits},
+  journal       = {Quantum Machine Intelligence},
+  year          = {2020},
+  volume        = {2},
+  number        = {1},
+  pages         = {2},
+  doi           = {10.1007/s42484-020-00012-y},
+  eprint        = {1904.04767},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://doi.org/10.1007/s42484-020-00012-y}
+}
+
+% verified: 2026-12-04 by Springer Nature (10.1038/s41597-022-01721-8)
+@article{yang2023medmnist,
+  author        = {Yang, Jiancheng and Shi, Rui and Wei, Donglai and Liu, Zequan and Zhao, Lin and Ke, Bilian and Pfister, Hanspeter and Ni, Bingbing},
+  title         = {{MedMNIST} v2 - A large-scale lightweight benchmark for {2D} and {3D} biomedical image classification},
+  journal       = {Scientific Data},
+  year          = {2023},
+  volume        = {10},
+  pages         = {41},
+  doi           = {10.1038/s41597-022-01721-8},
+  url           = {https://doi.org/10.1038/s41597-022-01721-8}
+}
+
+% verified: 2026-12-04 by arxiv.org/abs/2403.07059v2
+@misc{bowles2024better,
+  author        = {Bowles, Joseph and Ahmed, Shahnawaz and Schuld, Maria},
+  title         = {Better than classical? The subtle art of benchmarking quantum machine learning models},
+  year          = {2024},
+  howpublished  = {arXiv preprint},
+  doi           = {10.48550/arXiv.2403.07059},
+  eprint        = {2403.07059},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2403.07059v2}
+}
+
+% === Quantum advantage in pharmaceutical and medical computing ===
+
+% verified: 2026-12-04 by ACS Publications (10.1021/acs.jctc.2c00574) and arxiv.org/abs/2206.00551
+@article{blunt2022perspective,
+  author        = {Blunt, Nick S. and Camps, Joan and Crawford, Ophelia and Izs{\'a}k, R{\'o}bert and
+                   Leontica, Sebastian and Mirani, Arjun and Moylett, Alexandra E. and Scivier, Sam A. and
+                   S{\"u}nderhauf, Christoph and Schopf, Patrick and Taylor, Jacob M. and Holzmann, Nicole},
+  title         = {Perspective on the Current State-of-the-Art of Quantum Computing for Drug Discovery Applications},
+  journal       = {Journal of Chemical Theory and Computation},
+  year          = {2022},
+  volume        = {18},
+  number        = {12},
+  pages         = {7001--7023},
+  doi           = {10.1021/acs.jctc.2c00574},
+  eprint        = {2206.00551},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.chem-ph},
+  url           = {https://doi.org/10.1021/acs.jctc.2c00574}
+}
+
+% verified: 2026-12-04 by Springer Nature (10.1038/s41467-023-37587-6) and the published PDF at Caltech
+@article{lee2023evaluating,
+  author        = {Lee, Seunghoon and Lee, Joonho and Zhai, Huanchen and Tong, Yu and Dalzell, Alexander M. and
+                   Kumar, Ashutosh and Helms, Phillip and Gray, Johnnie and Cui, Zhi-Hao and Liu, Wenyuan and
+                   Kastoryano, Michael and Babbush, Ryan and Preskill, John and Reichman, David R. and
+                   Campbell, Earl T. and Valeev, Edward F. and Lin, Lin and Chan, Garnet Kin-Lic},
+  title         = {Evaluating the evidence for exponential quantum advantage in ground-state quantum chemistry},
+  journal       = {Nature Communications},
+  year          = {2023},
+  volume        = {14},
+  pages         = {1952},
+  doi           = {10.1038/s41467-023-37587-6},
+  url           = {https://doi.org/10.1038/s41467-023-37587-6}
+}
+
+% verified: 2026-12-04 by Royal Society of Chemistry (10.1039/D2DD00090C)
+@article{hatakeyamasato2023quantum,
+  author        = {Hatakeyama-Sato, Kan and Igarashi, Yasuhiko and Kashikawa, Takahiro and Kimura, Koichi and Oyaizu, Kenichi},
+  title         = {Quantum circuit learning as a potential algorithm to predict experimental chemical properties},
+  journal       = {Digital Discovery},
+  year          = {2023},
+  volume        = {2},
+  number        = {1},
+  pages         = {165--176},
+  doi           = {10.1039/D2DD00090C},
+  url           = {https://doi.org/10.1039/D2DD00090C}
+}
+
+% verified: 2026-12-04 by arxiv.org/abs/2508.10873
+@misc{bellonzi2025qb,
+  author        = {Bellonzi, Nicole and Cantin, Joshua T. and Jangrouei, Mohammad Reza and Kunitsa, Alexander and
+                   Necaise, Jason and Nguyen, Nam and Penuel, John and Radin, Maxwell D. and Romero Fontalvo, Jhonathan and
+                   Sundareswara, Rashmi and Wang, Linjun and Watts, Thomas and Zhou, Yanbing and Garrett, Michael C. and
+                   Holmes, Adam and Izmaylov, Artur F. and Otten, Matthew},
+  title         = {{QB} Ground State Energy Estimation Benchmark},
+  year          = {2025},
+  howpublished  = {arXiv preprint},
+  doi           = {10.48550/arXiv.2508.10873},
+  eprint        = {2508.10873},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2508.10873}
+}
+
+% verified: 2026-12-04 by Springer Nature (10.1038/s42005-025-02305-9)
+@article{kaliakin2025accurate,
+  author        = {Kaliakin, Danil and Shajan, Akhil and Liang, Fangchun and Robledo Moreno, Javier and Li, Zhen and
+                   Mitra, Abhishek and Motta, Mario and Johnson, Caleb and Saki, Abdullah Ash and Das, Susanta and
+                   Sitdikov, Iskandar and Mezzacapo, Antonio and Merz, Jr., Kenneth M.},
+  title         = {Accurate quantum-centric simulations of intermolecular interactions},
+  journal       = {Communications Physics},
+  year          = {2025},
+  volume        = {8},
+  pages         = {396},
+  doi           = {10.1038/s42005-025-02305-9},
+  url           = {https://doi.org/10.1038/s42005-025-02305-9}
+}
+
+% === Image classification manuscript and statistical methods ===
+
+% verified: 2026-12-04 by IEEE (10.1109/5.726791) and leon.bottou.org/papers/lecun-98h
+@article{lecun1998gradient,
+  author        = {LeCun, Yann and Bottou, L{\'e}on and Bengio, Yoshua and Haffner, Patrick},
+  title         = {Gradient-based learning applied to document recognition},
+  journal       = {Proceedings of the IEEE},
+  year          = {1998},
+  volume        = {86},
+  number        = {11},
+  pages         = {2278--2324},
+  doi           = {10.1109/5.726791},
+  url           = {https://doi.org/10.1109/5.726791}
+}
+
+% verified: 2026-12-04 by Taylor & Francis (10.1080/01621459.1963.10500830) and primary text hosted by RPI
+@article{hoeffding1963probability,
+  author        = {Hoeffding, Wassily},
+  title         = {Probability Inequalities for Sums of Bounded Random Variables},
+  journal       = {Journal of the American Statistical Association},
+  year          = {1963},
+  volume        = {58},
+  number        = {301},
+  pages         = {13--30},
+  doi           = {10.1080/01621459.1963.10500830},
+  url           = {https://doi.org/10.1080/01621459.1963.10500830}
+}
+
+% verified: 2026-12-04 by Institute of Mathematical Statistics (10.1214/aos/1176344552) via Project Euclid
+@article{efron1979bootstrap,
+  author        = {Efron, Bradley},
+  title         = {Bootstrap Methods: Another Look at the Jackknife},
+  journal       = {The Annals of Statistics},
+  year          = {1979},
+  volume        = {7},
+  number        = {1},
+  pages         = {1--26},
+  doi           = {10.1214/aos/1176344552},
+  url           = {https://doi.org/10.1214/aos/1176344552}
+}
+
+% verified: 2026-12-04 by Springer Nature (10.1038/s41598-025-06035-4)
+@article{kashif2025deep,
+  author        = {Kashif, Muhammad and Shafique, Muhammad},
+  title         = {Deep quanvolutional neural networks with enhanced trainability and gradient propagation},
+  journal       = {Scientific Reports},
+  year          = {2025},
+  volume        = {15},
+  number        = {1},
+  pages         = {21764},
+  doi           = {10.1038/s41598-025-06035-4},
+  url           = {https://doi.org/10.1038/s41598-025-06035-4}
+}
+
+% verified: 2026-12-04 by Springer Nature (10.1007/s42484-026-00452-y)
+@article{roseler2026efficient,
+  author        = {R{\"o}seler, Peter and Schaudt, Oliver and Berg, Helmut and Bauckhage, Christian and Koch, Matthias},
+  title         = {Efficient quantum convolutional neural networks for image classification: overcoming hardware constraints},
+  journal       = {Quantum Machine Intelligence},
+  year          = {2026},
+  volume        = {8},
+  pages         = {121},
+  doi           = {10.1007/s42484-026-00452-y},
+  url           = {https://doi.org/10.1007/s42484-026-00452-y}
+}
+
+% === Molecular conformer benchmark and resource comparison ===
+
+% verified: 2026-12-04 by AIP Publishing (10.1063/1.456153)
+@article{dunning1989gaussian,
+  author        = {Dunning, Jr., Thom H.},
+  title         = {Gaussian basis sets for use in correlated molecular calculations. {I}. The atoms boron through neon and hydrogen},
+  journal       = {The Journal of Chemical Physics},
+  year          = {1989},
+  volume        = {90},
+  number        = {2},
+  pages         = {1007--1023},
+  doi           = {10.1063/1.456153},
+  url           = {https://doi.org/10.1063/1.456153}
+}
+
+% verified: 2026-12-04 by ACS Publications (10.1021/jp903640h) and arxiv.org/abs/0907.3110
+@article{gruzman2009performance,
+  author        = {Gruzman, David and Karton, Amir and Martin, Jan M. L.},
+  title         = {Performance of Ab Initio and Density Functional Methods for Conformational Equilibria of {C$_n$H$_{2n+2}$} Alkane Isomers ($n = 4$--$8$)},
+  journal       = {The Journal of Physical Chemistry A},
+  year          = {2009},
+  volume        = {113},
+  number        = {43},
+  pages         = {11974--11983},
+  doi           = {10.1021/jp903640h},
+  eprint        = {0907.3110},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.chem-ph},
+  url           = {https://doi.org/10.1021/jp903640h}
+}
+
+% verified: 2026-12-04 by Royal Society of Chemistry (10.1039/C7CP04913G) and the authors' GMTKN55 v1 repository
+@article{goerigk2017look,
+  author        = {Goerigk, Lars and Hansen, Andreas and Bauer, Christoph and Ehrlich, Stephan and Najibi, Asim and Grimme, Stefan},
+  title         = {A look at the density functional theory zoo with the advanced {GMTKN55} database for general main group thermochemistry, kinetics and noncovalent interactions},
+  journal       = {Physical Chemistry Chemical Physics},
+  year          = {2017},
+  volume        = {19},
+  number        = {48},
+  pages         = {32184--32215},
+  doi           = {10.1039/C7CP04913G},
+  url           = {https://doi.org/10.1039/C7CP04913G}
+}
+
+% verified: 2026-12-04 by arxiv.org/abs/2611.34889v1
+@misc{koh2026price,
+  author        = {Koh, Haejung and Gratsea, Katerina and Zhang, Hao and Otten, Matthew},
+  title         = {The Price of Quantum Advantage in Computational Chemistry},
+  year          = {2026},
+  howpublished  = {arXiv preprint},
+  eprint        = {2611.34889},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2611.34889v1}
 }

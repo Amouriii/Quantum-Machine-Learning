@@ -91,7 +91,7 @@ Following [`NOTATION.md`](../../NOTATION.md), let $\mathcal{X} \subseteq \mathbb
 
 ## References
 
-- Primary source (`caro2021encoding`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M1 `verified_entries.bib` for M3 consolidation; DOI: `10.22331/q-2021-11-17-582`, `arXiv:2106.03880`).
+- Primary source (`caro2021encoding`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.22331/q-2021-11-17-582`, `arXiv:2106.03880`).
 
 ---
 

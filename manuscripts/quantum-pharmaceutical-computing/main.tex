@@ -1,0 +1,511 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\DeclareFontShape{T1}{lmr}{m}{n}{<-11> ec-lmr10 <11-> ec-lmr12}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{When Could Quantum Electronic Structure Accelerate Conformer Ranking?
+\\ A Matched-Accuracy Benchmark for Small Molecules}
+\author{Research draft}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Electronic energies can help rank candidate geometries in small-molecule
+research. Testing whether a quantum solver accelerates that task requires
+the same Hamiltonian, accuracy, and probability of success on both computing
+platforms. We synthesize evidence from quantum hardware experiments,
+fault-tolerant resource studies, and classical solver benchmarks. We then
+propose a benchmark based on published gas-phase conformers of
+\emph{n}-butane, \emph{n}-pentane, and \emph{n}-hexane. It compares the full
+time and resources needed to return a ground-state energy or conformer energy
+difference. The protocol accounts for trial-state construction and overlap,
+phase-estimation errors across repeated attempts, fault-tolerant schedules,
+and the convergence of tuned classical baselines. It also tests whether
+converging the electronic solver changes conformer rankings against a
+higher-level chemical reference. We specify what data would support a
+projected resource crossover and how to report cases with unresolved energy
+references, overlap, or hardware assumptions.
+\end{abstract}
+
+\section{Introduction}
+
+A conformer-ranking calculation receives several geometries of the same
+molecule and returns an order based on their relative energies. The order can
+be used to select candidate structures for more expensive molecular
+calculations. Benchmark studies of small alkanes show that dispersion and the
+treatment of correlation affect those energy differences, while
+thermochemical quantities also depend on vibrational contributions
+\citep[Tables II--IV and VII]{gruzman2009performance}. We use the fixed-geometry electronic
+component of this workload as a test case for an upstream computation in
+pharmaceutical research.
+
+An electronic solver can agree closely with the solution of a prescribed
+Hamiltonian even when the molecular model gives an inaccurate energy
+difference. Conversely, errors in two computed total energies can cancel
+enough to give a useful difference. For the water dimer curve, agreement
+with complete active space configuration interaction (CASCI) was much
+closer than agreement with a larger-basis coupled-cluster comparator
+\citep[Results and Discussion, Fig.~1]{kaliakin2025accurate}. The solver
+and the molecular model therefore need separate references.
+
+The question is whether a fault-tolerant quantum solver could return a
+specified electronic energy or energy difference sooner than the fastest
+validated classical solver tested, at the same accuracy and success
+probability. Section~\ref{sec:evidence} identifies which parts of that
+comparison published studies measure or project. Sections~\ref{sec:workload}
+and~\ref{sec:solvers} specify shared inputs, validation, and solver
+configuration. Section~\ref{sec:crossover} defines when to report a projected
+crossover. Section~\ref{sec:ranking} evaluates the effect of solver and model
+errors on the choice of conformers.
+
+\section{Evidence from existing comparisons}
+\label{sec:evidence}
+
+\paragraph{Ground-state preparation.}
+For quantum phase estimation (QPE), the eigenphase distribution depends on
+the overlap of the prepared trial state with the target eigenstate.
+\citet[Eq.~(1) and Results, state preparation and empirical complexity
+analyses]{lee2023evaluating}
+found that trial-state or adiabatic preparation can be difficult on some
+instances. Their numerical tests found no evidence of an exponential
+scaling separation from the classical heuristics they studied.
+\citet[Sec.~III.3, Eqs.~(14)--(16) and Appendix C]{koh2026price} showed how
+orbital choice and the number of retained determinants change the attainable
+overlap with exact or approximate reference states. The preparation circuit
+and the classical work used to discover its amplitudes belong in the same
+comparison as the repetition cost.
+
+\paragraph{Fault-tolerant projections.}
+\citet[Secs.~3.2 and 7--8, Fig.~7 and Table~1]{blunt2022perspective}
+estimated about 7.6 days for sparse-qubitization QPE on a truncated
+ibrutinib-related Hamiltonian with 42 active electrons in 42 spatial
+orbitals. Their estimate assumes serial $T$ gates, a
+$1\,\mu\mathrm{s}$ surface-code cycle, and a physical error rate of $10^{-4}$.
+The published figure is for a single QPE calculation targeting
+$1.6$ millihartree precision. Their much larger estimate for Trotterized
+QPE used the full Hamiltonian, so the estimates reflect both a change of
+algorithm and a change to the encoded Hamiltonian. They motivate measuring
+the bias and preprocessing introduced by truncation before comparing resources.
+
+\paragraph{Classical baselines and economic assumptions.}
+\citet[Secs.~2.2--2.3, Table~2.1 and Appendix C.2]{bellonzi2025qb} reported
+that optimized semistochastic heat-bath configuration interaction (SHCI)
+solved 148 of 226 attempted tasks under the benchmark's criteria. Their
+double-factorized QPE projection fit the accuracy and runtime criteria for
+4 of 131 attempted tasks. The denominators reflect different subsets, and
+the authors discuss the selection of Hamiltonians favorable to SHCI.
+\citet[Secs.~II.2 and III.2, Fig.~3 and Appendix E]{koh2026price} combined
+recorded and extrapolated classical work with projected single-run QPE
+costs for transition-metal systems. Their break-even comparisons depend on
+CPU allocation, future device price, and the extrapolation used to reach the
+classical stopping threshold. They analyze trial states separately from
+the projected runtime \citep[Secs.~II.2 and III.3 and Fig.~2]{koh2026price}.
+These studies motivate reporting measured
+classical times, scenario-dependent quantum projections, and the resources
+that convert each result into wall time.
+
+\paragraph{Hardware evidence.}
+\citet[Results and Discussion, Figs.~1--2]{kaliakin2025accurate} used
+quantum samples and classical subspace diagonalization to reproduce CASCI
+binding curves within $0.020\,\mathrm{kcal/mol}$ for water and
+$0.005\,\mathrm{kcal/mol}$ for methane in the respective active spaces.
+The water curve differed by up to $2.263\,\mathrm{kcal/mol}$ from the
+full-basis coupled-cluster result, which the authors attributed to the
+active-space choice. The experiment establishes an accuracy comparison
+for those systems. The proposed benchmark adds the fixed-input,
+end-to-end timing and reference checks needed to test a crossover.
+
+\section{Workload and accuracy contract}
+\label{sec:workload}
+
+\subsection{Instances, splits, and molecular models}
+
+Use the \href{https://github.com/grimme-lab/GMTKN55/tree/v1/ACONF}{ACONF
+geometries in GMTKN55 v1}. The set includes 15 electronic energy
+differences over 18 geometries of neutral \emph{n}-butane, \emph{n}-pentane,
+and \emph{n}-hexane \citep[Sec.~2.5.3 and Table~1]{goerigk2017look}.
+Take the all-trans geometry as the common anchor for each molecule
+(\texttt{B\_T}, \texttt{P\_TT}, \texttt{H\_ttt} in the release). Publish
+the dataset commit and the checksums of the coordinates after converting
+the deposited units. Fix the original nuclear coordinates for all methods,
+basis sets, and trial states. Use the butane and pentane geometries for
+tuning and freeze solver configurations, resource caps, and energy
+validation rules before running the hexane group. Restrict tuning to input
+geometry and solver diagnostics. The reference values are public. The
+held-out run tests the frozen workflow without providing it with those
+values.
+
+Construct the nonrelativistic, clamped-nuclei, gas-phase electronic
+Hamiltonian for each geometry. Use spherical cc-pVDZ, cc-pVTZ, and
+cc-pVQZ bases \citep[Secs.~III--V]{dunning1989gaussian} as
+an ordered increase in basis size. Start from a converged restricted
+Hartree--Fock (HF) solution. Freeze one spatial core orbital per carbon
+using the lowest-energy occupied canonical orbitals, and keep every
+remaining occupied and virtual orbital. Record the frozen-core scalar
+offset, including nuclear repulsion, so absolute energies use the same
+zero. Publish the one- and two-electron integrals and sector specification,
+including the neutral electron count and total spin $S=0$. A solver that
+uses only the spin projection $M_S=0$ must verify the returned state's
+spin or justify that its evolution remains in the singlet sector.
+A solver may rotate and reorder orbitals within the fixed unfrozen
+space if the orthonormal transformation preserves the specified
+Hamiltonian and its cost is included.
+
+For exact calibration, also define two cc-pVDZ active spaces with,
+respectively, the four or six highest occupied noncore HF orbitals and
+the same number of lowest unoccupied HF orbitals. In each active space
+hold the other occupied orbitals doubly occupied and the other virtual
+orbitals empty. Establish an orbital convention before tuning to handle
+near-degeneracies at the selection boundary and record the chosen
+subspaces. These calibration models test code paths, finite-precision
+phase decoding, overlap estimates, and error propagation. Their
+absolute energies apply to the specified active space. Report the
+all-virtual ladder independently to expose sensitivity to basis size and
+to the artificial truncation used for calibration.
+
+\subsection{Notation and assumptions}
+
+Write $H_i$ for the finite Hamiltonian of geometry $i$ at the chosen
+basis and active space, restricted to the same particle-number and spin
+sector on both platforms. Let $E_0(H_i)$ be its lowest eigenvalue,
+including the stated scalar offset. For a fixed anchor $a$, define
+$\Delta E_{ia}=E_0(H_i)-E_0(H_a)$. Test absolute energy and anchor-relative
+energy as separate outputs. An implementation that directly estimates
+$\Delta E_{ia}$ can enter the comparison if its complete procedure meets
+the same error contract.
+
+For a solver configuration, let $Y$ denote the requested energy or
+difference and $\hat Y$ its returned value. Define
+the time to solution for accuracy $\epsilon$ and failure probability
+$\delta$ as
+\begin{equation}
+T_{1-\delta}(\epsilon)=
+ \inf\bigl\{T:\Pr[\text{a value is returned by }T
+         \text{ and }|\hat Y-Y|\leq\epsilon]\geq 1-\delta\bigr\}.
+\label{eq:time}
+\end{equation}
+Failures, wrong energies and timeouts all count against this probability.
+A deterministic solver can meet the accuracy condition with probability
+one when its error is verified. For stochastic solvers, the probability
+covers algorithmic randomness and hardware noise where applicable.
+The confidence interval on the measured or modeled time is a
+different quantity. Proposed settings are
+$\epsilon\in\{0.25,\,0.8,\,1.6\}$ millihartree and $1-\delta=0.95$, with
+absolute error held fixed as system size grows. For a complete conformer
+campaign also require probability at least $0.95$ that the full
+requested vector of differences meets its tolerance. Report the
+individual and campaign costs when an anchor energy is reused.
+
+\subsection{Reference energies and validation}
+
+Generate reference intervals for the specified Hamiltonians independently
+of the timed solvers. In the calibration spaces use full configuration
+interaction (FCI) with numerical convergence checks and a second
+diagonalization check for the lowest singlet eigenpairs. At larger sizes,
+seek defensible error bounds or converge independent methods, with tighter
+thresholds, different orbital choices, and a stated reference uncertainty.
+Predeclare a reference half-width target of $\epsilon/4$ for each scored
+quantity. If a justified reference interval is $[L,U]$, score a success
+only when both endpoint errors are within $\epsilon$. Agreement of
+extrapolations alone gives a numerical cross-check and supports provisional
+comparisons. If plausible reference error could reverse the result, mark
+the instance unresolved and publish the convergence evidence. A
+ground-state reference also requires checking which eigenvalue has been
+found \citep[Sec.~III.1 and Appendices B--C]{koh2026price}.
+
+Track algorithmic error against $H_i$ and molecular-model discrepancy
+against a higher-level chemical reference as separate quantities.
+Basis and active-space changes alter $H_i$ by design and are evaluated
+through separate matched comparisons. A compression or rounding step
+inside either algorithm approximates the \emph{same} $H_i$. Include
+its error in the algorithm's budget. For stochastic estimates distinguish
+sampling uncertainty from deterministic truncation or fit bias.
+For deterministic approximations, quantify error against the independent
+reference. Repeated executions can establish timing variability even
+when every execution returns the same approximate energy.
+
+\section{Solver implementation and repetition budgets}
+\label{sec:solvers}
+
+\subsection{Classical comparisons}
+
+Use optimized SHCI with deterministic and stochastic perturbative
+contributions and convergence to the FCI limit. Record determinant
+selection thresholds, the perturbative standard error, extrapolation
+model, and the cost of orbital optimization. Run density matrix
+renormalization group (DMRG) with a prespecified orbital-ordering
+procedure and a convergence schedule over bond dimension and sweeps.
+Record energy changes and any uncertainty from the extrapolation.
+Benchmark canonical CCSD(T), coupled cluster with singles, doubles,
+and perturbative triples, as a direct comparator on each applicable
+closed-shell input. An efficient local or low-rank coupled-cluster
+implementation can compete if it passes the same error check and its
+thresholds and timing are recorded. Retain FCI as a timed baseline
+where its costs are competitive. These choices address the different
+convergence profiles documented by
+\citet[Secs.~2.2--2.3 and Appendix C.1]{bellonzi2025qb} and the strong
+coupled-cluster results for the alkane conformers in
+\citet[Table II]{gruzman2009performance}.
+
+Tune classical options on the calibration molecules under declared
+compute budgets and retain all runs on the held-out group. Test
+threads, nodes, accelerators and memory caps where relevant.
+If a solver performs input-specific tuning or uses another calculation
+to seed its orbitals or wavefunction, count that work. An oracle minimum
+over individually timed methods provides a stringent retrospective
+comparison. Report it alongside the performance of any preselected or
+adaptive production strategy, with the cost of method selection included
+in the latter. If an approximate method meets the difference tolerance
+through cancellation, it is eligible for that output. Independently check
+its absolute energy before crediting it on the absolute-energy task.
+
+\subsection{Quantum comparisons}
+
+Start with double-factorized qubitized QPE and compare sparse qubitization
+or a product-formula implementation on the same inputs. Record the
+factorization thresholds, retained ranks, and block-encoding normalization.
+Report rotation synthesis precision, the phase-to-energy map, and the
+simulated spectral range. Include non-Clifford gate counts, circuit depth,
+logical qubits, and preparation and measurement costs.
+\citet[Appendix C.2]{bellonzi2025qb} details an example of double-factorized
+resource accounting. \citet[Secs.~3 and 7]{blunt2022perspective} compares
+sparse qubitization with Trotterized QPE. Estimate the energy bias of each
+compressed Hamiltonian independently. Use certified bounds when
+available, such as an operator-norm bound within the selected sector, or
+validate against the exact calibration instances and label extrapolations
+as empirical. Verify that phase wraparound can be excluded throughout the
+declared input sector and that the output filter or decoder accounts for
+the actual energy map.
+
+Test an HF determinant and a short selected-determinant expansion as
+trial states. Count the classical cost of finding the expansion, all
+loading operations and their synthesis error, and each preparation
+attempt. Use the exact ground-space projector $\Pi_0$ of the Hamiltonian
+being simulated to define the squared overlap
+$p_0=\langle\phi|\Pi_0|\phi\rangle$ of a normalized trial state
+$|\phi\rangle$ in the ideal circuit \citep[Eq.~(1)]{lee2023evaluating}.
+Use an exact calibration value or a defensible lower bound in an
+accuracy claim. An overlap measured against a converged approximate
+state remains a proxy unless ground-space error has also been controlled.
+If no reliable lower bound is available for an input, show conditional
+resource projections across declared overlap scenarios.
+
+\begin{remark}
+\textbf{Derived estimate awaiting independent verification.}
+Suppose independent attempts, with a common lower bound $q>0$ on the
+probability of an accepted estimate within $\eta$ of the encoded ground
+energy, each have probability at most $b$ of returning an accepted
+estimate below that energy by more than $\eta$. Return the minimum
+accepted estimate, or report failure when none is accepted. The
+probability that the returned value fails the $\eta$ accuracy requirement
+or is absent is at most
+\begin{equation}
+ (1-q)^R+Rb
+ \label{eq:repeat}
+\end{equation}
+after $R$ attempts. The probability of no in-tolerance accepted estimate
+is at most $(1-q)^R$. The second term bounds the probability of any
+false-low accepted estimate, which can win the minimum even if an
+accurate estimate was also returned. A target miss budget
+$\delta_{\mathrm{miss}}$ requires
+$R\geq \lceil\ln(\delta_{\mathrm{miss}})/\ln(1-q)\rceil$ to bound the
+first term for $0<q<1$. One attempt suffices for the miss term when $q=1$.
+The phase resolution, acceptance filter, and fault-tolerant schedule must
+also keep $Rb$ below the allotted false-low budget.
+\end{remark}
+
+In the ideal sector-preserving implementation, $p_0$ times the
+conditional probability of an in-tolerance accepted phase estimate from
+the ground space provides a lower bound on per-attempt success.
+The finite-register output distribution has tails. Bound its lower
+tail uniformly over accessible phases or verify returned estimates
+with an independent stage and include the verification cost.
+Account separately for any additional probability
+of unheralded logical failure unless it is already included in $q$ and
+$b$. Correlated hardware drift can invalidate independent-repeat
+estimates and requires a run-level model or empirical validation. For
+sensitivity analysis, sweep assumed squared overlaps from $1$ to $10^{-3}$
+on a decade grid and vary phase precision and trial-state family. These
+are scenario inputs. Publish the break-even overlap only when the
+associated state preparation and failure budgets have also been specified.
+
+\subsection{Error budgets for differences}
+
+For a QPE estimate of each total energy, allocate energy tolerance across
+integral and Hamiltonian approximations, phase resolution, and numerical
+decoding. Report deterministic or high-probability contributions with the
+method used to bound them. Allocate failure probability across missed
+ground phases, false-low returns, and unheralded faults. Choose both
+budgets before timing and jointly size the circuit and repetition schedule
+to meet them. For SHCI, DMRG or coupled cluster, include the uncertainties
+from the actual method used, such as perturbation sampling and
+extrapolation. Classical algorithmic bias requires the reference check
+even when the output is deterministic.
+
+\begin{remark}
+\textbf{Derived allocation awaiting independent verification.}
+If the two total-energy estimates each have error at most
+$\epsilon/2$ except with probability $\delta/2$, the difference has error
+at most $\epsilon$ except with probability $\delta$, by the triangle
+inequality and a union bound. For $m$ conformers with one shared anchor,
+applying the same error allocation and $\delta/m$ per total energy is
+sufficient for the full vector. Either solver may use a sharper joint
+error argument, for example a bound that reflects correlated
+errors across geometries.
+\end{remark}
+
+\section{Resource accounting and crossover criteria}
+\label{sec:crossover}
+
+Start the end-to-end clock from the published geometry and end it when
+the solver has returned an estimate. The shared integrals also provide an
+alternate starting point for a solver-only timing. Include the common
+input-generation cost in each end-to-end measurement. Record
+classical work on the quantum path, including factorization, trial-state
+construction, circuit synthesis and compilation, and energy decoding.
+Count state preparation, retries, device initialization per attempt,
+and any verification at the time they occur. If compilation or an anchor
+calculation is reused, publish the one-off total and the amortized cost
+at declared batch sizes for both platforms. State the concurrency
+available across attempts and geometries, since serial time and the
+critical path of a scheduled batch can differ. Table~\ref{tab:record}
+specifies the quantities to record for each comparison.
+
+\begin{table}[ht]
+\centering
+\caption{Required fields for each proposed benchmark cell. Hardware
+parameters and timings are recorded with their provenance.}
+\label{tab:record}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}
+                             >{\raggedright\arraybackslash}X@{}}
+\toprule
+Input or output & Quantities to report\\
+\midrule
+Molecular input & Geometry and basis identifiers, frozen orbitals, electron
+count, spin sector, integral hash, energy offset and requested output.\\
+Accuracy & Error tolerance, solver-success target, reference interval,
+estimates, success and timeout counts, and error budget by source.\\
+Classical platform & Software versions, hardware and allocation, elapsed
+time, CPU or GPU work, peak memory, convergence and tuning logs.\\
+Quantum platform & Measured or projected status, code and hardware
+parameters, physical footprint, logical counts, depth, state preparation,
+shot outcomes or success model, and scheduled wall time.\\
+Workflow & Preprocessing and postprocessing, batch and restart policy,
+workspace and data-transfer costs, resource ceilings, and runtime
+uncertainty.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For fault-tolerant QPE report results under named hardware scenarios.
+For a surface-code scenario, state the physical error model, syndrome
+cycle time, code distances for data and factories, layout and routing,
+decoder and feed-forward latencies, and magic-state factory throughput.
+Publish the resource schedule and footprint used to convert logical
+cycles and gate counts into seconds. Vary physical error rate, cycle
+time, factory capacity and concurrency. For the classical path publish
+actual time, core or accelerator usage, memory limits and timings across
+parallel allocations. If presenting prices, give their explicit
+assumptions alongside wall time and resource use
+\citep[Secs.~III.2 and IV and Appendix G]{koh2026price}.
+Gate counts, allocated CPU work, and elapsed time retain different units.
+
+Evaluate every held-out cell fixed in advance by molecule,
+basis, observable and accuracy. Use repeated workflows or a justified
+execution model to estimate the success-by-time curve in
+Eq.~\eqref{eq:time}. For measured stochastic timings, form simultaneous
+bounds from success counts at a fixed grid of deadlines, treating
+timeouts as failures at their deadline. Report the resulting bounds on
+$T_{1-\delta}(\epsilon)$ alongside the uncertainty of any input to the
+quantum resource model. Use matched accuracy and probability throughout.
+A \emph{projected crossover} requires a quantum projection whose upper
+time bound lies below the lower bound for the best tested validated
+classical time within the declared resource ceilings. This requires a
+defensible interval for each applicable classical competitor that could
+beat the projection and a validated or bounded quantum success model.
+Plot overlap, precision and hardware scenarios where these intervals
+touch or cross. If the required comparison depends on an extrapolated
+classical curve or an assumed overlap, report the corresponding
+conditional break-even region. If a solver exhausts its cap, retain the
+censored result and indicate whether it supplies a useful time bound.
+A measured crossover requires both workflows to execute on the stated
+platforms with the same timing, accuracy and success checks.
+
+\section{Conformer ranking and limitations}
+\label{sec:ranking}
+
+First score the rank order against validated energy differences for the
+specified Hamiltonian. Evaluate the fraction of correctly ordered
+resolvable pairs, the fraction left unresolved by the energy intervals,
+and retention of the reference lowest-energy conformer among the top two
+(where at least three geometries are available). Retain a tie or an
+unresolved pair when its energy-gap interval includes zero. For a
+reference pair with a strictly signed gap, score solver decisions only
+when their gap intervals also exclude zero, and report decision coverage
+alongside correctness. Compute gap intervals from the jointly validated
+energy estimates and aggregate uncertainty by molecule, since multiple
+pairs share conformers. Two of the published hexane offsets, for
+\texttt{H\_gtt} and \texttt{H\_tgt}, differ by
+$0.009\,\mathrm{kcal/mol}$. A uniform millihartree-scale error
+guarantee alone cannot establish their ordering
+\citep[Sec.~2.5.3 and linked ACONF data]{goerigk2017look}
+\citep[Table II]{gruzman2009performance}.
+
+Then score the same ordering against the published ACONF
+near-complete-basis reference values and, where feasible, reproduce
+high-level single-point calculations at the fixed coordinates. Quantify
+reference uncertainty and inspect sensitivity to increasing basis,
+restoring excluded orbitals, and relaxing the frozen-core approximation.
+For weakly correlated cases record the residual difference against
+near-complete-basis CCSD(T) or the published composite reference
+\citep[Table II]{gruzman2009performance}. If an accurate
+solver of $H_i$ reproduces its rank order while disagreeing with the
+higher-level reference, further solver convergence in that model cannot
+fix the discrepancy. In practical workflows, a faster electronic
+calculation matters only if the geometry it favors remains useful after
+subsequent modeling. The proposed ranking covers published gas-phase
+geometries and electronic energies. Conformer populations require
+additional vibrational and thermal terms
+\citep[Tables I, VI and VII]{gruzman2009performance}. Use in solution or a
+binding environment would require an independent model for that
+environment.
+
+The alkane series is small and chemically narrow. It can
+test whether an apparent advantage survives optimized classical methods
+on a controlled electronic workload. The basis ladder varies virtual
+orbitals at fixed molecule size, whereas the homologous series changes
+both electron count and geometry. Report these axes independently.
+Three molecules and three basis sets are insufficient to infer
+asymptotic complexity. The ranking campaign presumes candidate
+geometries are already given and excludes conformer generation and
+optimization. This article proposes the protocol and synthesizes
+published evidence. Measuring timings and ranking outcomes remains future
+work.
+
+\section{Conclusion}
+
+A benchmark for quantum acceleration of molecular electronic structure
+can use the same geometries, Hamiltonians and accuracy contract on both
+platforms. The proposed alkane conformer series grounds that benchmark
+in published inputs and gives a separate check of whether improved
+electronic energies would change which geometries a workflow retains.
+A projected crossover depends on verified accuracy, trial-state and
+repetition costs, optimized classical baselines, and a declared
+fault-tolerant schedule. How those costs compare at matched confidence
+on these instances remains open.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../../bibliography/references}
+
+\end{document}

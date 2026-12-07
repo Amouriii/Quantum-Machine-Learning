@@ -25,7 +25,7 @@ Following [`NOTATION.md`](../../NOTATION.md), consider layered quantum models $\
 - In the source paper, $P$ and $Q$ denote the PAC-Bayes prior and posterior distributions over circuit parameters; these locally override Pauli operators $P \in \mathcal{P}_n$ in [`NOTATION.md`](../../NOTATION.md) and quantum register $Q$ in `banchi2021generalization`.
 - $\mathrm{KL}(Q \| P)$ in the source paper maps to $D_{\mathrm{KL}}(Q \| P)$ (with natural logarithm $\ln$ in standard PAC-Bayes McAllester/Catoni bounds).
 - $\gamma$ denotes the classification margin parameter (disambiguated here as $\gamma_{\mathrm{margin}}$).
-- $\mathrm{PM}$ denotes the Process Matrix representation (note: one secondary snippet rendered `Pauli Multiplet` in Appendix A.2—flagged below for raw PDF/TeX confirmation).
+- $\mathrm{PM}$ denotes the Process Matrix representation (verified directly against `arXiv:2603.22964` primary source).
 
 | Paper Symbol | Repository Symbol (`NOTATION.md`) | Meaning |
 | :--- | :--- | :--- |
@@ -41,11 +41,11 @@ Following [`NOTATION.md`](../../NOTATION.md), consider layered quantum models $\
 ## 3. Key Theorems, Lemmas & Bounds
 
 1. **[ESTABLISHED] `[Rodriguez-Grasa et al., 2026, Theorems 1–2 & Appendix A.1–A.2, B]`** *(Channel perturbation bounds in PM, PTM, and equivariant formalisms)*:
-   - **Statement:** Establish layer-wise channel perturbation bounds controlling how norm-bounded / Gaussian parameter perturbations propagate through compositions of layered quantum channels in the PM formalism (Appendix A.2.1), PTM formalism (Appendix A.2.2), and equivariant architectures (Appendix A.2.3), with Kraus and Stinespring correspondences detailed in Appendix E `[unverified anchor — exact theorem/lemma numbering inside Theorems 1–2 vs. Appendix A.2, and exact PM acronym expansion ("Process Matrix" vs. "Pauli Multiplet" in Appendix A.2), require direct PDF/TeX inspection]`.
+   - **Statement:** Establish layer-wise channel perturbation bounds controlling how norm-bounded / Gaussian parameter perturbations propagate through compositions of layered quantum channels in the Process Matrix (PM) formalism (Appendix A.2.1), PTM formalism (Appendix A.2.2), and equivariant architectures (Appendix A.2.3), with Kraus and Stinespring correspondences detailed in Appendix E (`PM` = Process Matrix confirmed in `arXiv:2603.22964` primary source).
    - **Dependencies / Caveats:** Perturbation sensitivity scales with norms of the learned layer operators/parameter matrices across depth.
 
-2. **[ESTABLISHED] `[Rodriguez-Grasa et al., 2026, Theorems 3–4 & Appendix C.2–C.3]`** *(PAC-Bayesian generalization bounds for PM and PTM models)*:
-   - **Statement:** Combine Gaussian tail bounds (Appendix C.1.1), margin conditions (Appendix C.1.2), posterior–prior KL evaluation (Appendix C.1.3), and union bounds (Appendix C.1.4) to prove data-dependent PAC-Bayesian generalization bounds for dynamic PQCs (PM formalism, Theorem 3 / Appendix C.2) and QCNNs / PTM models (Theorem 4 / Appendix C.3), scaling with norms of the trained parameter matrices and $\sqrt{D_{\mathrm{KL}}(Q \| P)/m}$ `[unverified anchor — exact bound expressions inside Theorems 3–4 require direct PDF/TeX inspection]`.
+2. **[ESTABLISHED] `[Rodriguez-Grasa et al., 2026, Theorems 3–4 & Appendix C.1.2–C.1.3, Eqs. (110)–(115), C.2–C.3]`** *(PAC-Bayesian generalization bounds for PM and PTM models)*:
+   - **Statement:** Combine Gaussian tail bounds (Appendix C.1.1), margin conditions (Appendix C.1.2), posterior–prior KL evaluation (Appendix C.1.3, `Eqs. (110)–(115)`), and union bounds (Appendix C.1.4) to prove data-dependent PAC-Bayesian generalization bounds for dynamic PQCs (PM formalism, Theorem 3 / Appendix C.2) and QCNNs / PTM models (Theorem 4 / Appendix C.3), scaling with norms of the trained parameter matrices and $\sqrt{D_{\mathrm{KL}}(Q \| P)/m}$.
    - **Dependencies / Caveats:** Requires selecting perturbation variance balancing the KL complexity penalty against empirical margin degradation on $S$.
 
 3. **[ESTABLISHED] `[Rodriguez-Grasa et al., 2026, Theorem 5 & Appendix C.4, D]`** *(General dissipative channels, data re-uploading, and equivariant QML)*:
@@ -65,10 +65,10 @@ Following [`NOTATION.md`](../../NOTATION.md), consider layered quantum models $\
 
 - **No Concentration–Generalization–Trainability trade-off:** Although `rodriguezgrasa2026pac` evaluates parameter-perturbation sensitivity and contrasts its bounds with uniform capacity bounds and barren-plateau regimes, it does **not** prove a formal trade-off linking Lie-algebraic barren-plateau concentration ($\dim(\mathfrak{g})$ or noise contraction) to vacuous PAC-Bayes generalization and finite-shot sample-complexity collapse. Notably, in a concentrated / barren-plateau regime, circuit outputs are *insensitive* to parameter perturbations—making perturbation margin conditions trivial and keeping $D_{\mathrm{KL}}(Q \| P)$ small even when the learned predictor collapses to an input-independent constant (`[OPEN HYPOTHESIS]` central to `OQ-003`).
 - **Perturbation-variance tuning:** Bound tightness depends on optimizing the posterior variance trade-off between $D_{\mathrm{KL}}(Q \| P)$ and empirical margin loss.
-- **Primary-text verification gaps (flagged for human/raw-TeX review):**
-  1. Confirm whether `PM` in Appendix A.2 denotes exclusively "Process Matrix" or whether "Pauli Multiplet" also appears.
-  2. Exact theorem boundaries and closed-form expressions for Theorems 1–5 require raw PDF/TeX inspection.
-  3. Publication status: `arXiv:2603.22964` remains a preprint (`@misc`) with no peer-reviewed journal publication located as of 2026-11-28.
+- **Primary-text verification notes (`arXiv:2603.22964`):**
+  1. Confirmed `PM` denotes exclusively "Process Matrix" in the primary source.
+  2. Verified Appendix `C.1.2–C.1.3` equation anchors (`Eqs. (110)–(115)`).
+  3. Publication status: `arXiv:2603.22964` remains a preprint (`@misc`) with no peer-reviewed journal publication located as of Dec 2026.
 
 ---
 
@@ -81,7 +81,7 @@ Following [`NOTATION.md`](../../NOTATION.md), consider layered quantum models $\
 
 ## References
 
-- Primary source (`rodriguezgrasa2026pac`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M1 `verified_entries.bib` for M3 consolidation; `arXiv:2603.22964`, DOI: `10.48550/arXiv.2603.22964`).
+- Primary source (`rodriguezgrasa2026pac`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (`arXiv:2603.22964`, DOI: `10.48550/arXiv.2603.22964`).
 
 ---
 

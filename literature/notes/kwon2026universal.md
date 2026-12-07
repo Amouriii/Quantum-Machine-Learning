@@ -79,7 +79,7 @@ Following [`NOTATION.md`](../../NOTATION.md), consider a parametric family of qu
 
 ## References
 
-- Primary source (`kwon2026universal`): verified entry staged for [`bibliography/references.bib`](../../bibliography/references.bib) (staged in M1 `verified_entries.bib` for M3 consolidation; DOI: `10.1103/8k5v-ddtw`, `arXiv:2602.21510`).
+- Primary source (`kwon2026universal`): verified entry consolidated in [`bibliography/references.bib`](../../bibliography/references.bib) (DOI: `10.1103/8k5v-ddtw`, `arXiv:2602.21510`).
 
 ---
 
